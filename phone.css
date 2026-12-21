@@ -1,0 +1,59 @@
+:root{--team:#2c446b;--teamL:#9fe9ea;--teamD:#101a30;--rice:#ead9bf;--rice2:#fff4dc;--gold:#ffd27a;
+--cal:"QY Title","STKaiti","Kaiti SC","Noto Serif SC",serif;--song:"QY Song","Songti SC","STSong","Noto Serif SC",serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{background:#101a30;color:var(--rice2);font:700 18px/1.55 var(--song);transition:background .4s}
+.cal{font-family:var(--cal);font-weight:400}
+main{position:fixed;inset:0;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom))}
+section{display:none;height:100%;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+body[data-s=conn] #conn,body[data-s=pick] #pick,body[data-s=seat] #seat,body[data-s=race] #race,body[data-s=res] #res,body[data-s=full] #full,body[data-s=bye] #bye{display:flex}
+h1{font-size:54px;line-height:1.1}
+h2{font-size:64px;line-height:1.1}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.lead{font-size:22px;color:var(--rice)}
+.fine{font-size:13px;color:rgba(234,217,191,.6);max-width:300px;font-weight:400}
+.team{width:100%;max-width:340px;min-height:112px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,210,122,.45);transition:transform .1s}
+.team span{font-size:52px;line-height:1.05}
+.team small{font-size:16px;opacity:.85}
+.team[data-team="0"]{background:linear-gradient(180deg,#e0472f,#8a2112)}
+.team[data-team="1"]{background:linear-gradient(180deg,#1f9e93,#0b4a45)}
+.team[data-team="2"]{background:linear-gradient(180deg,#d19a1e,#6e4a08)}
+.team[hidden]{display:none}
+.team:active{transform:scale(.97)}
+.team:disabled{opacity:.35}
+body:not([data-s=pick]):not([data-s=conn]):not([data-s=bye]):not([data-s=full]){background:radial-gradient(120% 80% at 50% 0%,var(--team),var(--teamD))}
+.badge{font-size:42px;line-height:1.2}
+.how{display:flex;align-items:center;gap:16px;background:rgba(0,0,0,.25);padding:14px 16px;border-radius:18px;text-align:left}
+.how ol{list-style:none;display:grid;gap:4px;font-size:17px}
+.how b{color:var(--gold)}
+.demo{position:relative;width:46px;height:110px;border-left:2px dashed rgba(255,255,255,.25);flex:none}
+.demo i{position:absolute;left:4px;top:0;width:34px;height:56px;border-radius:7px;border:3px solid var(--rice2);animation:pull 1.1s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes pull{0%,40%{top:0}62%{top:54px}100%{top:0}}
+#tryMsg{font-size:18px;color:var(--rice);min-height:2.8em}
+#tryMsg b{color:var(--gold);font-size:24px}
+.big{width:100%;max-width:340px;min-height:72px;border-radius:40px;font-size:24px;background:linear-gradient(180deg,#ffd27a,#d9a548);color:#3a2408;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.big.on{background:rgba(255,255,255,.14);color:var(--rice2);box-shadow:inset 0 0 0 2px rgba(255,210,122,.6)}
+.links{display:flex;gap:28px;margin-top:6px}
+.links button{font-size:16px;color:rgba(234,217,191,.75);text-decoration:underline;text-underline-offset:4px;padding:8px}
+#race{gap:6px}
+#pulse{position:absolute;left:50%;top:44%;width:62vmin;height:62vmin;margin:-31vmin 0 0 -31vmin;border-radius:50%;border:6px solid var(--teamL);opacity:.2}
+#pulse.on{animation:pulse .5s ease-out}
+#approach{position:absolute;left:50%;top:44%;width:62vmin;height:62vmin;margin:-31vmin 0 0 -31vmin;border-radius:50%;border:5px solid var(--gold);opacity:0;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.8);opacity:.95}100%{transform:scale(1.08);opacity:.2}}
+#grade{position:relative;font-size:120px;line-height:1;min-height:120px;color:var(--rice2);text-shadow:0 6px 30px rgba(0,0,0,.5)}
+#grade[data-g=perfect]{color:var(--gold)}#grade[data-g=off]{color:rgba(234,217,191,.6);font-size:84px}
+#grade.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(1.5);opacity:.3}100%{transform:scale(1);opacity:1}}
+#countText{position:relative;font-size:92px;line-height:1.1;color:var(--gold);min-height:100px}
+.raceInfo{position:relative;font-size:18px;color:var(--rice)}
+#resMine{font-size:20px;color:var(--rice)}
+#resMine b{color:var(--gold);font-size:26px}
+body.flash main::after{content:"";position:fixed;inset:0;background:rgba(255,255,255,.18);pointer-events:none;animation:fl .25s ease-out forwards}
+@keyframes fl{to{opacity:0}}
+#tap{display:none;position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);width:150px;height:150px;border-radius:50%;font:400 64px var(--cal);background:rgba(255,210,122,.95);color:#3a2408;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+body.tapmode[data-s=race] #tap,body.tapmode[data-s=seat] #tap{display:block}
+body.tapmode[data-s=seat] #ready{margin-bottom:150px}
+#scope,#sens{display:none}
+body.debug #scope{display:block;position:fixed;left:8px;right:8px;top:8px;height:120px;width:calc(100% - 16px);background:rgba(0,0,0,.5);border-radius:8px;pointer-events:none}
+body.debug #sens{display:block;position:fixed;left:0;right:0;top:132px;text-align:center;font-size:14px}
+body.offline::before{content:"网络断了，重连中…";position:fixed;left:0;right:0;top:0;z-index:5;background:#b83b2b;color:#fff;text-align:center;font-size:14px;padding:4px}

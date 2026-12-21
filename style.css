@@ -1,0 +1,90 @@
+/* 1rem = 屏宽 1%（按 16:9），投到多大都等比 */
+:root{--deep:#101a30;--rice:#ead9bf;--rice2:#fff4dc;--gold:#ffd27a;--red:#ff5a45;--panel:rgba(10,17,34,.82);
+--cal:"QY Title","STKaiti","Kaiti SC","Noto Serif SC",serif;--song:"QY Song","Songti SC","STSong","Noto Serif SC",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:min(1vw,1.7778vh)}
+html,body{position:fixed;inset:0;overflow:hidden;background:#0b1324;color:var(--rice2);font-family:var(--song);font-weight:700;line-height:1.5}
+.cal{font-family:var(--cal);font-weight:400}
+em{font-style:normal;color:var(--gold)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ui{position:absolute;inset:0;pointer-events:none}
+section{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+body[data-phase=lobby] #lobby,body[data-phase=count] #count,body.go #count,body[data-phase=result] #result{opacity:1;visibility:visible}
+
+/* 顶栏（比赛中） */
+#top{position:absolute;left:0;right:0;top:0;height:7rem;padding:0 3rem;display:flex;align-items:center;gap:3rem;opacity:0;transition:.4s;background:linear-gradient(180deg,rgba(8,14,28,.75),transparent)}
+body[data-phase=race] #top,body[data-phase=result] #top{opacity:1}
+#top .name{font-size:3.6rem;white-space:nowrap}
+.bars{flex:1;display:grid;gap:.7rem;max-width:58rem}
+.bar{display:flex;align-items:center;gap:1rem;font-size:1.6rem}
+.bar[hidden]{display:none}
+body.nb3 #top{height:8.4rem}body.nb3 .bars{gap:.3rem}body.nb3 .bar{font-size:1.4rem}body.nb3 .bar i{height:.8rem}   /* 三条船：三道进度条挤一挤，不出画面 */
+.bar span{color:var(--c);width:4.2rem}
+.bar i{flex:1;height:1rem;border-radius:1rem;background:rgba(255,255,255,.12);overflow:hidden}
+.bar b{display:block;height:100%;background:var(--c);border-radius:1rem;transform:translateX(-100%);transition:transform .25s;will-change:transform}   /* 整条长度、往左挪出去多少：只动合成层，不用每帧重排、重画（以前改 width） */
+#tempo{font-size:2rem;color:var(--rice);margin-left:auto}
+#clock{font-size:3.4rem;min-width:9rem;text-align:right;font-variant-numeric:tabular-nums}
+#clock.hot{color:var(--red)}
+
+/* 候场：只有二维码和房间号（玩法由工作人员当面讲） */
+#lobby .card{position:absolute;right:5rem;top:50%;transform:translateY(-46%);width:30rem;padding:2rem 2rem 1.6rem;border-radius:2rem;background:var(--panel);border:.2rem solid rgba(255,210,122,.5);text-align:center;box-shadow:0 2rem 6rem rgba(0,0,0,.5)}
+#qr{width:26rem;height:26rem;border-radius:1rem;display:block;margin:0 auto;image-rendering:pixelated}
+#lobby .room,#roomMini{font:400 3.4rem/1.2 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.32em;text-indent:.32em;color:var(--rice2);margin-top:1rem}
+
+/* 倒数 */
+#count{display:grid;place-items:center;background:radial-gradient(closest-side,rgba(8,14,28,.55),transparent)}
+#countNum{font-size:24rem;line-height:1;color:var(--gold);text-shadow:0 1rem 4rem rgba(0,0,0,.7)}
+#countNum.beat{animation:beat .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes beat{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:.9}}
+
+/* 结果 */
+#result{display:grid;place-items:end center;padding-bottom:3rem;background:linear-gradient(0deg,rgba(8,14,28,.6),rgba(8,14,28,0) 60%)}
+#result .panel{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:5rem;min-width:62rem;padding:1.4rem 4rem 1.2rem;border-radius:2.4rem;background:var(--panel);border:.25rem solid rgba(255,210,122,.55);text-align:center;box-shadow:0 2rem 6rem rgba(0,0,0,.6)}
+#resTitle{font-size:6.4rem;line-height:1.1;grid-column:1;grid-row:1;align-self:end}
+#resSub{font-size:2.2rem;color:var(--rice);grid-column:1;grid-row:2;align-self:start}
+#resStats{display:flex;justify-content:center;gap:4rem;grid-column:2;grid-row:1/3}
+#resStats .col h3{font-size:2.8rem;color:var(--c)}
+#resStats .col p{font-size:2rem;color:var(--rice)}
+#resStats .col b{color:var(--rice2);font-size:2.6rem}
+
+#net{position:absolute;right:1.6rem;bottom:1rem;font-size:1.2rem;color:rgba(234,217,191,.6);transition:opacity .4s}
+#net[data-s=online]:not(.show){opacity:0} /* 连上了就不显示；断线、或刚按了 Q 换画质时才出来 */
+#net[data-s=offline]{color:#ffb08f}#net[data-s=online]::before{content:"● ";color:#6fe39a}
+#debug{display:none;position:absolute;left:1rem;bottom:1rem;font:1.15rem/1.4 ui-monospace,monospace;color:#cfe;background:rgba(0,0,0,.6);padding:.6rem 1rem;border-radius:.6rem;white-space:pre}
+body.debug #debug{display:block}
+#cover{position:absolute;inset:0;pointer-events:auto;display:grid;place-content:center;gap:1.4rem;background:rgba(8,14,28,.92);color:var(--rice2);border:0;cursor:pointer;font:inherit;text-align:center}
+#cover span{font-size:9rem;line-height:1.1}
+#cover small{font-size:2.4rem;color:var(--gold)}
+#cover kbd{font:1.4rem var(--song);color:rgba(234,217,191,.6)}
+
+/* 鼓点提示：外圈收拢到鼓面的那一刻就是该划的时候 */
+#beat{position:absolute;right:4rem;bottom:4.6rem;width:10rem;height:10rem;opacity:0;transition:opacity .4s}
+body[data-phase=race] #beat,body[data-phase=count] #beat{opacity:1}
+#beat .face{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;font-size:4.6rem;color:rgba(255,244,220,.75);
+  background:radial-gradient(circle,#b53a28 0 54%,#6e1a0f 55% 61%,#e2b45a 62% 67%,rgba(0,0,0,0) 68%);box-shadow:0 1rem 3rem rgba(0,0,0,.55)}
+#beat .ring{position:absolute;inset:-.2rem;border-radius:50%;border:.55rem solid var(--gold);opacity:0;box-shadow:0 0 1.6rem rgba(255,210,122,.6);will-change:transform,opacity}   /* 每帧缩放、变淡：自己一层，只合成不重画（带光晕，重画很贵） */
+#beat.hit .face{color:var(--rice2);animation:beatHit .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes beatHit{0%{transform:scale(1.28);filter:brightness(1.9)}100%{transform:scale(1);filter:none}}
+
+/* 3D 场景上的标签 */
+#tags{position:absolute;inset:0;overflow:hidden}
+.seatTag{position:absolute;left:0;top:0;padding:.1rem .7rem;border-radius:2rem;background:rgba(10,17,34,.72);border:.15rem solid rgba(234,217,191,.35);font-size:1.25rem;color:var(--rice);white-space:nowrap;opacity:0;transition:opacity .25s;will-change:transform,opacity}   /* 每帧跟着人挪：自己一层 */
+.seatTag.on{opacity:1}
+.seatTag.rdy{border-color:var(--gold);color:var(--gold)}
+.pop{position:absolute;left:0;top:0;line-height:1;white-space:nowrap;text-shadow:0 .3rem 1.4rem rgba(0,0,0,.75),0 0 .2rem rgba(0,0,0,.8);will-change:transform,opacity}
+#loading{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:1.6rem;background:#0b1324;transition:opacity .8s,visibility .8s}
+#loading span{font-size:5rem;color:var(--gold)}
+#loading i{display:block;width:24rem;height:.5rem;border-radius:1rem;background:rgba(255,255,255,.12);overflow:hidden}
+#loading b{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+body.loaded #loading{opacity:0;visibility:hidden}
+#net[data-q]::after{content:" · " attr(data-q)}
+
+/* 表演赛（候场没人时机器人比一场）也算候场：只留右下角的小二维码和房间号，比分、倒数、结果、鼓点、准/齐都不显示 */
+#mini{position:absolute;right:2.4rem;bottom:2.4rem;padding:1rem 1rem .6rem;border-radius:1.2rem;background:var(--panel);border:.2rem solid rgba(255,210,122,.5);text-align:center;box-shadow:0 1rem 3rem rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+#qrMini{display:block;width:12rem;height:12rem;border-radius:.6rem;image-rendering:pixelated}
+#roomMini{font-size:1.8rem;margin-top:.4rem}
+body.demo:not([data-phase=lobby]) #mini{opacity:1;visibility:visible}
+body.demo #beat,body.demo #top,body.demo #count,body.demo #result,body.demo .pop{display:none}
+/* 表演赛被打断时闪黑一下，盖住船和镜头跳回起点 */
+#fade{position:absolute;inset:0;background:#05080f;opacity:0;transition:opacity .6s}
+body.cut #fade{opacity:1;transition:none}

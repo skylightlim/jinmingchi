@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#101a30">
+<title>金明池争标 · 上船</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="phone.css">
+</head>
+<body data-s="conn">
+<main>
+  <section id="conn">
+    <h1 class="cal">金明池争标</h1>
+    <p id="connMsg">正在连上大屏…</p>
+  </section>
+
+  <section id="pick">
+    <h1 class="cal">金明池争标</h1>
+    <p class="lead">选一条船</p>
+    <button class="team" data-team="0"><span class="cal">赤龙</span><small id="n0"></small></button>
+    <button class="team" data-team="1"><span class="cal">青龙</span><small id="n1"></small></button>
+    <button class="team" data-team="2" hidden><span class="cal">金龙</span><small id="n2"></small></button>
+    <p class="fine">要用手机的体感，会问一次权限；画面和声音都不会读取。</p>
+  </section>
+
+  <section id="seat">
+    <p class="badge cal" id="seatName"></p>
+    <div class="how">
+      <div class="demo"><i></i></div>
+      <ol>
+        <li>双手握紧手机，<b>举高</b></li>
+        <li>听大屏的鼓声，<b>往下一拉</b></li>
+        <li>全队同一拍拉，船最快</li>
+      </ol>
+    </div>
+    <p id="tryMsg">先试划一下</p>
+    <button id="ready" class="big">准备好了</button>
+    <p class="links"><button id="swap">换船</button><button id="leave">下船</button></p>
+  </section>
+
+  <section id="race">
+    <div id="pulse"></div><div id="approach"></div>
+    <p id="grade" class="cal"></p>
+    <p id="countText" class="cal"></p>
+    <p class="raceInfo"><span id="myStrokes">0</span> 桨 · 看大屏</p>
+  </section>
+
+  <section id="res">
+    <h2 id="resTitle" class="cal"></h2>
+    <p id="resMine"></p>
+    <button id="again" class="big">再来一轮</button>
+    <p class="links"><button id="leave2">下船</button></p>
+  </section>
+
+  <section id="full">
+    <h2 class="cal">船满了</h2>
+    <p>这条船已经坐满四人，换一条吧。</p>
+    <button id="back" class="big">回去选船</button>
+  </section>
+
+  <section id="bye">
+    <h2 class="cal">已下船</h2>
+    <p>谢谢来划龙舟！</p>
+    <button id="rejoin" class="big">重新上船</button>
+  </section>
+
+  <button id="tap">划</button>
+  <canvas id="scope"></canvas>
+  <p id="sens"><label>灵敏度 <input id="sensIn" type="range" min="0.5" max="1.6" step="0.05"></label> <span id="sensV"></span></p>
+</main>
+<script type="module" src="src/phone.js"></script>
+</body>
+</html>

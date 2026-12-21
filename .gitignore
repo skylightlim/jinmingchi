@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+*.blend1
+models/preview/
+__pycache__/
+blender/tex/
+blender/ref/
+.backup/
+
+# kept local, not published
+references/
+WIFI_QR.md
+REALISM_PLAN.md
+thingstodo.md
+# Blender working files: `npm run models` rebuilds models/src, showcase/fetch.py re-downloads the textures
+*.blend
+showcase/tex/

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>金明池争标</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/jsm/"}}</script>
+</head>
+<body data-phase="lobby">
+<canvas id="cv"></canvas>
+<div id="ui">
+  <div id="tags"></div>
+  <div id="loading"><span class="cal">画舫入池</span><i><b id="loadBar"></b></i></div>
+  <header id="top">
+    <div class="name cal">金明池争标</div>
+    <div class="bars">
+      <div class="bar" style="--c:#ff8a6b"><span>赤龙</span><i><b id="bar0"></b></i></div>
+      <div class="bar" style="--c:#7fe3d6"><span>青龙</span><i><b id="bar1"></b></i></div>
+      <div class="bar" id="barRow2" style="--c:#ffd36b" hidden><span>金龙</span><i><b id="bar2"></b></i></div>
+    </div>
+    <div id="tempo"></div>
+    <div id="clock"></div>
+  </header>
+
+  <section id="lobby">
+    <div class="card">
+      <canvas id="qr"></canvas>
+      <p class="room" id="room"></p>
+    </div>
+  </section>
+
+  <section id="count"><div id="countNum" class="cal"></div></section>
+
+  <section id="result">
+    <div class="panel">
+      <h2 id="resTitle" class="cal"></h2>
+      <p id="resSub"></p>
+      <div id="resStats"></div>
+    </div>
+  </section>
+
+  <div id="beat"><i class="ring"></i><b class="face cal">鼓</b></div>
+  <div id="mini"><canvas id="qrMini"></canvas><p id="roomMini"></p></div>
+  <div id="fade"></div>
+  <div id="net"></div>
+  <pre id="debug"></pre>
+  <button id="cover"><span class="cal">金明池争标</span><small>点击开始（开启鼓声与全屏）</small><kbd>空格 开赛 · R 复位 · D 调试 · M 静音 · Q 画质 · 1 / 2 键盘代桨</kbd></button>
+</div>
+<script type="module" src="src/screen.js"></script>
+</body>
+</html>
