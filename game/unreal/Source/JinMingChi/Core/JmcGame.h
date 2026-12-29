@@ -46,6 +46,7 @@ class Game {
   bool onDrum(double at, double now);     // the ear heard the real drum at that moment (game clock)
 
   // 键盘
+  void nearFinish(int team);              // 只给拍照用：这条船马上到终点（−1 = 几条一样远、时间到），后面的一切照常
   void keyStart(double now, int each = 3);              // 空格：开赛（没人就两边各三个机器人）
   void keyReset(double now) { clock(now); backToLobby(); }
   void keyRow(int team, double now);      // 1 赤龙、2 青龙、3 金龙：键盘当桨（调试）

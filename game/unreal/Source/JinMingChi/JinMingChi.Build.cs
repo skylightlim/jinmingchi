@@ -7,7 +7,7 @@ public class JinMingChi : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 		PublicDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "InputCore", "AudioMixer", "AudioCaptureCore" });
-		PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "WebSockets", "RenderCore", "RHI" });
+		PrivateDependencyModuleNames.AddRange(new[] { "Slate", "SlateCore", "WebSockets", "RenderCore", "RHI", "ImageCore" });
 		if (Target.bBuildEditor) PrivateDependencyModuleNames.Add("MovieSceneCapture");      // 录像看动起来的样子（JmcShoot 的 film），只有开发版有
 		// Core/：和引擎无关的游戏本体（Tests/ 里用 CMake 单独编、单独测）；Unreal/：接到引擎上的薄薄一层
 		PrivateIncludePaths.AddRange(new[] { Path.Combine(ModuleDirectory, "Core"), Path.Combine(ModuleDirectory, "Unreal") });

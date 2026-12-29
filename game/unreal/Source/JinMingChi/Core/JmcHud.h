@@ -21,10 +21,11 @@ struct HudCmd {
     Glow,     // 椭圆光斑：x y w h；中心 fill 往边上淡到 fill2
     Ring,     // 圆环：x y 圆心，w 外半径，borderW 线宽，fill 颜色，shadow 光晕
     Text,     // 一行字：x y 是锚点（竖直方向在行中间），align 0 左 0.5 中 1 右；size 字号；spacing 字距（em）；scale 绕字中心缩放
-    Qr        // 二维码：x y w 正方形（含四周 3 格留白），radius 圆角，fill 深色格，fill2 底
+    Qr,       // 二维码：x y w 正方形（含四周 3 格留白），radius 圆角，fill 深色格，fill2 底
+    Image     // Content/Data/art 里的一张图（text 是名字）：x y w h；只画它的 u0..u1、v0..v1 这一块（从左上往右下 0 到 1）；fill 乘上去的颜色和透明度
   } kind = Kind::Box;
   double x = 0, y = 0, w = 0, h = 0, radius = 0, borderW = 0, size = 0, align = 0, spacing = 0, scale = 1;
-  double shadowY = 0, shadowBlur = 0;
+  double shadowY = 0, shadowBlur = 0, u0 = 0, u1 = 1, v0 = 0, v1 = 1;
   Rgba fill, fill2, border, shadow{0, 0, 0, 0};
   bool gradient = false;
   Font font = Font::Song;
@@ -56,7 +57,8 @@ class Hud {
   double em(const std::string& s, Font f) const;
   HudCmd& box(double x, double y, double w, double h, double r, Rgba fill);
   HudCmd& text(const std::string& s, double x, double y, double size, Font f, Rgba c, double align = 0);
-  void panel(double x, double y, double w, double h, double r, double bw, double ba, double sy, double sb, double sa, double a);
+  HudCmd& image(const char* name, double x, double y, double w, double h, double a, double light = 1);
+  void hanging(const QrCode& qr, double x, double y, double s, double t, double a);
   void lobby(double a, double H, double W);
   void top(const Game& g, double a, double W, double dt);
   void count(const Game& g, double a, double W, double H);
@@ -65,9 +67,8 @@ class Hud {
 
   std::vector<HudCmd> out_;
   QrCode qr_, wifi_;
-  std::string room_, wifiLabel_, word_, title_, sub_;
-  double wordAt_ = -9, last_ = -1, bar_[cfg::MAX_BOATS] = {};
-  Rgba titleColor_;
+  std::string room_, wifiLabel_, word_, sub_;
+  const char* silk_ = ""; double wonAt_ = -99, wordAt_ = -9, last_ = -1, bar_[cfg::MAX_BOATS] = {};
   std::vector<Col> cols_;
   std::vector<Pop> pops_;
   Fade lobby_, count_, top_, result_, mini_, net_, load_, soon_; int soonN_ = 0;

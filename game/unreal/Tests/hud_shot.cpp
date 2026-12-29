@@ -19,6 +19,10 @@ static std::string html(const std::vector<HudCmd>& cmds) {
       case HudCmd::Kind::Text:
         std::snprintf(b, sizeof b, "<b class=f%d style=\"left:%.3frem;top:%.3frem;font-size:%.3frem;color:%s;letter-spacing:%.3fem;text-indent:%.3fem;transform:translate(%.1f%%,-50%%) scale(%.4f);text-shadow:0 %.2frem %.2frem %s\">", static_cast<int>(c.font), c.x, c.y, c.size, f.c_str(), c.spacing, c.align > 0 ? c.spacing : 0, -100 * c.align, c.scale, c.shadowY, c.shadowBlur, sh.c_str());
         o += b; o += c.text + "</b>\n"; continue;
+      case HudCmd::Kind::Image: {                            // the part v0..v1 of the picture, stretched over the box
+        const double all = c.h / std::max(1e-6, c.v1 - c.v0), wide = c.w / std::max(1e-6, c.u1 - c.u0);
+        std::snprintf(b, sizeof b, "<i style=\"left:%.3frem;top:%.3frem;width:%.3frem;height:%.3frem;opacity:%.4f;filter:brightness(%.3f);background:url(/art/%s.png) %.4frem %.4frem/%.3frem %.3frem no-repeat\"></i>\n", c.x, c.y, c.w, c.h, c.fill.a, c.fill.r, c.text.c_str(), -c.u0 * wide, -c.v0 * all, wide, all); break;
+      }
       case HudCmd::Kind::Qr: {
         const int n = c.qr->size, m = n + 6; std::string d; for (int r = 0; r < n; r++) for (int k = 0; k < n; k++) if (c.qr->dark(r, k)) { std::snprintf(b, sizeof b, "M%d %dh1v1h-1z", k + 3, r + 3); d += b; }
         std::snprintf(b, sizeof b, "<svg viewBox=\"0 0 %d %d\" shape-rendering=crispEdges style=\"left:%.3frem;top:%.3frem;width:%.3frem;height:%.3frem;border-radius:%.3frem;background:%s;fill:%s\"><path d=\"", m, m, c.x, c.y, c.w, c.h, c.radius, g.c_str(), f.c_str()); o += b; o += d + "\"/></svg>\n"; continue; }
@@ -54,7 +58,7 @@ int main(int argc, char** argv) {
     if (m < marks.size()) std::printf("没等到：%s\n", marks[m].first.c_str());
   };
   play(2, "", {{"lobby", [](const Game& g) { return g.phaseTime() > 1; }}, {"count", [](const Game& g) { return g.phase() == Phase::Count && g.rel() > -1.4; }}, {"race", [](const Game& g) { return g.phase() == Phase::Race && g.rel() > beatAt(20) + 0.5; }},
-               {"hit", [](const Game& g) { return g.phase() == Phase::Race && g.rel() > beatAt(24) + 0.15; }}, {"result", [](const Game& g) { return g.phase() == Phase::Result && g.phaseTime() > 1.5; }}}, false);
+               {"hit", [](const Game& g) { return g.phase() == Phase::Race && g.rel() > beatAt(24) + 0.15; }}, {"unroll", [](const Game& g) { return g.phase() == Phase::Result && g.phaseTime() > 0.5; }}, {"result", [](const Game& g) { return g.phase() == Phase::Result && g.phaseTime() > 3; }}}, false);
   play(3, "Booth 2026:a;b c", {{"wifi", [](const Game& g) { return g.phaseTime() > 1; }}, {"race3", [](const Game& g) { return g.phase() == Phase::Race && g.rel() > beatAt(20) + 0.5; }}, {"result3", [](const Game& g) { return g.phase() == Phase::Result && g.phaseTime() > 1.5; }}}, false);
   {   // 候场，六个人里有一个点了准备：二维码底下说还等几秒
     Venue v; AppOptions o; o.room = "KM7Q4"; o.boats = 3; App app(o, v, nullptr, [] { return 0.0; }); double t = 100;

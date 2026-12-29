@@ -22,9 +22,11 @@ public:
 private:
 	FSlateFontInfo FontOf(jmc::Font Font, double Px, double Spacing) const;
 	const FSlateBrush* QrBrush(const jmc::QrCode* Qr) const;
+	void LoadArt(double Rem) const;                          // Content/Data/art/*.png，缩到这块屏幕上要的大小：图是照 44 像素一个 rem 画的
 
 	TSharedPtr<const FCompositeFont> Faces[3];
 	TStrongObjectPtr<UTexture2D> SoftTex, GlowTex;
+	mutable TMap<FString, TStrongObjectPtr<UTexture2D>> Arts; mutable double ArtRem = 0;
 	mutable TMap<const jmc::QrCode*, TPair<TStrongObjectPtr<UTexture2D>, TSharedPtr<FSlateBrush>>> Qrs;
 	mutable TArray<TSharedPtr<FSlateBrush>> Brushes;       // 这一帧用到的画刷：要活到画完
 	TSharedPtr<FSlateBrush> Glow;

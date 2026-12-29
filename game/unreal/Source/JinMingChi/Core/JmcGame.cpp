@@ -177,6 +177,11 @@ void Game::maybeDemo() {
 // 表演赛中途有人扫码上船、比赛中人都走光了：画面闪黑一下，船和镜头直接回起点（不开马达回去），空出座位给真人
 void Game::cutHome() { cutAt_ = now_; backToLobby(); stage_.home(); }
 
+void Game::nearFinish(int team) {
+  if (phase_ != Phase::Race) return;
+  if (team < 0) { finish(-1); return; }
+  for (int i = 0; i < opt_.boats; i++) dist_[i] = i == team ? cfg::LEN : 84 - 3 * i;
+}
 void Game::keyStart(double now, int each) {
   clock(now);
   if (phase_ != Phase::Lobby) return;

@@ -5,6 +5,7 @@
 !/README.md
 !/boat/
 !/chime/
+!/city/
 !/clothes/
 !/docs/
 !/game/
@@ -20,6 +21,8 @@
 !/boat/fonts/
 /chime/*
 !/chime/*.py
+/city/*
+!/city/facade.py
 /clothes/*
 !/clothes/*.py
 !/clothes/*.c

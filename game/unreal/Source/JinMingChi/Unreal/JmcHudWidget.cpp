@@ -5,6 +5,9 @@
 #include "Fonts/CompositeFont.h"
 #include "Fonts/FontMeasure.h"
 #include "Framework/Application/SlateApplication.h"
+#include "HAL/FileManager.h"
+#include "ImageCore.h"
+#include "ImageUtils.h"
 #include "JmcConvert.h"
 #include "Misc/Paths.h"
 #include "Rendering/DrawElements.h"
@@ -57,11 +60,25 @@ const FSlateBrush* SJmcHud::QrBrush(const QrCode* Qr) const {
 	return E.Value.Get();
 }
 
+void SJmcHud::LoadArt(double Rem) const {
+	ArtRem = Rem; Arts.Reset();
+	const FString Dir = FPaths::ProjectContentDir() / TEXT("Data/art"); TArray<FString> Files; IFileManager::Get().FindFiles(Files, *(Dir / TEXT("*.png")), true, false);
+	for (const FString& F : Files) {
+		FImage Full, Small; if (!FImageUtils::LoadImage(*(Dir / F), Full)) { UE_LOG(LogTemp, Warning, TEXT("[jmc] cannot read %s"), *F); continue; }
+		const double K = FMath::Min(1.0, Rem / 44 * 1.25);           // a little finer than the screen: the slices are never shown exactly pixel on pixel
+		FImageCore::ResizeImageAllocDest(Full, Small, FMath::Max(1, FMath::RoundToInt(Full.SizeX * K)), FMath::Max(1, FMath::RoundToInt(Full.SizeY * K)), ERawImageFormat::BGRA8, EGammaSpace::sRGB);
+		UTexture2D* T = FImageUtils::CreateTexture2DFromImage(Small); if (!T) continue;
+		T->Filter = TF_Bilinear; T->AddressX = T->AddressY = TA_Clamp; T->NeverStream = true; T->UpdateResource(); Arts.Add(FPaths::GetBaseFilename(F)).Reset(T);
+	}
+	UE_LOG(LogTemp, Display, TEXT("[jmc] %d pictures for the screen at %.1f pixels to a rem"), Arts.Num(), Rem);
+}
+
 int32 SJmcHud::OnPaint(const FPaintArgs&, const FGeometry& Geo, const FSlateRect&, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle&, bool) const {
 	if (!Source) return Layer;
 	const FVector2D Size = Geo.GetLocalSize();
 	const double R = Hud::rem(Size.X, Size.Y);
 	Brushes.Reset();
+	if (R > 1 && FMath::Abs(R - ArtRem) > 0.5) LoadArt(R);         // at the first picture, while the loading card is up, and when the window gets another size
 	const auto At = [&](double X, double Y, double W, double H) { return Geo.ToPaintGeometry(FVector2f(W * R, H * R), FSlateLayoutTransform(FVector2f(X * R, Y * R))); };
 	const auto Round = [&](double X, double Y, double W, double H, double Rad, const Rgba& Fill, const Rgba& Line, double LineW) {
 		const TSharedPtr<FSlateBrush> B = MakeShared<FSlateRoundedBoxBrush>(FSlateColor(JmcUe::Ui(Fill)), float(Rad * R), FSlateColor(JmcUe::Ui(Line)), float(LineW * R));
@@ -103,6 +120,13 @@ int32 SJmcHud::OnPaint(const FPaintArgs&, const FGeometry& Geo, const FSlateRect
 				Layer++;
 			}
 			Draw(FVector2f::ZeroVector, C.fill); Layer++;
+			break;
+		}
+		case HudCmd::Kind::Image: {
+			const TStrongObjectPtr<UTexture2D>* T = Arts.Find(JmcUe::Str(C.text)); if (!T) break;
+			const TSharedPtr<FSlateBrush> B = MakeShared<FSlateBrush>();
+			B->DrawAs = ESlateBrushDrawType::Image; B->ImageSize = FVector2D(C.w * R, C.h * R); B->SetResourceObject(T->Get()); B->SetUVRegion(FBox2f(FVector2f(float(C.u0), float(C.v0)), FVector2f(float(C.u1), float(C.v1)))); Brushes.Add(B);
+			FSlateDrawElement::MakeBox(Out, Layer, At(C.x, C.y, C.w, C.h), B.Get(), ESlateDrawEffect::NoPixelSnapping, JmcUe::Ui(C.fill)); Layer++;
 			break;
 		}
 		case HudCmd::Kind::Qr:

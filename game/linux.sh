@@ -7,7 +7,7 @@
 #   shots '<list>' [options]   pictures without a window and without sound, into game/out/here
 #   icon       "Dragon Boat" in the start menu
 me="$(realpath "$0")"; set -euo pipefail; cd "$(dirname "$(realpath "$0")")"; e="${UE_ROOT:-$HOME/UnrealEngine-5.9}/Engine"; p="$PWD/linux"
-setup() { mkdir -p "$p/Content/Data"; for x in Config Source Binaries Intermediate JinMingChi.uproject; do [ -e "$p/$x" ] || ln -s "../unreal/$x" "$p/$x"; done; for x in audio fonts scene.json venue.json; do ln -sfn "../../../unreal/Content/Data/$x" "$p/Content/Data/$x"; done; }
+setup() { mkdir -p "$p/Content/Data"; for x in Config Source Binaries Intermediate JinMingChi.uproject; do [ -e "$p/$x" ] || ln -s "../unreal/$x" "$p/$x"; done; for x in art audio fonts scene.json venue.json; do ln -sfn "../../../unreal/Content/Data/$x" "$p/Content/Data/$x"; done; }
 run() { ulimit -c 0; for _ in $(seq 1 40); do systemctl --user is-active -q jmc-game.scope || break; sleep .5; done
   exec systemd-run --user --scope --quiet --collect --unit=jmc-game -p MemoryHigh=8500M -p MemoryMax=10000M -p MemorySwapMax=4G -p OOMPolicy=kill "$e/Binaries/Linux/UnrealEditor" "$p/JinMingChi.uproject" "${MAP:-/Game/Game/Lake}?game=/Script/JinMingChi.JmcGameMode" "$@" \
     -game -DeviceProfile=JmcLight -NoSplash -NoLiveCoding -NoAnalytics -unattended '-DDC=(InstalledEnginePak,Local)' -LocalDataCachePath="$PWD/../metahuman/MHTest/DerivedDataCache" '-ini:Engine:[DevOptions.Shaders]:PercentageUnusedShaderCompilingThreads=65' -abslog="$PWD/out/here/game.log"; }

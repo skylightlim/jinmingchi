@@ -82,7 +82,7 @@ void FJmcShoot::Begin(jmc::App& App, double Now) {
 	if (!P.Set.IsEmpty()) { if (!IConsoleManager::Get().ProcessUserConsoleInput(*P.Set, *GLog, GWorld) && GEngine) GEngine->Exec(GWorld, *P.Set); Report += TEXT("-- ") + P.Set + TEXT("\n"); return; }
 	if (P.Name == TEXT("ui")) { bUi = !bUi; return; }
 	if (P.Name == TEXT("go")) { App.game().keyStart(Now, jmc::cfg::SEATS); return; }          // every seat taken: the heaviest race
-	if (P.Name == TEXT("end")) return;
+	if (P.Name == TEXT("end") || P.Name == TEXT("near")) return;
 	if (P.Name == TEXT("film")) {
 #if WITH_EDITOR
 		FString To; FParse::Value(FCommandLine::Get(), TEXT("-jmcfilm="), To); UGameEngine* E = Cast<UGameEngine>(GEngine);
@@ -121,7 +121,8 @@ void FJmcShoot::Tick(jmc::App& App, double Now, double Dt) {
 #endif
 	if (Rest > 0) { if (--Rest > 0) return; }                         // 刚按下快门：图要到这一帧画完才存
 	else if (At >= 0) {
-		const FStop& P = Stops[At]; const bool bPicture = P.Wait <= 0 && P.Set.IsEmpty() && P.Key.IsEmpty() && P.Name != TEXT("go") && P.Name != TEXT("ui") && P.Name != TEXT("film") && P.Name != TEXT("end");
+		const FStop& P = Stops[At]; const bool bPicture = P.Wait <= 0 && P.Set.IsEmpty() && P.Key.IsEmpty() && P.Name != TEXT("go") && P.Name != TEXT("ui") && P.Name != TEXT("film") && P.Name != TEXT("end") && P.Name != TEXT("near");
+		if (P.Name == TEXT("near")) { if (App.game().phase() != jmc::Phase::Race && Now - Since < 60) return; App.game().nearFinish(P.Team); }
 		if (P.Name == TEXT("end") && App.game().phase() != jmc::Phase::Result && Now - Since < 300) return;
 		if (bPicture && FAssetCompilingManager::Get().GetNumRemainingAssets() > 0) { Since = Now; Frames = 0; Sum = Worst = Gpu = Game = Draw = 0; return; }      // 还在编着色器、贴图：等编完再从头数
 		const double Need = P.Wait > 0 ? P.Wait : bPicture ? Settle : 0;
