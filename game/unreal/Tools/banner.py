@@ -8,8 +8,8 @@ from pathlib import Path
 import cv2, numpy as np
 from PIL import Image, ImageDraw, ImageFont
 R = Path(__file__).resolve().parents[3]; CL = R / 'clothes/fabric'; OUT = R / 'game/unreal/Content/Data/art'; K = 88
-W, H = 17., 48.                                                         # the silk, rem; JmcHud.cpp knows these too
-PLATE = (1.5, 36.1, 15.5, 46.2); DRAGON = (8.5, 5.15, 8.5); CHARS = (8.5, 9.75, 6.45, 6.45)      # x0 y0 x1 y1 · middle, width · middle x, top, pitch, size
+W, H = 19., 48.                                                         # the silk, rem; JmcHud.cpp knows these too
+PLATE = (1.5, 36.3, 17.5, 47.2); DRAGON = (9.5, 4.35, 7.2); CHARS = (9.5, 8.05, 6.95, 7.35)      # x0 y0 x1 y1 · middle, width · middle x, top, pitch, size
 hexc = lambda h: np.array([int(h[i:i + 2], 16) / 255 for i in (5, 3, 1)], 'f4')                           # BGR
 KIND = dict(red=('赤龙夺标', '#8f1319', '#5c0b10', '#f7e6c2', '#d8a448'), green=('青龙夺标', '#1d5359', '#0b2a2f', '#f7e6c2', '#d8a448'), gold=('金龙夺标', '#d3a53a', '#7d1a14', '#8e1a14', '#8a3a14'), draw=('并驾齐驱', '#262f58', '#12162e', '#f7e6c2', '#d8a448'))      # words, field, edge, stitches, dragon tint for gold
 soft = lambda d, w=.03: np.clip(d / w + .5, 0, 1)
@@ -85,7 +85,7 @@ def parts():
         nn = np.stack([-sl * nz * 0 - sl, u, nz], -1); nn /= np.linalg.norm(nn, axis=-1, keepdims=True); l = np.array([.35, -.62, .70]); l /= np.linalg.norm(l); hv = l + [0, 0, 1]; hv /= np.linalg.norm(hv); lam = np.clip(nn @ l, 0, 1); hal = np.clip(nn @ hv, 0, 1); rng = np.random.default_rng(seed); gr = cv2.GaussianBlur(cv2.resize(rng.random((m // 3, n // 60)).astype('f4'), (n, m), interpolation=cv2.INTER_CUBIC), (0, 0), 1)
         w = hexc(wood) * (.8 + .4 * gr)[..., None]; g = hexc('#d9a545') * (.92 + .16 * gr)[..., None]; c = np.where(cap[..., None], g * (.18 + .75 * lam)[..., None] + (hal ** 18 * .8)[..., None] * np.array([.55, .82, 1.]), w * (.22 + .9 * lam)[..., None] + (hal ** 46 * .5)[..., None] * np.array([.6, .82, 1.])); return c.astype('f4'), soft(r - np.abs(y), .03) * soft(r - .02, .02)
     knob = [(0, .0), (.04, .22), (.14, .38), (.30, .50), (.52, .56), (.74, .50), (.90, .36), (.96, .30), (1.0, .46), (1.12, .50), (1.20, .46), (1.24, .36), (1.36, .36), (1.40, .50), (1.50, .50), (1.52, .40)]
-    save('rod', *turned(20.4, knob + [(10, .40)], '#5a1410', 1)); big = [(x, r * 1.35) for x, r in knob]; save('roller', *turned(20.4, big + [(10, .58)], '#5a1410', 2)); save('rod_card', *turned(33.4, knob + [(10, .40)], '#5a1410', 3)); save('roller_card', *turned(33.4, big + [(10, .58)], '#5a1410', 4))
+    save('rod', *turned(22.4, knob + [(10, .40)], '#5a1410', 1)); big = [(x, r * 1.35) for x, r in knob]; save('roller', *turned(22.4, big + [(10, .58)], '#5a1410', 2)); save('rod_card', *turned(33.4, knob + [(10, .40)], '#5a1410', 3)); save('roller_card', *turned(33.4, big + [(10, .58)], '#5a1410', 4))
     c = 60 * K; x, y = np.meshgrid((np.arange(c, dtype='f4') + .5) / K, (np.arange(int(.5 * K), dtype='f4') + .5) / K - .25); tw = np.sin(6.283 * (x / .30 + y / .16 * .3)); u = np.clip(y / .16, -1, 1); save('cord', GOLD * ((.35 + .75 * np.sqrt(1 - u * u) * (1 - .35 * u)) * (1 + .25 * tw))[..., None], soft(.16 - np.abs(y)))
     n, m = int(2.0 * K), int(6.4 * K); x, y = np.meshgrid((np.arange(n, dtype='f4') + .5) / K - 1., (np.arange(m, dtype='f4') + .5) / K); rng = np.random.default_rng(5); col = np.zeros((m, n, 3), 'f4'); al = np.zeros((m, n), 'f4'); red, gold = hexc('#a8181c'), hexc('#dba748')
     def put(a, c): nonlocal_ = np.clip(a, 0, 1)[..., None]; col[:] = col * (1 - nonlocal_) + c * nonlocal_; al[:] = np.maximum(al, nonlocal_[..., 0])

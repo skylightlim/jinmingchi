@@ -52,7 +52,7 @@ class Hud {
  private:
   struct Fade { double from = 0, to = 0, t0 = -9, dur = 0.45; double at(double t) const; void go(double v, double t); };
   struct Pop { std::string text; Rgba color; double size, t0; int team, seat; };
-  struct Col { std::string name; Rgba color; bool pacer; int strokes, acc, sync; bool solo; };
+  struct Col { bool pacer; int strokes, acc, sync; bool solo; };
 
   double em(const std::string& s, Font f) const;
   HudCmd& box(double x, double y, double w, double h, double r, Rgba fill);

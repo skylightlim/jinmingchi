@@ -75,11 +75,11 @@ void Hud::onEvents(const std::vector<Event>& ev, const Game& g) {
     char b[64];
     static constexpr const char* SILK[] = {"win_red", "win_green", "win_gold"};
     silk_ = w < 0 ? "win_draw" : SILK[w]; wonAt_ = g.now();
-    if (w >= 0 && g.dist(w) >= cfg::LEN) { std::snprintf(b, sizeof b, "用时 %.1f 秒", g.finishRel()); sub_ = b; } else sub_ = "时间到，比谁划得远";
+    if (w >= 0 && g.dist(w) >= cfg::LEN) { std::snprintf(b, sizeof b, "用时 %.1f 秒", g.finishRel()); sub_ = b; } else sub_ = "时间到";
     cols_.clear();
     for (int i = 0; i < g.boats(); i++) {
       const TeamStats& s = g.stats(i);
-      cols_.push_back({teamInfo(i).name, rgb(teamInfo(i).dark), g.pacer(i), s.strokes, s.strokes ? static_cast<int>(std::floor((s.perfect + s.good * 0.5) / s.strokes * 100 + 0.5)) : 0, s.sync, g.crew(i) < 2});
+      cols_.push_back({g.pacer(i), s.strokes, s.strokes ? static_cast<int>(std::floor((s.perfect + s.good * 0.5) / s.strokes * 100 + 0.5)) : 0, s.sync, g.crew(i) < 2});
     }
   }
 }
@@ -164,16 +164,16 @@ void Hud::count(const Game& g, double a, double W, double H) {
 }
 
 // 锦标：赢家颜色的一幅绣金绸，从左上角的轴上放下来，轻轻摆。左边三分之一是水面，船和人在右边，一个也不挡。
-// 绸子、轴、穗子是图（Tools/banner.py 画的，字也绣在上面），用时和桨数是写上去的。绸子自己的尺寸：17 × 48，浅色的框 1.5..15.5 × 36.1..46.2
+// 绸子、轴、穗子是图（Tools/banner.py 画的，字也绣在上面），用时和桨数是写上去的。绸子自己的尺寸：19 × 48，浅色的框 1.5..17.5 × 36.3..47.2
 void Hud::result(const Game& g, double a, double, double) {
-  constexpr double S = 0.95, X = 4.6, Y = 1.75, SW = 17, SH = 48, ROD = 20.4, KNOB = 2.2;
+  constexpr double S = 1.04, X = 3.4, Y = 1.5, SW = 19, SH = 48, ROD = 22.4, KNOB = 2.2, TASSEL = 0.63;
   constexpr int N = 64;
   const double t = g.now() - wonAt_, u = clampd((t - 0.1) / 1.5, 0, 1), k = 1 - std::pow(1 - u, 2.6), down = SH * k;
   const double swing = 0.16 + 1.1 * k * std::exp(-std::max(0.0, t - 1.0) * 0.9);
   const auto sway = [&](double y) { return swing * std::pow(clampd(y / SH, 0, 1.2), 1.4) * std::sin(t * 1.9 - y * 0.018); };      // 越往下摆得越开
   const auto px = [&](double x, double y) { return X + (x + 1.7 + sway(y)) * S; };
   const auto py = [&](double y) { return Y + y * S; };
-  for (const double x : {3.2, 13.8}) box(px(x, 0) - 0.07, 0, 0.14, Y, 0, rgb(0xb98a3c, a));                        // 两根挂绳
+  for (const double x : {3.6, 15.4}) box(px(x, 0) - 0.07, 0, 0.14, Y, 0, rgb(0xb98a3c, a));                        // 两根挂绳
   HudCmd& sh = box(px(0, down * 0.6), py(0), SW * S, down * S, 0, {0, 0, 0, 0}); sh.shadowY = 0.8; sh.shadowBlur = 3; sh.shadow = {0, 0, 0, 0.6 * a};
   for (int i = 0; i < N; i++) {                            // 一条一条地画，每条挪一点点，还有一道光慢慢往下走：软的，不是一块板
     const double y0 = SH * i / N, y1 = std::min(down, SH * (i + 1) / N); if (y1 <= y0) break;
@@ -181,24 +181,24 @@ void Hud::result(const Game& g, double a, double, double) {
   }
   image("win_rod", px(-1.7, 0), py(-KNOB / 2), ROD * S, KNOB * S, a);
   const double fat = 1 + 0.45 * (1 - k), end = px(-1.7, down);
-  for (const double x : {-0.95, SW + 0.95}) for (int i = 0; i < 8; i++) { HudCmd& c = image("win_tassel", px(x - 1, down + i * 0.8 + 0.4), py(down + 0.1 + i * 0.8), 2 * S, 0.8 * S, a); c.v0 = i / 8.0; c.v1 = (i + 1) / 8.0; }
+  for (const double x : {-0.95, SW + 0.95}) for (int i = 0; i < 8; i++) { HudCmd& c = image("win_tassel", px(x - TASSEL, down + (i * 0.8 + 0.4) * TASSEL), py(down + 0.1 + i * 0.8 * TASSEL), 2 * TASSEL * S, 0.8 * TASSEL * S, a); c.v0 = i / 8.0; c.v1 = (i + 1) / 8.0; }
   image("win_roller", end, py(down - KNOB / 2 * fat), ROD * S, KNOB * fat * S, a);
 
   // 浅色的框里：用时，下面一张小表，一条船一行
   const Rgba ink = rgb(0x2c1a10);
   const auto put = [&](const std::string& s, double x, double y, double size, Rgba c, double align = 0.5) {
-    const double see = a * clampd((down - y - 1.2) / 1.5, 0, 1); if (see > 0.002) text(s, px(x, y), py(y), size * S, Font::Song, dim(c, see), align);
+    const double see = a * clampd((down - y - 0.8) / 1.1, 0, 1); if (see > 0.002) text(s, px(x, y), py(y), size * S, Font::Song, dim(c, see), align);
   };
-  const size_t n = cols_.size(); const double first = n > 2 ? 41.55 : 42.0, step = n > 2 ? 1.62 : 2.1, size = n > 2 ? 1.42 : 1.5;
-  const double room = 12.4, wide = em(sub_, Font::Song);
-  put(sub_, SW / 2, 38.0, std::min(2.15, room / std::max(1.0, wide)), ink);
+  const size_t n = cols_.size(); const double first = n > 2 ? 42.6 : 43.1, step = n > 2 ? 1.72 : 2.35, size = n > 2 ? 1.7 : 2.0;
+  put(sub_, SW / 2, 38.35, std::min(2.9, 14.6 / std::max(1.0, em(sub_, Font::Song))), ink);
   const bool some = std::any_of(cols_.begin(), cols_.end(), [](const Col& c) { return !c.pacer; });
-  constexpr double C1 = 7.2, C2 = 10.6, C3 = 13.75;
-  if (some) { put("桨", C1, 40.1, 1.05, dim(ink, 0.8)); put("踩准", C2, 40.1, 1.05, dim(ink, 0.8)); put("齐桨", C3, 40.1, 1.05, dim(ink, 0.8)); }
+  constexpr double C1 = 6.5, C2 = 11.0, C3 = 15.3;
+  if (some) { put("桨", C1, 41.0, 1.4, dim(ink, 0.85)); put("踩准", C2, 41.0, 1.4, dim(ink, 0.85)); put("齐桨", C3, 41.0, 1.4, dim(ink, 0.85)); }
+  static constexpr const char* BADGE[] = {"win_badge_red", "win_badge_green", "win_badge_gold"};
   for (size_t i = 0; i < n; i++) {
-    const Col& c = cols_[i]; const double y = first + step * static_cast<double>(i);
-    put(c.name, 2.3, y, size, c.color, 0);
-    if (c.pacer) { put("官船陪跑", C2, y, size * 0.88, dim(ink, 0.8)); continue; }
+    const Col& c = cols_[i]; const double y = first + step * static_cast<double>(i), d = size * 1.12, see = a * clampd((down - y - 0.8) / 1.1, 0, 1);
+    if (see > 0.002) image(BADGE[i], px(3.4 - d / 2, y), py(y - d / 2), d * S, d * S, see);
+    if (c.pacer) { put("官船陪跑", C2, y, size * 0.92, dim(ink, 0.85)); continue; }
     put(std::to_string(c.strokes), C1, y, size, ink); put(std::to_string(c.acc) + "%", C2, y, size, ink); put(c.solo ? "—" : std::to_string(c.sync), C3, y, size, ink);
   }
 }
