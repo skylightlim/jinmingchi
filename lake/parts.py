@@ -1,0 +1,48 @@
+# parts.py (blender -b -P lake/parts.py [-- --look]): what stands at the real lake, in the Song way: out/parts.fbx with 'pavilion' (as at Tasik Varsiti: square posts, two roofs of dark red half-round tiles; 6.6 m wide, 5.4 m high, origin on the ground in the middle) and 'jetty' (thick worn planks with gaps, square posts; 7 x 3.2 m, origin at the shore end on the water, runs out along +x). out/parts.png: a look.
+# Slots: tile, wood, stone, plank. Colours: R shade of the piece, G worn or mossy, B dirt.
+import bpy, math, os, sys, numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); sys.path.insert(0, HERE); from net import *; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; R = np.random.default_rng(5); TILE, WOOD, STONE, PLANK = range(4); SLOTS = ('tile', 'wood', 'stone', 'plank')
+def roof(net, E, T, z0, H, lift, gap=.205, r=.056):          # four sides, half width E at the eaves and T at the top; rows of cover tiles over pans, each tile 0.3 m
+    def S(u, v, up=0.): h = E + (T - E) * v; return np.stack([u, -h, z0 + H * (.52 * v + .48 * v * v) + lift * np.clip(np.abs(u) / np.maximum(h, .01), 0, 1) ** 3.5 * (1 - v) ** 2 + up], -1)
+    slope = math.hypot(E - T, H)
+    for side in range(4):
+        M = turn(side * math.pi / 2).T; rows = np.arange(-math.floor((E - .06) / gap), math.floor((E - .06) / gap) + 1) * gap
+        nv, nu = 14, 40; v = np.linspace(0, 1, nv); V = np.concatenate([S(np.linspace(-1, 1, nu) * (E + (T - E) * q), np.full(nu, q)) for q in v]); F = [(j * nu + i, j * nu + i + 1, (j + 1) * nu + i + 1, (j + 1) * nu + i) for j in range(nv - 1) for i in range(nu - 1)]; net.add(V @ M, F, TILE, np.tile([.25, .3, .9, 1], (len(V), 1)), V[:, :2])          # pans
+        W = V - [0, 0, .075]; net.add(W @ M, [f[::-1] for f in F], WOOD, np.tile([.3, .2, .5, 1], (len(V), 1)), V[:, :2])          # boards under them
+        e = np.linspace(-E, E, nu); lip = np.concatenate([S(e, 0 * e, .012), S(e, 0 * e, -.10)]); net.add(lip @ M, [(i + nu, i + nu + 1, i + 1, i) for i in range(nu - 1)], WOOD, np.tile([.35, .3, .3, 1], (2 * nu, 1)), np.stack([np.tile(e, 2), np.repeat([0, .11], nu)], -1))
+        for u in rows:
+            top = min(1., (E - abs(u)) / (E - T)) if abs(u) > T else 1.; n = max(1, int(round(top * slope / .30)))
+            for k in range(n):          # one cover tile after the other, each a little wider at its lower end
+                a, b = top * k / n, top * min(1, (k + 1.12) / n); q = np.linspace(a, b, 3); c = S(np.full(3, u), q, .004); t = unit(np.gradient(c, axis=0)); up = unit(np.cross(np.array([1., 0, 0]), t)); g = np.linspace(-.15, math.pi + .15, 8); rr = r * np.linspace(1.10, .90, 3) * R.uniform(.97, 1.03); V = (c[:, None] + rr[:, None, None] * (np.cos(g)[None, :, None] * np.array([1., 0, 0]) + np.sin(g)[None, :, None] * up[:, None])).reshape(-1, 3) + R.normal(0, .0025, 3); s = R.uniform(0, 1); wear = np.clip(R.normal(.35, .25), 0, 1)
+                net.add(V @ M, [(j * 8 + i + 1, j * 8 + i, (j + 1) * 8 + i, (j + 1) * 8 + i + 1) for j in range(2) for i in range(7)], TILE, np.stack([np.full(24, s), np.full(24, wear), np.repeat([.0, .25, .6], 8), np.ones(24)], -1), np.stack([np.tile(g * r, 3), np.repeat(q * slope, 8)], -1))
+                if k == 0: m = c[0]; D = np.vstack([m, m + rr[0] * (np.cos(np.linspace(0, 2 * math.pi, 15))[:, None] * np.array([1., 0, 0]) + np.sin(np.linspace(0, 2 * math.pi, 15))[:, None] * up[0])]); net.add(D @ M, [(0, i + 1, i + 2) for i in range(14)], TILE, np.tile([s, .5, .2, 1], (16, 1)), D[:, [0, 2]])          # the round end
+        for u in np.arange(-E + .25, E - .2, .30): q = np.linspace(.015, min(1., (E - abs(u)) / (E - T)) * .97, 7); tube(net, S(np.full(7, u), q, -.125) @ M, np.full(7, .045), 8, WOOD, np.tile([R.uniform(.3, .8), .3, .3, 1], (7, 1)))          # rafters follow the roof
+        q = np.linspace(0, 1, 16); h = E + (T - E) * q; line = S(h, q, .055); line[0] += [.05, -.05, .05]; tube(net, line @ M, .085 - .012 * q, 10, TILE, np.tile([.4, .5, .3, 1], (16, 1))); ball(net, (line[0] + [.02, -.02, .06]) @ M, (.095, .095, .13), TILE, (.5, .6, .2, 1))          # ridge over the corner
+def pavilion():
+    net = Net(); C, P = 1.95, .13          # post middle, half a post
+    for i in range(3): box(net, (-2.75 + .3 * i, -2.75 + .3 * i, -.35 + .16 * i), (2.75 - .3 * i, 2.75 - .3 * i, -.19 + .16 * i + (.02 if i == 2 else 0)), STONE, (.5, .5, .3, 1), .02)
+    for x in np.arange(-2.1, 2.0, .6):          # paving on top
+        for y in np.arange(-2.1, 2.0, .6): box(net, (x + .006, y + .006, .10), (x + .594, y + .594, .152 + R.uniform(-.004, .004)), STONE, (R.uniform(.2, .8), R.uniform(.2, .6), .3, 1), .008)
+    for sx in (-1, 1):
+        for sy in (-1, 1): a = np.array([sx * C, sy * C]); box(net, (*(a - .21), .15), (*(a + .21), .34), STONE, (.6, .4, .3, 1), .03); box(net, (*(a - P), .33), (*(a + P), 2.62), WOOD, (R.uniform(.3, .7), .35, .3, 1), .018)
+    for s in range(4):
+        M = turn(s * math.pi / 2); box(net, (-C - .32, -C - .075, 2.36), (C + .32, -C + .075, 2.58), WOOD, (.5, .3, .3, 1), .012, M); box(net, (-C, -C - .05, 2.02), (C, -C + .05, 2.12), WOOD, (.45, .3, .3, 1), .008, M)
+        for x in np.arange(-C + .30, C - .2, .26): box(net, (x - .018, -C - .022, 2.12), (x + .018, -C + .022, 2.36), WOOD, (.55, .3, .3, 1), .004, M)          # lattice under the beam
+        for sg in (-1, 1): [box(net, (-.05, -.05, 0), (.05, .05, .62), WOOD, (.5, .3, .3, 1), .01, M @ np.array([[math.cos(q), 0, math.sin(q)], [0, 1, 0], [-math.sin(q), 0, math.cos(q)]]), M @ np.array([sg * (C - .08), -C, 1.78])) for q in (-sg * .80,)]          # slanting braces
+        if s != 0: box(net, (-C + P, -C - .16, .50), (C - P, -C + .20, .565), WOOD, (.6, .6, .2, 1), .012, M); [box(net, (x - .03, -C - .03, .15), (x + .03, -C + .03, .5), WOOD, (.5, .3, .4, 1), .006, M) for x in np.linspace(-C + .5, C - .5, 4)]; box(net, (-C + P, -C - .30, .93), (C - P, -C - .25, .985), WOOD, (.6, .7, .2, 1), .012, M); [box(net, (x - .014, -.014, 0), (x + .014, .014, .45), WOOD, (.55, .4, .3, 1), .004, M @ np.array([[1, 0, 0], [0, 1, -.28], [0, .28, 1]]), M @ np.array([0, -C - .14, .55])) for x in np.arange(-C + .25, C - .15, .16)]          # bench with a leaning back on three sides
+    roof(net, 3.25, 1.02, 2.50, 1.28, .20); [box(net, (sx * .86 - .06, sy * .86 - .06, 3.55), (sx * .86 + .06, sy * .86 + .06, 4.22), WOOD, (.5, .3, .3, 1), .01) for sx in (-1, 1) for sy in (-1, 1)]; [box(net, (-.86, -.885, 3.72), (.86, -.835, 4.10), WOOD, (.35, .3, .4, 1), .006, turn(s * math.pi / 2)) for s in range(4)]
+    roof(net, 1.48, .10, 4.12, .92, .13); h = np.array([0, .10, .16, .26, .40, .52, .58, .66, .80]); rr = np.array([.17, .19, .11, .10, .19, .15, .07, .05, .004]); tube(net, np.stack([0 * h, 0 * h, 5.02 + h], -1), rr, 16, TILE, np.tile([.6, .6, .1, 1], (9, 1))); return net.make('pavilion', SLOTS)
+def jetty(long=7.0, wide=3.2):
+    net = Net(); z = .62; x = 0.
+    while x < long:          # planks lie across, thick, worn round, with gaps
+        w = R.uniform(.15, .21); y0, y1 = -wide / 2 + R.normal(0, .025), wide / 2 + R.normal(0, .025); lean = R.normal(0, .006); M = np.array([[math.cos(lean), 0, math.sin(lean)], [0, 1, 0], [-math.sin(lean), 0, math.cos(lean)]]) @ turn(R.normal(0, .006)); box(net, (-w / 2, y0, -.075), (w / 2, y1, 0), PLANK, (R.uniform(0, 1), R.uniform(.2, 1), R.uniform(.1, .6), 1), .017, M, (x + w / 2, 0, z + R.normal(0, .006))); x += w + R.uniform(.018, .042)
+    for y in (-wide / 2 + .35, 0, wide / 2 - .35): box(net, (-.4, y - .08, z - .28), (long - .05, y + .08, z - .08), PLANK, (.3, .3, .7, 1), .012)
+    for x in np.arange(1.2, long, 1.85):
+        box(net, (x - .08, -wide / 2 + .02, z - .46), (x + .08, wide / 2 - .02, z - .28), PLANK, (.35, .3, .7, 1), .012)
+        for s in (-1, 1): h = z + .46 + R.normal(0, .03); box(net, (-.105, -.105, -1.7), (.105, .105, h), PLANK, (R.uniform(.4, .9), R.uniform(.4, .9), .3, 1), .022, turn(R.normal(0, .04)), (x, s * (wide / 2 + .10), 0))
+    return net.make('jetty', SLOTS)
+L = [pavilion(), jetty()]; save(os.path.join(OUT, 'parts.fbx'), L)
+if '--look' in sys.argv:
+    L[1].location = (7.2, -1.2, -.3); L[1].rotation_euler.z = -1.2; s = bpy.context.scene; s.render.engine = 'CYCLES'; s.cycles.samples = 20; s.cycles.use_denoising = False; s.render.resolution_x, s.render.resolution_y = 1300, 800; c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); bpy.context.collection.objects.link(c); s.camera = c; c.location = (-2.5, -14, 3.0); c.rotation_euler = (math.radians(87), 0, math.radians(-15)); c.data.lens = 34; w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.6, .7, .85, 1); l = bpy.data.objects.new('s', bpy.data.lights.new('s', 'SUN')); l.data.energy = 3.5; l.rotation_euler = (.8, .3, -.4); bpy.context.collection.objects.link(l)
+    for m, a, b in (('tile', (.055, .014, .011), (.16, .055, .040)), ('wood', (.075, .034, .018), (.15, .075, .040)), ('stone', (.20, .19, .17), (.36, .34, .30)), ('plank', (.17, .14, .10), (.36, .32, .25))): x = bpy.data.materials[m]; x.use_nodes = True; N = x.node_tree; v = N.nodes.new('ShaderNodeVertexColor'); v.layer_name = 'what'; z = N.nodes.new('ShaderNodeSeparateColor'); y = N.nodes.new('ShaderNodeMix'); y.data_type = 'RGBA'; y.inputs[6].default_value = (*a, 1); y.inputs[7].default_value = (*b, 1); N.links.new(v.outputs[0], z.inputs[0]); N.links.new(z.outputs[0], y.inputs[0]); N.links.new(y.outputs[2], N.nodes['Principled BSDF'].inputs['Base Color']); N.nodes['Principled BSDF'].inputs['Roughness'].default_value = .5
+    s.render.filepath = os.path.join(OUT, 'parts.png'); bpy.ops.render.render(write_still=True)

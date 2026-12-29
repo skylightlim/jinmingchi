@@ -1,0 +1,33 @@
+Fabric materials for the Song clothes. Downloaded 26 December 2026 from Poly Haven (polyhaven.com).
+Licence of all seven: CC0 (https://polyhaven.com/license). No credit needed.
+
+Every folder: *_diff_2k.jpg colour, *_nor_gl_2k.png normal (OpenGL, 16 bit), *_rough_2k.jpg roughness.
+Unreal expects DirectX normals: tick "Flip Green Channel" on the normal texture.
+*_mask_2k.png = opacity (white is thread, black is hole); only the three open weaves have it.
+The scans are dyed in modern colours. Divide the colour map by its mean colour (last column) and multiply by the
+tint in ../outfits.json. Sizes are the real size of one tile; all tiles repeat without a visible seam.
+
+folder              Poly Haven asset             use                               tile (cm)     mean colour
+silk_plain_juan     Stretch Poplin               plain-weave silk (juan)           29.1 x 28.1   #b6d363
+silk_thin_luo       Crepe Georgette              thin silk, gauze from a distance  26.1 x 26.6   #86dec9
+silk_lustrous_ling  Crepe Satin                  shinier silk (ling), spare        26.3 x 26.8   #daac75
+ramie               Rough Linen (+ mask)         ramie, fine linen                 27.1 x 27.1   #91abcd
+hemp                Hessian 380 (+ mask)         hemp; use at half size            27.4 x 27.4   #af906a
+gauze_open_sha      Hessian 230 (+ mask)         open gauze; use at 1/7 size       26.9 x 26.7   #8c7759
+silk_patterned      Quatrefoil Jacquard Fabric   woven four-petal pattern          28.0 x 28.4   #92031f
+
+Links
+https://polyhaven.com/a/stretch_poplin
+https://polyhaven.com/a/crepe_georgette
+https://polyhaven.com/a/crepe_satin
+https://polyhaven.com/a/rough_linen
+https://polyhaven.com/a/hessian_380
+https://polyhaven.com/a/hessian_230
+https://polyhaven.com/a/quatrefoil_jacquard_fabric
+
+Limits
+- None is a scan of ancient cloth. The poplin is cotton and the georgette has no holes, so real twisted-warp gauze
+  (luo) needs its own small weave texture later.
+- The pattern of silk_patterned is a modern design. It resembles the lozenge with four-petal flower printed on a
+  bodice from the Huashan Song tomb, but it is not a copy.
+- The pattern is in the normal and roughness maps; the colour map is almost flat.

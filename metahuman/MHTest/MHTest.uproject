@@ -1,0 +1,79 @@
+{
+ "FileVersion": 3,
+ "EngineAssociation": "5.9",
+ "Category": "",
+ "Description": "Empty test project for MetaHuman Creator. Nothing here belongs to the game.",
+ "Plugins": [
+  {
+   "Name": "MetaHumanCharacter",
+   "Enabled": true
+  },
+  {
+   "Name": "PythonScriptPlugin",
+   "Enabled": true
+  },
+  {
+   "Name": "EditorScriptingUtilities",
+   "Enabled": true
+  },
+  {
+   "Name": "GLTFExporter",
+   "Enabled": true
+  },
+  {
+   "Name": "ModelContextProtocol",
+   "Enabled": false,
+   "Optional": true
+  },
+  {
+   "Name": "ChaosCloth",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "ChaosClothAsset",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "ChaosClothAssetEditor",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "ChaosClothAssetEditorCore",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "ChaosClothAssetDataflowNodes",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "ChaosOutfitAsset",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "Dataflow",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "DataflowAgent",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "ChaosClothAssetToolset",
+   "Enabled": true,
+   "Optional": true
+  },
+  {
+   "Name": "GeometryScripting",
+   "Enabled": true,
+   "Optional": true
+  }
+ ]
+}

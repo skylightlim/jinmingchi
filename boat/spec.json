@@ -1,0 +1,844 @@
+{
+ "about": {
+  "what": "One racing dragon boat for the night race on Jinming Pool, for close shots",
+  "date": "2026-12-26",
+  "units": "cm, degrees",
+  "axes": "x towards the bow, y up, z to starboard. Origin amidships on the centre line; the still water surface is at y = 10.",
+  "to_unreal": "X = x, Y = z, Z = y (cm). Same change as JmcConvert.h, and as the engine makes when it imports glTF.",
+  "to_blender": "X = x, Y = -z, Z = y, divided by 100; glTF export with +Y up then gives the game axes.",
+  "still_water_y": 10,
+  "from_key": {
+   "game": "read from the game code or data; do not change without changing the game",
+   "motion": "read from the motion clips or motion/HOW.md; do not change without redoing the motion",
+   "old boat": "measurement taken from ../jinmingchi/blender/boat.py (its look is not reused)",
+   "source": "from a historical source, see sources; the id follows the colon",
+   "estimate": "my own design value; may be changed if the check still passes"
+  }
+ },
+ "sources": {
+  "menghualu": {
+   "kind": "primary text",
+   "what": "東京夢華錄 卷七 (Meng Yuanlao, 1147): small dragon boats, tiger-head boats, big dragon boat, prize pole",
+   "link": "https://zh.wikisource.org/wiki/東京夢華錄/卷七",
+   "note": "This online text has a few typing errors; not compared with a printed edition."
+  },
+  "tianjin": {
+   "kind": "primary image",
+   "what": "金明池争标图, Tianjin Museum, signed Zhang Zeduan; the attribution is disputed",
+   "link": "https://commons.wikimedia.org/wiki/File:宋_金明池爭標圖.jpg",
+   "note": "Public-domain scan; what it shows is my own reading of a very small painting."
+  },
+  "met1966": {
+   "kind": "later painting",
+   "what": "Dragon Boat Regatta on Jinming Lake, after Wang Zhenpeng, Metropolitan Museum 1966",
+   "link": "https://www.metmuseum.org/art/collection/search/40514",
+   "note": "Ink only, so no colours. Much clearer boats than the Tianjin painting."
+  },
+  "quanzhou": {
+   "kind": "archaeology, summary",
+   "what": "Quanzhou ship, 13th century: iron nails, bulkheads, mixed plank joints",
+   "link": "https://en.wikipedia.org/wiki/Quanzhou_ship",
+   "note": "A sea ship, not a racing boat; read only through search summaries."
+  },
+  "dragon_sheets": {"kind": "owner reference", "what": "references/boat/dragon-gold-*.jpg, six views and details of a golden temple dragon, sent 27 Dec 2026", "note": "Rules shape and colours of head, neck and tail; replaces roof_photo for the dragon"},
+  "roof_photo": {"kind": "owner reference", "what": "references/boat/dragon-roof.jpg, a modern glazed temple-roof dragon", "note": "Watermarked stock photo: a guide for shape and colour, never a texture."}
+ },
+ "history": {
+  "text_says": [
+   "小龍船 (small dragon boats): 20 boats, each with more than 50 soldiers in red, with flags, drum and bronze gongs; an officer at the bow waves a flag.",
+   "虎頭船 (tiger-head boats): 10 boats, one man in brocade with a small flag on the bow, the others in short dark-blue clothes and tall headcloths, paddling together.",
+   "大龍船 (big dragon boat): 30 to 40 zhang long, 3 to 4 zhang wide; head, tail and scales carved and gilded; boards in matt lacquer; a man on the dragon head waves a flag.",
+   "No length is given for the small boats."
+  ],
+  "painting_shows": [
+   "Small boats: red hull, white and green lower edge, thin raised red and white tail, small head.",
+   "Man at the bow with two small white flags edged in red; a tall narrow white banner behind him.",
+   "About 5 to 7 short red paddles visible on each side. No drum can be made out."
+  ],
+  "differs_from_game": [
+   "The game has 6 people in a boat; the text says more than 50. The later Metropolitan Museum painting shows about 5 to 7, which is close to the game.",
+   "The race was held by day in the third month; the night is the game's own choice.",
+   "The game puts one team flag at the stern; the sources put the flag-waver at the bow."
+  ]
+ },
+ "hull": {
+  "length": 1200,
+  "beam": 132,
+  "beam_over_rail": 137.6,
+  "depth_amidships": 54,
+  "draught": 30,
+  "freeboard_amidships": 24,
+  "mass_kg_with_crew": 800,
+  "origin": {
+   "length": "old boat",
+   "beam": "old boat",
+   "beam_over_rail": "estimate",
+   "depth_amidships": "old boat",
+   "draught": "old boat",
+   "freeboard_amidships": "old boat",
+   "mass_kg_with_crew": "game",
+   "sections": "estimate",
+   "gunwale_line": "old boat"
+  },
+  "sections_note": "Outer face of the planks. points = [half-breadth z, height y] from the keel centre line up to the gunwale; mirror for the other side. Each step between points is one plank, so the points are also the plank seams. Join the stations with a smooth curve.",
+  "sections": [
+   {
+    "x": -600,
+    "gunwale_y": 80.0,
+    "keel_y": 57.5,
+    "half_breadth": 19.3,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 57.5], [3.7, 57.6], [9.2, 58.2], [14.5, 59.7], [18.5, 63.4], [19.3, 68.9], [19.3, 74.4], [19.3, 80.0] ]
+   },
+   {
+    "x": -590,
+    "gunwale_y": 77.0,
+    "keel_y": 40.8,
+    "half_breadth": 19.3,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 40.8], [4.9, 41.1], [12.0, 42.9], [17.5, 47.7], [19.2, 54.8], [19.3, 62.2], [19.3, 69.6], [19.3, 77.0] ]
+   },
+   {
+    "x": -575,
+    "gunwale_y": 72.8,
+    "keel_y": 32.2,
+    "half_breadth": 25.4,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 32.2], [5.8, 32.5], [14.4, 34.1], [21.9, 38.5], [25.0, 46.5], [25.4, 55.3], [25.4, 64.0], [25.4, 72.8] ]
+   },
+   {
+    "x": -550,
+    "gunwale_y": 66.5,
+    "keel_y": 21.7,
+    "half_breadth": 32.4,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 21.7], [6.8, 22.0], [16.9, 23.5], [26.3, 27.4], [31.6, 35.8], [32.3, 46.0], [32.4, 56.3], [32.4, 66.5] ]
+   },
+   {
+    "x": -525,
+    "gunwale_y": 61.0,
+    "keel_y": 13.4,
+    "half_breadth": 37.3,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 13.4], [7.5, 13.6], [18.7, 15.0], [29.2, 18.7], [36.1, 27.3], [37.2, 38.5], [37.2, 49.7], [37.3, 61.0] ]
+   },
+   {
+    "x": -500,
+    "gunwale_y": 56.2,
+    "keel_y": 6.4,
+    "half_breadth": 41.1,
+    "waterline_half_breadth": 27.8,
+    "points": [ [0.0, 6.4], [8.0, 6.6], [20.0, 8.0], [31.5, 11.6], [39.5, 20.1], [41.1, 32.1], [41.1, 44.1], [41.1, 56.2] ]
+   },
+   {
+    "x": -475,
+    "gunwale_y": 52.1,
+    "keel_y": 0.8,
+    "half_breadth": 43.8,
+    "waterline_half_breadth": 38.9,
+    "points": [ [0.0, 0.8], [8.4, 1.0], [20.9, 2.4], [33.0, 6.0], [41.9, 14.5], [43.8, 26.9], [43.8, 39.5], [43.8, 52.1] ]
+   },
+   {
+    "x": -450,
+    "gunwale_y": 48.6,
+    "keel_y": -3.4,
+    "half_breadth": 45.5,
+    "waterline_half_breadth": 42.8,
+    "points": [ [0.0, -3.4], [8.6, -3.1], [21.3, -1.6], [33.6, 2.0], [43.0, 10.4], [45.3, 22.9], [45.5, 35.7], [45.5, 48.6] ]
+   },
+   {
+    "x": -425,
+    "gunwale_y": 45.6,
+    "keel_y": -6.4,
+    "half_breadth": 46.7,
+    "waterline_half_breadth": 44.6,
+    "points": [ [0.0, -6.4], [8.6, -6.1], [21.4, -4.5], [33.7, -0.8], [43.4, 7.4], [46.4, 19.8], [46.7, 32.7], [46.7, 45.6] ]
+   },
+   {
+    "x": -400,
+    "gunwale_y": 43.1,
+    "keel_y": -8.6,
+    "half_breadth": 47.8,
+    "waterline_half_breadth": 45.8,
+    "points": [ [0.0, -8.6], [8.6, -8.3], [21.3, -6.6], [33.6, -2.8], [43.5, 5.2], [47.3, 17.4], [47.8, 30.2], [47.8, 43.1] ]
+   },
+   {
+    "x": -350,
+    "gunwale_y": 39.3,
+    "keel_y": -12.0,
+    "half_breadth": 50.6,
+    "waterline_half_breadth": 48.3,
+    "points": [ [0.0, -12.0], [8.6, -11.7], [21.3, -9.7], [33.5, -5.6], [43.8, 2.1], [49.3, 13.6], [50.5, 26.4], [50.6, 39.3] ]
+   },
+   {
+    "x": -300,
+    "gunwale_y": 36.9,
+    "keel_y": -15.6,
+    "half_breadth": 54.5,
+    "waterline_half_breadth": 52.6,
+    "points": [ [0.0, -15.6], [9.0, -15.2], [22.3, -13.2], [35.0, -9.0], [46.1, -1.5], [52.7, 10.1], [54.4, 23.4], [54.5, 36.9] ]
+   },
+   {
+    "x": -200,
+    "gunwale_y": 34.6,
+    "keel_y": -17.7,
+    "half_breadth": 61.0,
+    "waterline_half_breadth": 56.8,
+    "points": [ [0.0, -17.7], [9.1, -17.3], [22.7, -14.9], [35.6, -10.2], [47.0, -2.7], [55.7, 7.9], [60.1, 20.9], [61.0, 34.6] ]
+   },
+   {
+    "x": -100,
+    "gunwale_y": 34.0,
+    "keel_y": -19.5,
+    "half_breadth": 64.8,
+    "waterline_half_breadth": 60.8,
+    "points": [ [0.0, -19.5], [9.6, -19.1], [23.7, -16.7], [37.3, -12.0], [49.5, -4.5], [58.9, 6.3], [63.8, 19.7], [64.8, 34.0] ]
+   },
+   {
+    "x": 0,
+    "gunwale_y": 34.0,
+    "keel_y": -20.0,
+    "half_breadth": 66.0,
+    "waterline_half_breadth": 62.1,
+    "points": [ [0.0, -20.0], [9.7, -19.6], [24.1, -17.2], [37.9, -12.5], [50.3, -5.0], [59.9, 5.9], [65.0, 19.5], [66.0, 34.0] ]
+   },
+   {
+    "x": 100,
+    "gunwale_y": 34.0,
+    "keel_y": -19.5,
+    "half_breadth": 64.8,
+    "waterline_half_breadth": 60.8,
+    "points": [ [0.0, -19.5], [9.6, -19.1], [23.7, -16.7], [37.3, -12.0], [49.5, -4.5], [58.9, 6.3], [63.8, 19.7], [64.8, 34.0] ]
+   },
+   {
+    "x": 200,
+    "gunwale_y": 34.6,
+    "keel_y": -17.7,
+    "half_breadth": 61.0,
+    "waterline_half_breadth": 56.8,
+    "points": [ [0.0, -17.7], [9.1, -17.3], [22.7, -14.9], [35.6, -10.2], [47.0, -2.7], [55.7, 7.9], [60.1, 20.9], [61.0, 34.6] ]
+   },
+   {
+    "x": 300,
+    "gunwale_y": 36.9,
+    "keel_y": -15.6,
+    "half_breadth": 54.5,
+    "waterline_half_breadth": 52.6,
+    "points": [ [0.0, -15.6], [9.0, -15.2], [22.3, -13.2], [35.0, -9.0], [46.1, -1.5], [52.7, 10.1], [54.4, 23.4], [54.5, 36.9] ]
+   },
+   {
+    "x": 350,
+    "gunwale_y": 39.3,
+    "keel_y": -11.5,
+    "half_breadth": 50.2,
+    "waterline_half_breadth": 47.4,
+    "points": [ [0.0, -11.5], [8.5, -11.1], [21.0, -9.1], [32.9, -4.8], [43.0, 2.8], [48.7, 14.0], [50.1, 26.6], [50.2, 39.3] ]
+   },
+   {
+    "x": 400,
+    "gunwale_y": 43.1,
+    "keel_y": -5.7,
+    "half_breadth": 45.1,
+    "waterline_half_breadth": 40.0,
+    "points": [ [0.0, -5.7], [7.9, -5.3], [19.5, -3.3], [30.4, 1.1], [39.2, 8.8], [43.8, 19.6], [45.0, 31.3], [45.1, 43.1] ]
+   },
+   {
+    "x": 450,
+    "gunwale_y": 48.6,
+    "keel_y": 2.3,
+    "half_breadth": 38.9,
+    "waterline_half_breadth": 28.0,
+    "points": [ [0.0, 2.3], [7.1, 2.7], [17.6, 4.9], [27.2, 9.5], [34.5, 17.1], [38.0, 27.2], [38.9, 37.9], [38.9, 48.6] ]
+   },
+   {
+    "x": 500,
+    "gunwale_y": 56.2,
+    "keel_y": 13.4,
+    "half_breadth": 31.4,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 13.4], [6.2, 13.8], [15.2, 16.1], [23.1, 21.0], [28.5, 28.5], [30.8, 37.5], [31.3, 46.8], [31.4, 56.2] ]
+   },
+   {
+    "x": 550,
+    "gunwale_y": 66.5,
+    "keel_y": 28.7,
+    "half_breadth": 21.5,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 28.7], [5.0, 29.2], [11.9, 32.0], [17.2, 37.2], [20.2, 44.1], [21.3, 51.5], [21.5, 59.0], [21.5, 66.5] ]
+   },
+   {
+    "x": 575,
+    "gunwale_y": 72.8,
+    "keel_y": 39.2,
+    "half_breadth": 14.7,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 39.2], [4.0, 39.9], [9.2, 43.1], [12.5, 48.3], [14.0, 54.3], [14.6, 60.4], [14.7, 66.6], [14.7, 72.8] ]
+   },
+   {
+    "x": 590,
+    "gunwale_y": 77.0,
+    "keel_y": 47.8,
+    "half_breadth": 9.6,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 47.8], [3.2, 48.6], [6.7, 52.2], [8.5, 56.9], [9.2, 61.9], [9.5, 66.9], [9.6, 72.0], [9.6, 77.0] ]
+   },
+   {
+    "x": 600,
+    "gunwale_y": 80.0,
+    "keel_y": 64.5,
+    "half_breadth": 9.6,
+    "waterline_half_breadth": 0,
+    "points": [ [0.0, 64.5], [2.1, 64.7], [5.1, 65.7], [7.5, 67.7], [8.9, 70.6], [9.5, 73.7], [9.6, 76.8], [9.6, 80.0] ]
+   }
+  ],
+  "formula": {
+   "use": "Gives the same sections at any x. Also use it for the mask that removes lake water inside the boat: the old mask in the lake material fits the old hull only.",
+   "text": "u=(x+600)/1200; n=sin(pi*u); w=smooth((-320-x)/180); m=smooth((|x|-200)/100); top=34+46*|2u-1|^4; B=66*max(n,0.03)^(0.55-0.20w); D=13+41*n^0.3+7w+2.5m; p=8/3+(4-8/3)m+4w; half_breadth(y)=B*sqrt(1-((top-y)/D)^p) for top-D<=y<=top; smooth(t)=t*t*(3-2t) with t held in 0..1"
+  },
+  "changes_from_old_hull": "Same sheer line and same greatest breadth. Fuller, flatter bottom towards both ends and a wide flat stern, because the feet of the steersman, the drummer and the first rower went through the old planks."
+ },
+ "planking": {
+  "thickness": 3.0,
+  "planks_each_side": 6,
+  "bottom_plank": "one flat centre plank, 10 % of the half girth each side",
+  "plank_width_amidships": [14.6, 14.6, 14.5, 14.5, 14.5, 14.6],
+  "seam_groove_width": 0.4,
+  "seam_groove_depth": 0.3,
+  "nail_head_diameter": 1.2,
+  "nail_spacing": 16,
+  "nail_from_seam": 2.2,
+  "joint": "flush seams, filled with pale lime putty; iron nail heads sunk 0.2 and puttied",
+  "origin": {
+   "thickness": "estimate",
+   "planks_each_side": "estimate",
+   "bottom_plank": "estimate",
+   "plank_width_amidships": "estimate",
+   "seam_groove_width": "estimate",
+   "seam_groove_depth": "estimate",
+   "nail_head_diameter": "estimate",
+   "nail_spacing": "estimate",
+   "nail_from_seam": "estimate",
+   "joint": "source:quanzhou (nails; putty is an estimate)"
+  }
+ },
+ "rail": {
+  "shape": "rounded board on the plank edge, both sides",
+  "outboard_of_plank_face": 2.8,
+  "inboard_of_plank_face": 3.4,
+  "height": 4.8,
+  "corner_radius": 2.0,
+  "x_from": -505,
+  "x_to": 575,
+  "origin": {"shape": "estimate", "outboard_of_plank_face": "estimate", "inboard_of_plank_face": "estimate", "height": "estimate", "corner_radius": "estimate", "x_from": "estimate", "x_to": "estimate"},
+  "stern_note": "The rail stops at x = -505 so that the steering oar swings freely; aft of that a plain plank edge.",
+  "warning": "The lower hand passes 1.2 cm outside this rail at Seat0. Do not make the rail or the upper hull wider or higher between x = -380 and 310.",
+  "bead_band": {
+   "use": "row of gilt discs on the outer face just below the rail",
+   "disc_diameter": 4.5,
+   "disc_height": 0.8,
+   "spacing": 12,
+   "below_gunwale": 5,
+   "x_from": 320,
+   "x_to": 560,
+   "origin": {"disc_diameter": "estimate", "disc_height": "estimate", "spacing": "estimate", "below_gunwale": "estimate", "x_from": "estimate", "x_to": "estimate", "use": "source:met1966"}
+  }
+ },
+ "frames": {
+  "x": [
+   -560,
+   -530,
+   -500,
+   -457.5,
+   -415.0,
+   -372.5,
+   -330.0,
+   -287.5,
+   -245.0,
+   -202.5,
+   -160.0,
+   -117.5,
+   -75.0,
+   -32.5,
+   10.0,
+   52.5,
+   95.0,
+   137.5,
+   180.0,
+   222.5,
+   265.0,
+   307.5,
+   350.0,
+   392.5,
+   435.0,
+   477.5,
+   530,
+   560
+  ],
+  "width": 4.5,
+  "depth": 3.5,
+  "shape": "follows the inner plank face from gunwale to gunwale; hidden under the boards",
+  "origin": {"x": "estimate", "width": "estimate", "depth": "estimate", "shape": "estimate"}
+ },
+ "floors": [
+  {
+   "name": "rower boards",
+   "x_from": -338,
+   "x_to": 300,
+   "top_y": -5.5,
+   "thickness": 2.0,
+   "boards": 5,
+   "gap": 0.6,
+   "origin": {"x_from": "estimate", "x_to": "estimate", "top_y": "motion", "thickness": "estimate", "boards": "old boat", "gap": "estimate"}
+  },
+  {
+   "name": "drum deck",
+   "x_from": 305,
+   "x_to": 400,
+   "top_y": 4.0,
+   "thickness": 2.0,
+   "boards": 5,
+   "gap": 0.6,
+   "origin": {"x_from": "estimate", "x_to": "estimate", "top_y": "motion", "thickness": "estimate", "boards": "estimate", "gap": "estimate"}
+  },
+  {
+   "name": "steersman deck",
+   "x_from": -500,
+   "x_to": -453,
+   "top_y": 15.0,
+   "thickness": 2.5,
+   "boards": 5,
+   "gap": 0.6,
+   "origin": {"x_from": "estimate", "x_to": "estimate", "top_y": "game", "thickness": "estimate", "boards": "estimate", "gap": "estimate"}
+  }
+ ],
+ "foot_blocks": {
+  "what": "wedge on the rower boards under the front foot, one for each rower",
+  "top_y": -1.5,
+  "forward_of_seat": [57, 83],
+  "sideways_from_sitting_line": [-9, 8],
+  "origin": {"top_y": "motion", "forward_of_seat": "motion", "sideways_from_sitting_line": "motion", "what": "estimate"}
+ },
+ "thwarts": {
+  "top_y": 22.0,
+  "thickness": 4.0,
+  "front_to_back": 20,
+  "edge_radius": 1.2,
+  "spacing": 170,
+  "riser": "lengthwise strip 4 x 3 inside the planks, top at y = 18",
+  "list": [
+   {"seat": "Seat0", "x_from": -346, "x_to": -326, "length_back_edge": 95.0, "length_front_edge": 98.0},
+   {"seat": "Seat1", "x_from": -176, "x_to": -156, "length_back_edge": 116.2, "length_front_edge": 117.9},
+   {"seat": "Seat2", "x_from": -6, "x_to": 14, "length_back_edge": 124.1, "length_front_edge": 124.0},
+   {"seat": "Seat3", "x_from": 164, "x_to": 184, "length_back_edge": 117.2, "length_front_edge": 115.4}
+  ],
+  "origin": {"top_y": "game", "thickness": "estimate", "front_to_back": "estimate", "edge_radius": "estimate", "spacing": "game", "riser": "estimate", "list": "estimate"},
+  "note": "Set 6 cm back from the seat mark, because the rower tucks one lower leg under the front edge. Side seats touch the hull, the body covers the middle."
+ },
+ "drummer_seat": {
+  "x": 425,
+  "top_y": 28.0,
+  "thickness": 4.0,
+  "front_to_back": 26,
+  "length": 72.9,
+  "origin": {"x": "game", "top_y": "game", "thickness": "estimate", "front_to_back": "estimate", "length": "estimate"}
+ },
+ "crew": {
+  "count": 6,
+  "rowers": [
+   {"name": "Seat0", "x": -330, "y": 22, "z": 28.91, "paddles_to": "starboard"},
+   {"name": "Seat1", "x": -160, "y": 22, "z": -39.79, "paddles_to": "port"},
+   {"name": "Seat2", "x": 10, "y": 22, "z": 42.98, "paddles_to": "starboard"},
+   {"name": "Seat3", "x": 180, "y": 22, "z": -32.75, "paddles_to": "port"}
+  ],
+  "drummer": {"x": 425, "y": 28, "z": 0, "faces": "stern"},
+  "steersman": {"x": -470, "y": 15, "z": 0, "faces": "bow"},
+  "body": {
+   "hip_half_width": 19,
+   "back_foot_below_seat": 27.4,
+   "front_foot_below_seat": 23.5,
+   "front_foot_forward": [58, 81],
+   "drummer_foot_below_seat": 24.5,
+   "shoulder_above_seat": 56.6
+  },
+  "origin": {"count": "game", "rowers": "game", "drummer": "game", "steersman": "game", "body": "motion"}
+ },
+ "drum": {
+  "centre_x": 345,
+  "centre_z": 0,
+  "skin_top_y": 57.5,
+  "skin_radius": 27,
+  "body_bottom_y": 16.5,
+  "body_radius_at_head": 28,
+  "body_radius_greatest": 32,
+  "staves": 18,
+  "skin_thickness": 0.4,
+  "skin_lap_down_side": 5,
+  "nails": {"rows": 2, "head_diameter": 1.3, "spacing": 3.2, "first_row_below_top": 3.0, "second_row_below_top": 5.5},
+  "rings": {"count": 4, "ring_diameter": 7, "rod": 0.9, "height_y": 37},
+  "origin": {
+   "centre_x": "game",
+   "centre_z": "game",
+   "skin_top_y": "game",
+   "skin_radius": "game",
+   "body_bottom_y": "old boat",
+   "body_radius_at_head": "estimate",
+   "body_radius_greatest": "old boat",
+   "staves": "estimate",
+   "skin_thickness": "estimate",
+   "skin_lap_down_side": "estimate",
+   "nails": "estimate",
+   "rings": "estimate"
+  },
+  "sticks": {
+   "length": 42,
+   "ball_radius": 2.6,
+   "shaft_radius_grip": 1.36,
+   "shaft_radius_tip": 1.1,
+   "lands_at_x": 333,
+   "lands_at_z": [-7, 7],
+   "origin": {"length": "game", "ball_radius": "game", "shaft_radius_grip": "game", "shaft_radius_tip": "game", "lands_at_x": "game", "lands_at_z": "game"}
+  }
+ },
+ "drum_stand": {
+  "ring": {"radius": 27, "height": 3.0, "width": 4.5, "bottom_y": 13.5},
+  "deck_y": 4.0,
+  "legs": [
+   {"x": 325, "z": 17, "size": 5},
+   {"x": 325, "z": -17, "size": 5},
+   {"x": 369, "z": 0, "size": 5}
+  ],
+  "cross_bars": "two low bars 3 x 3 between the legs, 1 above the deck",
+  "origin": {"ring": "estimate", "deck_y": "motion", "legs": "estimate", "cross_bars": "estimate"},
+  "note": "One leg stands between the drummer's feet, two on the far side; four legs would hit his toes."
+ },
+ "paddle": {
+  "count": 4,
+  "length_grip_to_tip": 117,
+  "overall_length": 119,
+  "blade": {
+   "length": 47,
+   "width": 18,
+   "edge_thickness": 0.4,
+   "middle_thickness": 1.4,
+   "half_width_from_shoulder_to_tip": [2, 5, 7.5, 8.7, 9, 9, 8.8, 8.2, 6.6, 3]
+  },
+  "shaft": {"diameter_top": 3.2, "diameter_bottom": 3.6},
+  "grip": {"width": 13, "thickness": 3.4},
+  "hands_apart": 60,
+  "origin": {"count": "game", "length_grip_to_tip": "motion", "overall_length": "motion", "blade": "motion", "shaft": "motion", "grip": "motion", "hands_apart": "motion"},
+  "look": "source:tianjin has red blades, source:met1966 has narrow blades cut square. Keep the size, paint the blade in the team colour, worn to bare wood at the edges.",
+  "stroke": {
+   "seat_y": 22,
+   "water_below_seat": 12,
+   "catch_tip": [116, -25, 66],
+   "deepest_tip": [56, -56, 74],
+   "note": "Tip of the blade from the seat: forward, up, outboard.",
+   "origin": {"seat_y": "game", "water_below_seat": "game", "catch_tip": "motion", "deepest_tip": "motion"}
+  }
+ },
+ "steering_oar": {
+  "length": 309.5,
+  "handle_end": [-430, 125, 18],
+  "pivot": [-537.1, 57.8, 48.2],
+  "tip": [-685, -35, 90],
+  "shaft_radius_handle": 2.2,
+  "shaft_radius_blade": 2.6,
+  "blade": {"length": 75, "width": 18.2, "thickness": 2.4},
+  "hands_from_handle_end": [4, 42],
+  "swing_degrees": {"yaw": 6.9, "pitch": 2.3},
+  "crutch": {
+   "what": "forked wooden post on a short outrigger from the gunwale, with a rope loop",
+   "fork_inner_width": 7,
+   "outrigger_section": [6, 5],
+   "foot_x": -537,
+   "reach_from_plank": 13.1
+  },
+  "origin": {
+   "length": "motion",
+   "handle_end": "game",
+   "pivot": "game",
+   "tip": "game",
+   "shaft_radius_handle": "motion",
+   "shaft_radius_blade": "motion",
+   "blade": "motion",
+   "hands_from_handle_end": "game",
+   "swing_degrees": "game",
+   "crutch": "estimate"
+  }
+ },
+ "dragon_head": {
+  "neck_line": [[500, 40, 24], [568, 80, 24.5], [611, 132, 23], [630, 182, 22.5], [654, 212, 20]],
+  "neck_line_note": "[x, y, radius] on the centre line",
+  "hull_joint": {
+   "x": 500,
+   "y": 42,
+   "z": 0,
+   "tenon": [14, 14, 30],
+   "direction": [0.88, 0.48, 0]
+  },
+  "head_joint": {
+   "x": 670,
+   "y": 230,
+   "z": 0,
+   "pitch_down": 8,
+   "tenon": [9, 9, 18]
+  },
+  "snout_tip": {"x": 775, "y": 220, "z": 0},
+  "size": {
+   "back_of_skull_to_snout": 122,
+   "width_at_jaw": 44,
+   "width_at_brow": 38,
+   "skull_height": 50,
+   "upper_jaw_length": 60,
+   "lower_jaw_length": 48,
+   "mouth_opening": 14,
+   "eye_diameter": 9,
+   "eyes_apart": 25,
+   "horn_length": 56,
+   "horn_base_diameter": 6,
+   "horn_tip": [628, 318, 20],
+   "ear_length": 17,
+   "upper_teeth_each_side": 7,
+   "front_tooth_length": 6,
+   "whisker_length": 90,
+   "whisker_diameter": [1.3, 0.4],
+   "mane_flames_each_side": 9,
+   "mane_flame_length": [18, 38],
+   "neck_scale_size": [4, 7]
+  },
+  "origin": {"neck_line": "old boat", "neck_line_note": "estimate", "hull_joint": "estimate", "head_joint": "game", "snout_tip": "game", "size": "estimate"},
+  "carry": "The team takes the prize at snout_tip. Keep that point.",
+  "look": "Carved wood, lacquered and gilded (source:menghualu, said of the big boat). Shape and colours after the owner's sheets references/boat/dragon-gold-*.jpg, 27 Dec; the sizes above are the first estimate, boat/dragon_form.py holds the real ones: gold scales, black scaled cap and jointed horns, amber lips, red ruffle with white points, green and blue tentacle mane, gold whiskers, gilded belly plates. Scales on the neck run into painted scales on the bow planks (source:met1966)."
+ },
+ "dragon_tail": {
+  "plume": {"root": [-616, 140], "centre": [3, 6], "turn": 24, "scale": 1.14, "note": "cm; the ten rows are in dragon_form.py, read from references/boat/dragon-gold-side.jpg"},
+  "line": [[-528, 46, 25], [-562, 62, 23.5], [-596, 86, 20.5], [-617, 116, 18], [-618, 146, 15.5], [-602, 168, 13.5], [-584, 176, 12]],
+  "line_note": "[x, y, radius] on the centre line; the end curls forward, the green plume points back",
+  "hull_joint": {
+   "x": -540,
+   "y": 52,
+   "z": 0,
+   "tenon": [14, 14, 30],
+   "direction": [-0.87, 0.49, 0]
+  },
+  "fin_height": [6, 16],
+  "fins": 14,
+  "origin": {"line": "source:dragon_sheets", "plume": "source:dragon_sheets", "line_note": "source:dragon_sheets", "hull_joint": "estimate", "fin_height": "estimate", "fins": "estimate"}
+ },
+ "flags": {
+  "team_flag": {
+   "pole_x": -530,
+   "pole_z": 0,
+   "pole_bottom_y": 25,
+   "pole_top_y": 325,
+   "pole_radius": 3,
+   "finial_y": 330,
+   "finial_radius": 6,
+   "flag_top_y": 315,
+   "flag_length": 105,
+   "flag_height": 70,
+   "cloth_thickness": 0.1,
+   "origin": {
+    "pole_x": "game",
+    "pole_z": "game",
+    "pole_bottom_y": "game",
+    "pole_top_y": "game",
+    "pole_radius": "game",
+    "finial_y": "game",
+    "finial_radius": "game",
+    "flag_top_y": "game",
+    "flag_length": "game",
+    "flag_height": "game",
+    "cloth_thickness": "estimate"
+   }
+  },
+  "bow_pennants": {
+   "optional": true,
+   "what": "two small white triangles with a red border on thin poles, one each side of the neck",
+   "poles": [ [462, 24], [462, -24] ],
+   "pole_bottom_y": 30,
+   "pole_top_y": 185,
+   "pole_radius": 1.2,
+   "triangle": [45, 32],
+   "border": 4,
+   "origin": {"what": "source:tianjin", "poles": "estimate", "pole_bottom_y": "estimate", "pole_top_y": "estimate", "pole_radius": "estimate", "triangle": "estimate", "border": "estimate", "optional": "estimate"}
+  }
+ },
+ "lanterns": {
+  "bow_pair": [ [604, 130, 40], [604, 130, -40] ],
+  "radius": 8.5,
+  "height": 20,
+  "yard": {"x": 604, "y": 150, "length": 92, "radius": 1.8},
+  "bow_light": [660, 140, 0],
+  "origin": {"bow_pair": "game", "radius": "game", "height": "estimate", "yard": "estimate", "bow_light": "game"}
+ },
+ "reserved": {
+  "motor_box": {
+   "x_from": -452,
+   "x_to": -346,
+   "y_from": 12,
+   "y_to": 36,
+   "width": 38,
+   "what": "The game hides a small modern motor here for the way back. Leave it out if the owner drops the motor; then the steersman deck can run on to x = -400.",
+   "origin": {"x_from": "old boat", "x_to": "old boat", "y_from": "old boat", "y_to": "old boat", "width": "old boat", "what": "game"}
+  }
+ },
+ "materials": {
+  "hull_outside": {
+   "look": "red lacquer over wood grain, worn on the lowest planks; white and green band along the bottom planks (source:tianjin)",
+   "colour": "#7a1712",
+   "roughness": [0.18, 0.38],
+   "metallic": 0,
+   "textures": ["ambientCG PaintedWood007A (recolour)"],
+   "wet_line": "darker and roughness 0.08 up to 15 above still water",
+   "origin": "colour source:tianjin; the rest estimate"
+  },
+  "hull_inside": {
+   "look": "oiled softwood, dark with water in the seams",
+   "colour": "#5b3a22",
+   "roughness": [0.35, 0.6],
+   "metallic": 0,
+   "textures": ["Poly Haven dark_wooden_planks"],
+   "origin": "estimate"
+  },
+  "rail_thwarts": {
+   "look": "dark lacquer, rubbed to bare wood where people sit",
+   "colour": "#2a1411",
+   "roughness": [0.15, 0.45],
+   "metallic": 0,
+   "textures": ["Poly Haven lacquered_cherry_wood"],
+   "origin": "matt lacquer boards source:menghualu (big boat); the rest estimate"
+  },
+  "floors": {
+   "look": "wet unpainted boards",
+   "colour": "#6a4a2f",
+   "roughness": [0.12, 0.5],
+   "metallic": 0,
+   "textures": ["Poly Haven dark_wooden_planks"],
+   "origin": "estimate"
+  },
+  "gilding": {
+   "look": "gold leaf over red ground, red showing at the edges; square leaf joints about 11 apart",
+   "colour": "#c9932e",
+   "roughness": [0.22, 0.45],
+   "metallic": 1,
+   "textures": ["ambientCG Metal042A (warm the colour)"],
+   "use": "head ridges, horns, teeth roots, scale edges, bead band, finial",
+   "origin": "source:menghualu (big boat)"
+  },
+  "dragon_paint": {
+   "look": "burnished gold scales with dark edges, teal and green glaze, scarlet and amber flames with white points, black cap and horns",
+   "colours": ["#d9a441", "#0c6d78", "#1c7a30", "#c3121a", "#d4600a", "#efe8d6", "#0b100f"],
+   "roughness": [0.2, 0.4],
+   "metallic": 0,
+   "textures": ["ambientCG PaintedWood009C (recolour)"],
+   "origin": "source:dragon_sheets"
+  },
+  "drum_body": {
+   "look": "red lacquer staves, brass dome nails, iron rings",
+   "colour": "#8c1a14",
+   "roughness": [0.12, 0.3],
+   "metallic": 0,
+   "textures": ["Poly Haven lacquered_cherry_wood (recolour)"],
+   "origin": "estimate"
+  },
+  "drum_skin": {
+   "look": "pale ox hide, darker and polished where the sticks land; lets a little light through",
+   "colour": "#d9c39a",
+   "roughness": [0.45, 0.65],
+   "metallic": 0,
+   "textures": ["Poly Haven leather_white (warm the colour)"],
+   "origin": "estimate"
+  },
+  "paddle": {
+   "look": "oiled wood shaft, team colour on the blade, wet",
+   "colour": "#7b5433",
+   "roughness": [0.1, 0.45],
+   "metallic": 0,
+   "textures": ["Poly Haven fine_grained_wood"],
+   "origin": "red blade source:tianjin"
+  },
+  "flag_cloth": {
+   "look": "silk, seen from both sides, light passes through",
+   "roughness": [0.45, 0.6],
+   "metallic": 0,
+   "textures": ["Poly Haven crepe_satin"],
+   "origin": "estimate"
+  },
+  "lantern": {
+   "look": "oiled paper or silk on bamboo ribs, lit from inside",
+   "colour": "#e8a05a",
+   "roughness": [0.6, 0.8],
+   "metallic": 0,
+   "light_kelvin": 1900,
+   "origin": "estimate"
+  },
+  "iron": {
+   "look": "black iron with rust at the nails",
+   "colour": "#1d1a18",
+   "roughness": [0.45, 0.7],
+   "metallic": 1,
+   "origin": "estimate"
+  },
+  "team_colours": {
+   "red_dragon": ["#e0472f", "#ff8a6b", "#7a1d10"],
+   "green_dragon": ["#1f9e93", "#7fe3d6", "#0b4a45"],
+   "gold_dragon": ["#d19a1e", "#ffd36b", "#6e4a08"],
+   "use": "main, light, dark: flag, blade, a thin band under the rail",
+   "origin": "game"
+  }
+ },
+ "detail_needed": {
+  "nearest_camera": {"drum": 250, "drummer": 350, "rowers": 470, "head": 790},
+  "pixels_per_cm_at_1080p": {"drum": 5.3, "drummer": 4.2, "rowers": 3.2, "head": 2.2},
+  "texture_pixels_per_cm": {"drum": 10, "head": 8, "hull": 5},
+  "origin": {"nearest_camera": "game", "pixels_per_cm_at_1080p": "worked out from the camera", "texture_pixels_per_cm": "estimate"}
+ },
+ "free_assets": {
+  "checked": "2026-12-26, without logging in: every page below opened and showed a price of 0. No Fab download was tried, since that needs the owner's Epic login.",
+  "licences": {
+   "fab_standard": "May be used in a game, also a commercial one; the files themselves may not be passed on, so keep them out of any public repository. Personal and Professional give the same rights. https://www.fab.com/eula",
+   "cc_by": "Free, but the maker must be named in the game or on the poster",
+   "cc0": "No conditions. https://polyhaven.com/license and https://docs.ambientcg.com/license/"
+  },
+  "no_login": [
+   "Poly Haven, CC0: https://polyhaven.com/a/bark_willow , bark_willow_02 , dark_wooden_planks , fine_grained_wood , lacquered_cherry_wood , old_stone_wall , mossy_stone_wall , clay_roof_tiles_02 , crepe_satin , leather_white , and the models modular_wooden_pier , grass_medium_01",
+   "ambientCG, CC0: https://ambientcg.com/view?id=Wood065 (wet, but green with moss), PaintedWood007A , PaintedWood009C , Metal042A (gold leaf), Foil002 (crumpled gold), PavingStones138 , Grass005 , Ground109"
+  ],
+  "epic_login": [
+   {
+    "name": "Asian Canal Environment, Leartes Studios",
+    "link": "https://www.fab.com/listings/2238bb32-b440-48fe-85c1-9ee02f5ccdcd",
+    "licence": "Fab Standard",
+    "use": "timber houses, stone canal wall, bridge; UE 4.24 to 5.9. Its page ties it to a contest, so it may not stay free. Marked NoAI."
+   },
+   {
+    "name": "Hyangwonjeong pavilion, Korea Heritage Service",
+    "link": "https://www.fab.com/listings/11bd8408-3b61-4f61-adae-0b55460522e9",
+    "licence": "Fab Standard",
+    "use": "real scanned pavilion on a pond island; Korean, not Song; UE 5.2 to 5.7. Marked NoAI."
+   },
+   {"name": "Seyeonjeong pond garden, KCISA", "link": "https://www.fab.com/listings/1b218798-b574-4353-82a7-0ae8bc253ff9", "licence": "CC-BY", "use": "plain pavilion, rocks, pond edge; Korean; UE 5.3 to 5.8"},
+   {"name": "Weeping Willow leaf atlas, Quixel Megascans", "link": "https://www.fab.com/listings/6c6edd6b-2401-4877-bec6-f5b7a6217db1", "licence": "Fab Standard", "use": "scanned willow twigs for a tree built by hand"},
+   {
+    "name": "Japanese Park Stone Embankment, Quixel Megascans",
+    "link": "https://www.fab.com/listings/c846e8c6-1d6e-423c-a9ff-11cd94a41b0e",
+    "licence": "Fab Standard",
+    "use": "rounded stones with a paved top; a second one: https://www.fab.com/listings/9c349e64-074a-4ce6-a120-7decc1f7076c"
+   },
+   {"name": "Japanese Park Stone Steps, Quixel Megascans", "link": "https://www.fab.com/listings/02788bdc-2d13-404d-b236-c508be6bc957", "licence": "Fab Standard", "use": "steps down to the landing"},
+   {"name": "Wild Grass, Quixel Megascans", "link": "https://www.fab.com/listings/50d9a417-73ed-4132-9421-6be3d4f7432e", "licence": "Fab Standard", "use": "bank"},
+   {"name": "Wet Stone Ground, Quixel Megascans", "link": "https://www.fab.com/listings/21d6de73-4840-450d-b500-1df51d3b6623", "licence": "Fab Standard", "use": "landing and path"}
+  ],
+  "not_found": [
+   "a photoreal weeping willow tree (the one free tree, https://www.fab.com/listings/f08679d9-b20d-46c3-8e26-594f3c2a08f5, looks like plastic)",
+   "a Song or other real-looking dragon boat",
+   "a real-looking Chinese lantern free in both price tiers (China lantern, https://www.fab.com/listings/25e905a6-2b52-46ca-8824-5b969510eb5d, is free in the Personal tier only)"
+  ]
+ },
+ "known_differences": [
+  "Below still water this hull holds about 1.9 cubic metres, while the game moves the boat as 800 kg. A real boat this light would float about 12 cm higher. The game holds the water line, so nothing sinks; keep it.",
+  "The game's own physics (JmcPhysics) still uses the old hull shape; the difference is at the two ends only.",
+  "The old rough trousers press up to 2.8 cm into the plank beside Seat0 and Seat3 (1.6 with the old hull and rail). Bare legs, arms and paddles are clear. Drape the new clothes against this hull."
+ ]
+}

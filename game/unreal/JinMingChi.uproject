@@ -1,0 +1,99 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.9",
+	"Category": "",
+	"Description": "金明池争标",
+	"Modules": [
+		{
+			"Name": "JinMingChi",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "MetaHumanCharacter",
+			"Enabled": true
+		},
+		{
+			"Name": "PythonScriptPlugin",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "EditorScriptingUtilities",
+			"Enabled": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "ChaosCloth",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ChaosClothAsset",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ChaosClothAssetEditor",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ChaosClothAssetEditorCore",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ChaosClothAssetDataflowNodes",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "ChaosOutfitAsset",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "Dataflow",
+			"Enabled": true,
+			"Optional": true
+		},
+		{
+			"Name": "GeometryScripting",
+			"Enabled": true,
+			"Optional": true,
+			"TargetAllowList": [
+				"Editor"
+			]
+		},
+		{
+			"Name": "AudioCapture",
+			"Enabled": true
+		},
+		{
+			"Name": "DLSS",
+			"Enabled": true,
+			"Optional": true,
+			"PlatformAllowList": [
+				"Win64"
+			]
+		},
+		{
+			"Name": "AndroidFileServer",
+			"Enabled": false
+		}
+	],
+	"TargetPlatforms": [
+		"Linux",
+		"Windows"
+	]
+}

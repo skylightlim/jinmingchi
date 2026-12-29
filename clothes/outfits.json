@@ -1,0 +1,4353 @@
+{
+ "meta": {
+  "title": "Two Song outfits as sewing patterns",
+  "units": "cm",
+  "made": "2026-12-26",
+  "scene": "Jinming Pool, Kaifeng, about 1100-1126",
+  "body": {
+   "height": 165,
+   "bust": 84,
+   "waist": 68,
+   "hip": 90,
+   "natural_waist_above_floor": 102,
+   "head_with_hair": 58,
+   "note": "assumed; measure the MetaHuman and adjust"
+  },
+  "conventions": [
+   "outline = finished sewing line, flat, before pleats; the seam allowance is extra, given per edge",
+   "edges run from outline index \"from\" to \"to\" in list order and close the shape",
+   "x points to the wearer's side, y up; on coats y=0 is the shoulder fold, front y<0, back y>0",
+   "copies listed in \"mirror\" are flipped in x",
+   "edge reference = piece:copy:edge, optionally @from-to in cm along the edge",
+   "several edges in one list are joined end to end in that order; sew so that the ends that touch in the drawing meet",
+   "finish \"closed\" = seam allowances turned in and sewn shut on the strip itself",
+   "folded_double = cut twice the height and fold along the top edge",
+   "a piece edge with finish \"sewn\" must appear in a seam"
+  ],
+  "seam_types": {
+   "plain": "equal lengths, tolerance 0.2",
+   "pleat": "a minus take_up = b",
+   "ease": "a minus b between 0 and ease_max",
+   "topstitch": "equal lengths, piece lies flat on the other",
+   "attach": "a strip end sewn into part of an edge"
+  },
+  "layer_rule": "layer 1 is next to the skin",
+  "loom_width_max": 62,
+  "not_included": [
+   "shoes: a Huashan pair is 19 long, 9 high, turned-up toe; rower barefoot or straw sandals",
+   "inner trousers under outfit A: use B2 in white silk, wearing trousers under a skirt is attested",
+   "hair ornaments, drumsticks"
+  ]
+ },
+ "evidence": {
+  "meng": {
+   "kind": "primary text",
+   "title": "东京梦华录 7 (Meng Yuanlao, 1147, on Kaifeng before 1127)",
+   "link": "https://zh.wikisource.org/wiki/東京夢華錄/卷七",
+   "period": "Northern Song",
+   "facts": "Jinming Pool race: 20 small dragon boats with 50 soldiers each in red (绯衣); 10 tiger-head boats whose crews wear 青短衣 and 长顶头巾 and swing paddles, one man in brocade with a flag at the bow. Same festival: girls dressed as men with short headcloths, narrow brocade robes and belts (女童...结束如男子). Escorts wear 青行缠."
+  },
+  "tieguai": {
+   "kind": "excavation report",
+   "title": "安徽南陵铁拐宋墓发掘简报, 文物 2016/12, tomb M1, 1098-1113 (1102 per Zhang Ling, National Museum of China)",
+   "link": "https://www.sohu.com/a/751621063_121124392",
+   "period": "Northern Song",
+   "facts": "Narrow-sleeved jacket M1:174: long 64.5, shoulder 39, sleeve 44.5, sleeve width 12.2-37. Wide-sleeved coat M1:175: long 108.3, shoulder 83, sleeve 33, sleeve width 34-39. Both open-fronted, slit from the underarm. A pleated skirt (百褶裙) was in the bundle, no size given. The 39 cm shoulder does not fit the photograph and may be half the width."
+  },
+  "songshi": {
+   "kind": "primary text",
+   "title": "宋史 153 舆服五",
+   "link": "https://zh.wikisource.org/wiki/宋史_(維基文庫點校本)/卷153",
+   "period": "Northern Song",
+   "facts": "989: commoners and entertainers only black and white; gold decoration only for titled ladies. 995: purple allowed again. 1025: women of the capital may not wear white or brown wool or pale brown cloth."
+  },
+  "qiangong_poem": {
+   "kind": "primary text",
+   "title": "宋徽宗宫词, in 二家宫詞 1",
+   "link": "https://zh.wikisource.org/wiki/二家宫詞_(四庫全書本)/卷上",
+   "period": "Northern Song",
+   "facts": "Palace girls dressed as boys in 峭窄罗衫, close-cut gauze jackets, with headcloths: supports a slim cut and a girl in rower or drummer dress"
+  },
+  "huarui": {
+   "kind": "primary text",
+   "title": "花蕊夫人宫词, quoted in 续湘山野录",
+   "link": "https://zh.wikisource.org/wiki/續湘山野錄",
+   "period": "10th century, Later Shu",
+   "facts": "Palace women race boats with paddles: 兰棹把来齐拍水,并船相斗湿罗衣"
+  },
+  "sushi": {
+   "kind": "primary text",
+   "title": "Su Shi, 寄吴德仁兼简陈季常",
+   "link": "https://zh.wikisource.org/wiki/寄吳德仁兼簡陳季常",
+   "period": "Northern Song",
+   "facts": "布袜青行缠, cloth socks and blue leg wraps for walking"
+  },
+  "njmuseum": {
+   "kind": "museum page",
+   "title": "Nanjing Museum Administration, 宋代服饰",
+   "link": "https://www.njmuseumadmin.com/en/Antique/antishow/id/146",
+   "period": "Southern Song objects, Northern Song poems",
+   "facts": "Three Huashan garments with sizes; quotes Qin Guan 揉蓝衫子杏黄裙 and Li Yu 泪沾红抹胸. The gauze jacket 60 x 148 weighs 31.1 g."
+  },
+  "huashan": {
+   "kind": "museum archaeologist's paper, read on a shop site's copy",
+   "title": "顾苏宁, 高淳花山宋墓出土丝绸服饰的初步认识 (tomb 03NGHM1)",
+   "link": "http://www.hanfudian.com/article/show-179.aspx",
+   "period": "Southern Song",
+   "facts": "52 garments with sizes: jackets, 9 trousers, 3 pleated skirts, 6 bodices. Main source for bodice, skirt, ties, trousers and gusset."
+  },
+  "silkmuseum_zhou": {
+   "kind": "museum page",
+   "title": "China National Silk Museum, 素罗单衣, Zhou tomb, De'an, 1274",
+   "link": "https://www.chinasilkmuseum.com/gskt/info_319.aspx?itemid=28354",
+   "period": "Southern Song",
+   "facts": "Coat 120 long, span 140, slit 64, edges about 6 wide plus a 1 cm strip; typical sizes of Song women's beizi; Huang Sheng bodice 55 long with four ties; coats of Huang Sheng hang open without ties"
+  },
+  "silkmuseum_huang": {
+   "kind": "museum page",
+   "title": "China National Silk Museum, 郑嘉励 on the Huang Sheng tomb (1243)",
+   "link": "https://www.chinasilkmuseum.com/gskt/info_319.aspx?itemid=31584",
+   "period": "Southern Song",
+   "facts": "Jacket 39(3): long 73, span 138, collar 7, hem 51, slit 37; flowers printed, outlined in gold and painted; pale greens, blues, purples, browns, reds usual for women; flowers named: tree peony, hibiscus, plum, camellia, herbaceous peony, narcissus, lotus, orchid"
+  },
+  "hanspub": {
+   "kind": "journal paper",
+   "title": "吴汪洋 周赳, Design 2023 8(3), after the 1982 report",
+   "link": "https://pdf.hanspub.org/design20230300000_60015345.pdf",
+   "period": "Southern Song",
+   "facts": "Huang Sheng dotted two-piece skirt: long 86, band 11.5, waist 116.5, hem 126, panels 87.5 and 87, ties 80 x 4. Use it for a 旋裙 instead of the pleated skirt."
+  },
+  "scroll_paper": {
+   "kind": "journal abstract",
+   "title": "黄智高, 丝绸 2021/11, on workers in the Qingming scroll",
+   "link": "https://www.fx361.com/page/2021/1128/9145509.shtml",
+   "period": "Northern Song",
+   "facts": "Workers wear long jacket + long trousers, short jacket + short trousers, or short jacket + long trousers. Abstract read, not the full paper."
+  },
+  "paintings": {
+   "kind": "press articles",
+   "title": "Qingming scroll boatmen and dockers",
+   "link": "https://www.thepaper.cn/newsDetail_forward_26761070",
+   "period": "Northern Song",
+   "facts": "Short jackets, narrow trousers, dockers barefoot. I did not examine the scroll at high resolution."
+  },
+  "liu_ruipu_via_sohu": {
+   "kind": "blog citing a book",
+   "title": "sohu article after 刘瑞璞, 中华民族服饰结构图考 汉族编 (2013)",
+   "link": "https://www.sohu.com/a/424125429_230851",
+   "period": "Southern Song",
+   "facts": "Huang Sheng purple-grey robe: 123 long, span 147, hem 57, chest 100 round, sleeve 25, centre back to sleeve seam 55"
+  },
+  "hanfuwiki_skirt": {
+   "kind": "hobby wiki citing the reports",
+   "title": "Hanfu Wiki, 两片裙",
+   "link": "https://hanfu.fandom.com/zh/wiki/两片裙",
+   "period": "Southern Song",
+   "facts": "Huang Sheng and Zhou skirt sizes; 2 cm flowered edge"
+  },
+  "zhou_brief": {
+   "kind": "hobby wiki citing the reports",
+   "title": "same page: 德安周氏墓清理简报, 15 skirts",
+   "link": "https://hanfu.fandom.com/zh/wiki/两片裙",
+   "period": "Southern Song",
+   "facts": "83-93 long, waist 100-133, hem 116-146"
+  },
+  "huangsheng_media": {
+   "kind": "press",
+   "title": "news.qq.com and others on the Huang Sheng pleated skirt",
+   "link": "https://new.qq.com/rain/a/20210810A0A6QV00",
+   "period": "Southern Song",
+   "facts": "78 long, hem 158, 21 pleats"
+  },
+  "hobby_name": {
+   "kind": "blog",
+   "title": "百度 / 春梅狐狸 on the word 百迭裙",
+   "link": "https://wapbaike.baidu.com/tashuo/browse/content?id=b7f93dd6bc96efd7aa3eaf0d",
+   "period": "-",
+   "facts": "百迭裙 is a modern hobby label; the reports say 百褶裙 or 褶裥裙"
+  }
+ },
+ "solid": [
+  "Boat crews at Jinming Pool: blue short jackets and long-crowned headcloths; other crews in red (Northern Song text).",
+  "A slim-cuffed jacket and a wide coat with measurements from a Northern Song tomb of about 1102.",
+  "Bodice, pleated skirt, ties, trousers and gusset sizes from Southern Song excavations.",
+  "Collar band about 6 cm with a narrow strip beside it; side slits; no button on the Huang Sheng coats.",
+  "Gold decoration was forbidden to untitled women, so none here."
+ ],
+ "assumptions": [
+  "Southern Song sizes (1243-1274) stand in for a Northern Song scene for the bodice, skirt, beizi and trousers.",
+  "A woman in a rowing crew: the crews in the text are men. Palace women racing boats (10th c.) and girls in male dress at the same festival make it plausible, not proven.",
+  "The crossed collar, the collar width, all sizes of sash, headcloth and leg wraps.",
+  "Leg wraps on rowers: attested for walkers and escorts only.",
+  "Pleat count and panel width, exact colours, fabric weights and thickness.",
+  "Body measurements of the model."
+ ],
+ "fabrics": {
+  "luo_blue": {
+   "texture_folder": "silk_thin_luo",
+   "cloth": "罗 fine silk gauze",
+   "weight_gsm": 38,
+   "thickness_mm": 0.15,
+   "stiffness": "fluid",
+   "tint_hex": "#7FA9BC",
+   "tile_cm": [
+    26.1,
+    26.6
+   ],
+   "sheer": true,
+   "note": "slightly sheer: the red and apricot below show faintly"
+  },
+  "luo_apricot": {
+   "texture_folder": "silk_thin_luo",
+   "cloth": "罗 silk gauze",
+   "weight_gsm": 45,
+   "thickness_mm": 0.18,
+   "stiffness": "fluid",
+   "tint_hex": "#DDA45F",
+   "tile_cm": [
+    26.1,
+    26.6
+   ],
+   "sheer": false,
+   "note": "crisp enough to hold a pressed pleat"
+  },
+  "luo_red": {
+   "texture_folder": "silk_patterned",
+   "cloth": "花罗 patterned silk",
+   "weight_gsm": 70,
+   "thickness_mm": 0.25,
+   "stiffness": "medium",
+   "tint_hex": "#B5463C",
+   "tile_cm": [
+    14,
+    14.2
+   ],
+   "sheer": false,
+   "note": "scale the pattern to half size"
+  },
+  "luo_black": {
+   "texture_folder": "gauze_open_sha",
+   "cloth": "纱 open silk gauze, lacquer-stiffened",
+   "weight_gsm": 60,
+   "thickness_mm": 0.25,
+   "stiffness": "stiff",
+   "tint_hex": "#25231F",
+   "tile_cm": [
+    3.8,
+    3.8
+   ],
+   "sheer": true,
+   "note": "use the mask for the holes"
+  },
+  "juan_plain": {
+   "texture_folder": "silk_plain_juan",
+   "cloth": "绢 plain-weave silk",
+   "weight_gsm": 55,
+   "thickness_mm": 0.15,
+   "stiffness": "medium",
+   "tint_hex": "#EFE6CF",
+   "tile_cm": [
+    29.1,
+    28.1
+   ],
+   "sheer": false,
+   "note": ""
+  },
+  "juan_painted": {
+   "texture_folder": "silk_plain_juan",
+   "cloth": "绢 plain-weave silk, painted",
+   "weight_gsm": 60,
+   "thickness_mm": 0.2,
+   "stiffness": "medium",
+   "tint_hex": "#EADFBE",
+   "tile_cm": [
+    29.1,
+    28.1
+   ],
+   "sheer": false,
+   "note": "carries the painted flowers, see decoration"
+  },
+  "juan_indigo": {
+   "texture_folder": "silk_plain_juan",
+   "cloth": "绢 plain-weave silk",
+   "weight_gsm": 55,
+   "thickness_mm": 0.15,
+   "stiffness": "medium",
+   "tint_hex": "#2F4A63",
+   "tile_cm": [
+    29.1,
+    28.1
+   ],
+   "sheer": false,
+   "note": ""
+  },
+  "ramie_white": {
+   "texture_folder": "ramie",
+   "cloth": "苎麻 ramie plain weave",
+   "weight_gsm": 120,
+   "thickness_mm": 0.3,
+   "stiffness": "medium",
+   "tint_hex": "#DBCBAA",
+   "tile_cm": [
+    27.1,
+    27.1
+   ],
+   "sheer": false,
+   "note": ""
+  },
+  "ramie_blue": {
+   "texture_folder": "ramie",
+   "cloth": "苎麻 ramie, indigo",
+   "weight_gsm": 130,
+   "thickness_mm": 0.32,
+   "stiffness": "medium",
+   "tint_hex": "#35516B",
+   "tile_cm": [
+    27.1,
+    27.1
+   ],
+   "sheer": false,
+   "note": "fade seams, elbows and shoulders"
+  },
+  "ramie_blue_dark": {
+   "texture_folder": "ramie",
+   "cloth": "苎麻 ramie, second indigo bath",
+   "weight_gsm": 130,
+   "thickness_mm": 0.32,
+   "stiffness": "medium",
+   "tint_hex": "#263C52",
+   "tile_cm": [
+    27.1,
+    27.1
+   ],
+   "sheer": false,
+   "note": ""
+  },
+  "ramie_red": {
+   "texture_folder": "ramie",
+   "cloth": "苎麻 ramie, madder",
+   "weight_gsm": 120,
+   "thickness_mm": 0.3,
+   "stiffness": "medium",
+   "tint_hex": "#A8322A",
+   "tile_cm": [
+    27.1,
+    27.1
+   ],
+   "sheer": false,
+   "note": ""
+  },
+  "hemp_blue": {
+   "texture_folder": "hemp",
+   "cloth": "麻 hemp",
+   "weight_gsm": 190,
+   "thickness_mm": 0.5,
+   "stiffness": "stiff",
+   "tint_hex": "#41586B",
+   "tile_cm": [
+    14,
+    14
+   ],
+   "sheer": false,
+   "note": "half size gives about 13 threads per cm"
+  },
+  "ramie_black": {
+   "texture_folder": "ramie",
+   "cloth": "苎麻 ramie, black dyed",
+   "weight_gsm": 130,
+   "thickness_mm": 0.32,
+   "stiffness": "medium",
+   "tint_hex": "#2B2827",
+   "tile_cm": [
+    27.1,
+    27.1
+   ],
+   "sheer": false,
+   "note": "plain cloth: a boatman wears no silk gauze, and it must hide the short modern hair"
+  },
+  "robe_red": {
+   "texture_folder": "robe_damask",
+   "cloth": "绫 heavy red silk",
+   "weight_gsm": 150,
+   "thickness_mm": 0.35,
+   "stiffness": "medium",
+   "tint_hex": "#B04B34",
+   "tile_cm": [
+    28,
+    28
+   ],
+   "sheer": false,
+   "note": "red measured from the owner's sheet"
+  },
+  "under_white": {
+   "texture_folder": "silk_plain_juan",
+   "cloth": "绢 plain-weave silk",
+   "weight_gsm": 110,
+   "thickness_mm": 0.15,
+   "stiffness": "medium",
+   "tint_hex": "#E9E3D4",
+   "tile_cm": [
+    29.1,
+    28.1
+   ],
+   "sheer": false,
+   "note": "white under-robe"
+  }
+ },
+ "outfits": [
+  {
+   "id": "A",
+   "name": "Spectator or drummer: bodice, pleated skirt, open coat",
+   "layers_inside_out": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "decoration": [
+    {
+     "on": "A3_collar",
+     "what": "continuous scroll of peony, camellia, plum and hibiscus with leaves, motif 4.5 high in the 6 cm band, repeat about 30; mirrored left and right",
+     "how": "painted with ink outline over a printed ground, 0.05-0.1 mm relief; no gold (untitled woman)",
+     "colours": [
+      "#B5463C",
+      "#D98A8A",
+      "#5F7F5C",
+      "#F2EBDD",
+      "#5B4636"
+     ],
+     "source": [
+      "silkmuseum_huang"
+     ]
+    },
+    {
+     "on": "A3_cuff",
+     "what": "same scroll at 3.5 high",
+     "how": "painted",
+     "source": [
+      "silkmuseum_zhou",
+      "silkmuseum_huang"
+     ]
+    },
+    {
+     "on": "A3_piping",
+     "what": "plain indigo strip, running stitch every 0.4",
+     "how": "real 1 cm strip, 0.3 mm above the coat",
+     "source": [
+      "silkmuseum_zhou"
+     ]
+    },
+    {
+     "on": "A1_border",
+     "what": "small flower heads, 1.5 repeat",
+     "how": "block print",
+     "source": [
+      "huashan"
+     ]
+    },
+    {
+     "on": "A1_front",
+     "what": "lozenge lattice with four-petal flower, 1.5 repeat",
+     "how": "woven pattern, texture silk_patterned at half size",
+     "source": [
+      "huashan"
+     ]
+    },
+    {
+     "on": "A2_hem_border",
+     "what": "2 cm flower scroll",
+     "how": "painted or embroidered, 0.3 mm relief",
+     "source": [
+      "hanfuwiki_skirt"
+     ]
+    }
+   ],
+   "garments": [
+    {
+     "id": "A1",
+     "name": "抹胸 moxiong, wrapped bodice",
+     "layer": 1,
+     "colour": {
+      "hex": "#B5463C",
+      "name": "朱红 vermilion",
+      "why": "a red moxiong is named in a 10th-century lyric quoted by the Nanjing museum page (泪沾红抹胸). Shade is a choice."
+     },
+     "worn": "Top edge at armpit level, wrapped once with 22 cm overlap at the back, ties knotted at the back.",
+     "pieces": [
+      {
+       "id": "A1_front",
+       "name": "抹胸 bodice panel",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "luo_red",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         116,
+         0
+        ],
+        [
+         116,
+         -50
+        ],
+        [
+         0,
+         -50
+        ]
+       ],
+       "edges": {
+        "top": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "side_r": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        },
+        "bottom": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        },
+        "side_l": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        }
+       },
+       "basis": {
+        "status": "measured",
+        "source": [
+         "huashan"
+        ],
+        "note": "Huashan 专8897: 50 x 116 cm, centre fold 4-5 wide, stitched 10 down"
+       },
+       "pleats": [
+        {
+         "edge": "top",
+         "at": 53,
+         "take_up": 10,
+         "visible": 5,
+         "stitched_down": 10
+        }
+       ],
+       "lining": {
+        "fabric": "juan_plain",
+        "same_outline": true
+       },
+       "grain": "116 cm runs along the warp; the loom width (50) is the bodice height, selvedges at top and bottom as in 专8897"
+      },
+      {
+       "id": "A1_border",
+       "name": "抹胸 top border",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "juan_plain",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         106,
+         0
+        ],
+        [
+         106,
+         6
+        ],
+        [
+         0,
+         6
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "turned 0.8"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 1.0,
+         "finish": "turned 0.8"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "turned 0.8"
+        }
+       },
+       "basis": {
+        "status": "measured",
+        "source": [
+         "huashan"
+        ],
+        "note": "专8891 is edged with a 6 cm printed band; here only the top edge, the part that shows"
+       }
+      },
+      {
+       "id": "A1_tie",
+       "name": "抹胸 tie",
+       "cut": 4,
+       "copies": [
+        "upper_r",
+        "upper_l",
+        "waist_r",
+        "waist_l"
+       ],
+       "fabric": "juan_plain",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         59,
+         0
+        ],
+        [
+         59,
+         3.5
+        ],
+        [
+         0,
+         3.5
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "measured",
+        "source": [
+         "huashan",
+         "silkmuseum_zhou"
+        ],
+        "note": "ties 51-60 x 3.5 (Huashan); four ties, two at the corners and two at the waist (Huang Sheng bodice)"
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "A1-s1",
+       "type": "pleat",
+       "a": [
+        "A1_front:1:top"
+       ],
+       "b": [
+        "A1_border:1:bottom"
+       ],
+       "take_up": 10,
+       "note": "fold the centre pleat first, then cover the edge with the border, wrong side to right side, topstitch 0.2"
+      },
+      {
+       "id": "A1-s2",
+       "type": "attach",
+       "a": [
+        "A1_tie:upper_r:left"
+       ],
+       "b": [
+        "A1_front:1:side_r@0-3.5"
+       ]
+      },
+      {
+       "id": "A1-s3",
+       "type": "attach",
+       "a": [
+        "A1_tie:upper_l:left"
+       ],
+       "b": [
+        "A1_front:1:side_l@46.5-50"
+       ]
+      },
+      {
+       "id": "A1-s4",
+       "type": "attach",
+       "a": [
+        "A1_tie:waist_r:left"
+       ],
+       "b": [
+        "A1_front:1:side_r@30-33.5"
+       ]
+      },
+      {
+       "id": "A1-s5",
+       "type": "attach",
+       "a": [
+        "A1_tie:waist_l:left"
+       ],
+       "b": [
+        "A1_front:1:side_l@16.5-20"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "A2",
+     "name": "百迭裙 pleated wrap skirt",
+     "layer": 2,
+     "colour": {
+      "hex": "#DDA45F",
+      "name": "杏黄 apricot yellow",
+      "why": "揉蓝衫子杏黄裙, Qin Guan (1049-1100): a Northern Song line that names this skirt and shirt pair"
+     },
+     "worn": "Top of the waistband 6 cm above the natural waist (about 108 cm above the floor); hem ends about 8 cm above the floor. Wraps 100 cm round a 68 cm waist, the plain end sections overlap at the back; ties go round once and knot at the front.",
+     "pleats": {
+      "total_width": 198,
+      "plain_start": 22,
+      "count": 28,
+      "visible": 2.0,
+      "take_up": 3.5,
+      "plain_end": 22,
+      "direction": "all folds face the wearer's left",
+      "pressed": "full length, stitched only in the waistband",
+      "rule": "panel seams fall exactly on a fold (after pleats 5, 14 and 23) and disappear under it"
+     },
+     "pieces": [
+      {
+       "id": "A2_panel",
+       "name": "裙幅 skirt panel",
+       "cut": 4,
+       "copies": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "fabric": "luo_apricot",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         49.5,
+         0
+        ],
+        [
+         49.5,
+         -88
+        ],
+        [
+         0,
+         -88
+        ]
+       ],
+       "edges": {
+        "top": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.5,
+         "finish": "sewn"
+        },
+        "hem": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 2.0,
+         "finish": "turned hem 1.5"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.5,
+         "finish": "sewn"
+        }
+       },
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "huashan",
+         "zhou_brief",
+         "huangsheng_media"
+        ],
+        "note": "pleated skirts: 82 long, waist 100, hem 140 (Huashan 专8882); 78 long, hem 158, four panels, 21 pleats (Huang Sheng). Length 100 with waistband = 0.61 x height, the same ratio as the longest Zhou skirt (93 cm on a woman of 152 cm). Panel width and pleat count are my reconstruction."
+       },
+       "grain": "88 cm runs along the warp",
+       "unsewn": [
+        {
+         "copy": "1",
+         "edge": "left",
+         "finish": "narrow hem 1.0"
+        },
+        {
+         "copy": "4",
+         "edge": "right",
+         "finish": "narrow hem 1.0"
+        }
+       ]
+      },
+      {
+       "id": "A2_waistband",
+       "name": "裙腰 waistband",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "juan_plain",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         100,
+         0
+        ],
+        [
+         100,
+         12
+        ],
+        [
+         0,
+         12
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "measured",
+        "source": [
+         "huashan",
+         "hanspub"
+        ],
+        "note": "100 x 13 (Huashan 专8882), 11.5 high (Huang Sheng dotted skirt)"
+       }
+      },
+      {
+       "id": "A2_tie",
+       "name": "裙带 skirt tie",
+       "cut": 2,
+       "copies": [
+        "r",
+        "l"
+       ],
+       "fabric": "juan_plain",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         84,
+         0
+        ],
+        [
+         84,
+         5.5
+        ],
+        [
+         0,
+         5.5
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "measured",
+        "source": [
+         "huashan"
+        ],
+        "note": "84 x 5.5 (专8882)"
+       }
+      },
+      {
+       "id": "A2_hem_border",
+       "name": "裙缘花边 hem border strip",
+       "cut": 4,
+       "copies": [
+        "1",
+        "2",
+        "3",
+        "4"
+       ],
+       "fabric": "juan_painted",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         49.5,
+         0
+        ],
+        [
+         49.5,
+         2
+        ],
+        [
+         0,
+         2
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 0.5,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 0.5,
+         "finish": "sewn"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0.5,
+         "finish": "turned 0.5"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 0.5,
+         "finish": "sewn"
+        }
+       },
+       "unsewn": [
+        {
+         "copy": "1",
+         "edge": "left",
+         "finish": "turned in with the panel hem"
+        },
+        {
+         "copy": "4",
+         "edge": "right",
+         "finish": "turned in with the panel hem"
+        }
+       ],
+       "basis": {
+        "status": "measured",
+        "source": [
+         "hanfuwiki_skirt"
+        ],
+        "note": "2 cm flowered edge on a Huang Sheng two-piece skirt (second-hand citation of the 1982 report)"
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "A2-s1",
+       "type": "plain",
+       "a": [
+        "A2_panel:1:right"
+       ],
+       "b": [
+        "A2_panel:2:left"
+       ]
+      },
+      {
+       "id": "A2-s2",
+       "type": "plain",
+       "a": [
+        "A2_panel:2:right"
+       ],
+       "b": [
+        "A2_panel:3:left"
+       ]
+      },
+      {
+       "id": "A2-s3",
+       "type": "plain",
+       "a": [
+        "A2_panel:3:right"
+       ],
+       "b": [
+        "A2_panel:4:left"
+       ]
+      },
+      {
+       "id": "A2-s4",
+       "type": "pleat",
+       "a": [
+        "A2_panel:1:top",
+        "A2_panel:2:top",
+        "A2_panel:3:top",
+        "A2_panel:4:top"
+       ],
+       "b": [
+        "A2_waistband:1:bottom"
+       ],
+       "take_up": 98,
+       "note": "28 pleats x 3.5 cm"
+      },
+      {
+       "id": "A2-s5",
+       "type": "topstitch",
+       "a": [
+        "A2_hem_border:1:bottom"
+       ],
+       "b": [
+        "A2_panel:1:hem"
+       ]
+      },
+      {
+       "id": "A2-s6",
+       "type": "topstitch",
+       "a": [
+        "A2_hem_border:2:bottom"
+       ],
+       "b": [
+        "A2_panel:2:hem"
+       ]
+      },
+      {
+       "id": "A2-s7",
+       "type": "topstitch",
+       "a": [
+        "A2_hem_border:3:bottom"
+       ],
+       "b": [
+        "A2_panel:3:hem"
+       ]
+      },
+      {
+       "id": "A2-s8",
+       "type": "topstitch",
+       "a": [
+        "A2_hem_border:4:bottom"
+       ],
+       "b": [
+        "A2_panel:4:hem"
+       ]
+      },
+      {
+       "id": "A2-s9",
+       "type": "plain",
+       "a": [
+        "A2_hem_border:1:right",
+        "A2_hem_border:2:right",
+        "A2_hem_border:3:right"
+       ],
+       "b": [
+        "A2_hem_border:2:left",
+        "A2_hem_border:3:left",
+        "A2_hem_border:4:left"
+       ]
+      },
+      {
+       "id": "A2-s10",
+       "type": "attach",
+       "a": [
+        "A2_tie:r:left"
+       ],
+       "b": [
+        "A2_waistband:1:right@5-10.5"
+       ]
+      },
+      {
+       "id": "A2-s11",
+       "type": "attach",
+       "a": [
+        "A2_tie:l:left"
+       ],
+       "b": [
+        "A2_waistband:1:left@1.5-7"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "A3",
+     "name": "褙子 beizi, straight-collar open coat",
+     "layer": 3,
+     "colour": {
+      "hex": "#7FA9BC",
+      "name": "揉蓝 pale indigo blue",
+      "why": "same Qin Guan line; pale fresh-leaf indigo. Hex value is a choice."
+     },
+     "worn": "Open at the front, bands hang parallel and nearly meet; no button or tie (不掣衿, as Huang Sheng). Set the neck 3-4 cm back on the shoulders; the fronts then open about 8 cm and show bodice, waistband and pleats. Hem about 25 cm above the floor, 17 above the skirt hem. Sleeve ends at the wrist.",
+     "pieces": [
+      {
+       "id": "A3_body",
+       "name": "褙子 body half with sleeve root (front and back in one, fold at y=0)",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "luo_blue",
+       "outline": [
+        [
+         0,
+         2
+        ],
+        [
+         3,
+         1.85
+        ],
+        [
+         6,
+         1.2
+        ],
+        [
+         8.5,
+         0
+        ],
+        [
+         8.0,
+         -5
+        ],
+        [
+         7.0,
+         -12
+        ],
+        [
+         6.0,
+         -20
+        ],
+        [
+         6,
+         -114
+        ],
+        [
+         36,
+         -114
+        ],
+        [
+         28.4,
+         -50
+        ],
+        [
+         26,
+         -32
+        ],
+        [
+         27.5,
+         -28.5
+        ],
+        [
+         31,
+         -26
+        ],
+        [
+         37,
+         -24.9
+        ],
+        [
+         55,
+         -24
+        ],
+        [
+         55,
+         24
+        ],
+        [
+         37,
+         24.9
+        ],
+        [
+         31,
+         26
+        ],
+        [
+         27.5,
+         28.5
+        ],
+        [
+         26,
+         32
+        ],
+        [
+         28.4,
+         50
+        ],
+        [
+         36,
+         114
+        ],
+        [
+         0,
+         114
+        ]
+       ],
+       "edges": {
+        "neck_back": {
+         "from": 0,
+         "to": 3,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "front_edge": {
+         "from": 3,
+         "to": 7,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "hem_front": {
+         "from": 7,
+         "to": 8,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "slit_front": {
+         "from": 8,
+         "to": 9,
+         "seam_allowance": 2.0,
+         "finish": "turned hem 1.5"
+        },
+        "side_front": {
+         "from": 9,
+         "to": 10,
+         "seam_allowance": 1.5,
+         "finish": "sewn"
+        },
+        "underarm_front": {
+         "from": 10,
+         "to": 14,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "sleeve_join": {
+         "from": 14,
+         "to": 15,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "underarm_back": {
+         "from": 15,
+         "to": 19,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "side_back": {
+         "from": 19,
+         "to": 20,
+         "seam_allowance": 1.5,
+         "finish": "sewn"
+        },
+        "slit_back": {
+         "from": 20,
+         "to": 21,
+         "seam_allowance": 2.0,
+         "finish": "turned hem 1.5"
+        },
+        "hem_back": {
+         "from": 21,
+         "to": 22,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "centre_back": {
+         "from": 22,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "fold_lines": [
+        [
+         [
+          8.5,
+          0
+         ],
+         [
+          55,
+          0
+         ]
+        ]
+       ],
+       "grain": "warp runs along y, one length of cloth from front hem over the shoulder to back hem, no shoulder seam",
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "liu_ruipu_via_sohu",
+         "silkmuseum_zhou",
+         "qiangong_poem",
+         "tieguai"
+        ],
+        "note": "Huang Sheng robe (body height about 160): long 123, span 147, chest 100 round, hem 57, centre back to sleeve seam 55. Here: long 114, span 154, chest 104 round, hem 60, seam at 55. Slit 64 high as on the Zhou coat. 27 Dec: hem widened from 60 to 72 so that thin silk falls in folds; a choice for the look, wider than the Huang Sheng robe (57)."
+       }
+      },
+      {
+       "id": "A3_sleeve",
+       "name": "接袖 sleeve extension",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "luo_blue",
+       "outline": [
+        [
+         0,
+         24
+        ],
+        [
+         0,
+         -24
+        ],
+        [
+         17,
+         -22.5
+        ],
+        [
+         17,
+         22.5
+        ]
+       ],
+       "edges": {
+        "join": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "underarm_front": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "cuff": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "underarm_back": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "fold_lines": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          17,
+          0
+         ]
+        ]
+       ],
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "liu_ruipu_via_sohu"
+        ],
+        "note": "the original also pieces the sleeve beyond the loom width"
+       }
+      },
+      {
+       "id": "A3_cuff",
+       "name": "袖缘 cuff band",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "juan_painted",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         45,
+         0
+        ],
+        [
+         45,
+         5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "measured",
+        "source": [
+         "silkmuseum_zhou"
+        ],
+        "note": "cuff edge in a second colour, about 6 wide on the Zhou coat; 5 here"
+       }
+      },
+      {
+       "id": "A3_collar",
+       "name": "领抹 long collar band, one half (nape to hem)",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "juan_painted",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         123.0,
+         0
+        ],
+        [
+         123.0,
+         6
+        ],
+        [
+         0,
+         6
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "interlining": "one layer of juan_plain, so the band stands at the nape and hangs flat",
+       "basis": {
+        "status": "measured",
+        "source": [
+         "silkmuseum_zhou",
+         "huashan"
+        ],
+        "note": "band about 6 wide (Zhou), 6.5 and 7.8 wide (Huashan)"
+       }
+      },
+      {
+       "id": "A3_piping",
+       "name": "窄边 narrow edge strip beside the collar band",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "juan_indigo",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         123.0,
+         0
+        ],
+        [
+         123.0,
+         1
+        ],
+        [
+         0,
+         1
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 0.5,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 0.5,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0.5,
+         "finish": "turned 0.5"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 0.5,
+         "finish": "sewn"
+        }
+       },
+       "basis": {
+        "status": "measured",
+        "source": [
+         "silkmuseum_zhou",
+         "huashan"
+        ],
+        "note": "1 cm strip along the band (Zhou); 2 cm strip (Huashan 专8892)"
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "A3-s1",
+       "type": "plain",
+       "a": [
+        "A3_body:L:centre_back"
+       ],
+       "b": [
+        "A3_body:R:centre_back"
+       ]
+      },
+      {
+       "id": "A3-s2L",
+       "type": "plain",
+       "a": [
+        "A3_body:L:side_front"
+       ],
+       "b": [
+        "A3_body:L:side_back"
+       ],
+       "note": "stop at y=-50, bar tack; below is the open slit"
+      },
+      {
+       "id": "A3-s3L",
+       "type": "plain",
+       "a": [
+        "A3_body:L:underarm_front"
+       ],
+       "b": [
+        "A3_body:L:underarm_back"
+       ],
+       "note": "clip the curve"
+      },
+      {
+       "id": "A3-s2R",
+       "type": "plain",
+       "a": [
+        "A3_body:R:side_front"
+       ],
+       "b": [
+        "A3_body:R:side_back"
+       ],
+       "note": "stop at y=-50, bar tack; below is the open slit"
+      },
+      {
+       "id": "A3-s3R",
+       "type": "plain",
+       "a": [
+        "A3_body:R:underarm_front"
+       ],
+       "b": [
+        "A3_body:R:underarm_back"
+       ],
+       "note": "clip the curve"
+      },
+      {
+       "id": "A3-s4L",
+       "type": "plain",
+       "a": [
+        "A3_body:L:sleeve_join"
+       ],
+       "b": [
+        "A3_sleeve:L:join"
+       ]
+      },
+      {
+       "id": "A3-s4R",
+       "type": "plain",
+       "a": [
+        "A3_body:R:sleeve_join"
+       ],
+       "b": [
+        "A3_sleeve:R:join"
+       ]
+      },
+      {
+       "id": "A3-s5L",
+       "type": "plain",
+       "a": [
+        "A3_sleeve:L:underarm_front"
+       ],
+       "b": [
+        "A3_sleeve:L:underarm_back"
+       ]
+      },
+      {
+       "id": "A3-s5R",
+       "type": "plain",
+       "a": [
+        "A3_sleeve:R:underarm_front"
+       ],
+       "b": [
+        "A3_sleeve:R:underarm_back"
+       ]
+      },
+      {
+       "id": "A3-s6L",
+       "type": "plain",
+       "a": [
+        "A3_sleeve:L:cuff"
+       ],
+       "b": [
+        "A3_cuff:L:bottom"
+       ]
+      },
+      {
+       "id": "A3-s6R",
+       "type": "plain",
+       "a": [
+        "A3_sleeve:R:cuff"
+       ],
+       "b": [
+        "A3_cuff:R:bottom"
+       ]
+      },
+      {
+       "id": "A3-s7L",
+       "type": "plain",
+       "a": [
+        "A3_cuff:L:left"
+       ],
+       "b": [
+        "A3_cuff:L:right"
+       ]
+      },
+      {
+       "id": "A3-s7R",
+       "type": "plain",
+       "a": [
+        "A3_cuff:R:left"
+       ],
+       "b": [
+        "A3_cuff:R:right"
+       ]
+      },
+      {
+       "id": "A3-s8",
+       "type": "plain",
+       "a": [
+        "A3_collar:L:left"
+       ],
+       "b": [
+        "A3_collar:R:left"
+       ],
+       "note": "join at the nape"
+      },
+      {
+       "id": "A3-s9L",
+       "type": "plain",
+       "a": [
+        "A3_body:L:neck_back",
+        "A3_body:L:front_edge"
+       ],
+       "b": [
+        "A3_collar:L:bottom"
+       ]
+      },
+      {
+       "id": "A3-s9R",
+       "type": "plain",
+       "a": [
+        "A3_body:R:neck_back",
+        "A3_body:R:front_edge"
+       ],
+       "b": [
+        "A3_collar:R:bottom"
+       ]
+      },
+      {
+       "id": "A3-s10",
+       "type": "plain",
+       "a": [
+        "A3_piping:L:left"
+       ],
+       "b": [
+        "A3_piping:R:left"
+       ]
+      },
+      {
+       "id": "A3-s11L",
+       "type": "topstitch",
+       "a": [
+        "A3_piping:L:bottom"
+       ],
+       "b": [
+        "A3_body:L:neck_back",
+        "A3_body:L:front_edge"
+       ],
+       "note": "lies on the coat body, touching the band seam"
+      },
+      {
+       "id": "A3-s11R",
+       "type": "topstitch",
+       "a": [
+        "A3_piping:R:bottom"
+       ],
+       "b": [
+        "A3_body:R:neck_back",
+        "A3_body:R:front_edge"
+       ],
+       "note": "lies on the coat body, touching the band seam"
+      }
+     ],
+     "alternative_cut": {
+      "name": "wide late Northern Song coat, Tieguai M1:175 (measured)",
+      "length": 108.3,
+      "shoulder_width": 83,
+      "sleeve_length": 33,
+      "sleeve_width": [
+       34,
+       39
+      ],
+      "span": 149,
+      "note": "The only Northern Song long coat I found with full measurements. Much wider. Not used because the owner rejected bulky figures; use it for an older or richer spectator."
+     },
+     "variant_drummer": "same coat; tie the sleeves up with a cord (襻膊) or take the cuff to 16 cm folded width"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Rower, a man: short crossed jacket, trousers, sash, headcloth",
+   "layers_inside_out": [
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+   ],
+   "decoration": [
+    {
+     "on": "B3_body",
+     "what": "none; detail comes from felled seams, visible running stitch at hems, faded edges, a wet hem line",
+     "how": "geometry for seams and hems, normal map for stitches",
+     "source": []
+    }
+   ],
+   "garments": [
+    {
+     "id": "B2",
+     "name": "合裆裤 closed-crotch trousers",
+     "layer": 2,
+     "colour": {
+      "hex": "#D6CCB4",
+      "name": "白 undyed ramie",
+      "why": "commoners were told in 989 to wear only black (皂) and white; the rule was later relaxed (宋史 153)"
+     },
+     "worn": "Waistband at the natural waist, tied; the leg ends about 14 cm above the floor. Barefoot in the boat.",
+     "pieces": [
+      {
+       "id": "B2_leg",
+       "name": "裤腿 leg, two halves joined at the outer side (x=0)",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "ramie_white",
+       "outline": [
+        [
+         -34,
+         0
+        ],
+        [
+         0,
+         0
+        ],
+        [
+         34,
+         0
+        ],
+        [
+         34,
+         -22
+        ],
+        [
+         34,
+         -44
+        ],
+        [
+         21,
+         -93
+        ],
+        [
+         -21,
+         -93
+        ],
+        [
+         -34,
+         -44
+        ],
+        [
+         -34,
+         -22
+        ]
+       ],
+       "edges": {
+        "top_front": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "top_back": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "centre_back": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "gusset_back": {
+         "from": 3,
+         "to": 4,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "inseam_back": {
+         "from": 4,
+         "to": 5,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "hem": {
+         "from": 5,
+         "to": 6,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "inseam_front": {
+         "from": 6,
+         "to": 7,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "gusset_front": {
+         "from": 7,
+         "to": 8,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "centre_front": {
+         "from": 8,
+         "to": 0,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "fold_lines": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          -82
+         ]
+        ]
+       ],
+       "slit": {
+        "copy": "R",
+        "line": [
+         [
+          0,
+          0
+         ],
+         [
+          0,
+          -18
+         ]
+        ],
+        "finish": "bound 0.8",
+        "note": "side opening on the right, as Huashan 专8899 and 专8902"
+       },
+       "pleats": [
+        {
+         "edge": "top_front",
+         "at": 16,
+         "take_up": 9,
+         "visible": 4.5,
+         "stitched_down": 18
+        },
+        {
+         "edge": "top_back",
+         "at": 3,
+         "take_up": 9,
+         "visible": 4.5,
+         "stitched_down": 18
+        }
+       ],
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "huashan"
+        ],
+        "note": "专8879: long 79.5, each leg one folded cloth, side folds 18.5 long. The narrow 40 cm hem follows the 小口裤 of the scroll boatmen; the original opening is 47 flat (94 round)."
+       },
+       "joined_at_fold": true
+      },
+      {
+       "id": "B2_gusset",
+       "name": "裆 crotch gusset, a square set on its corner",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "ramie_white",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         22,
+         0
+        ],
+        [
+         22,
+         22
+        ],
+        [
+         0,
+         22
+        ]
+       ],
+       "edges": {
+        "fl": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "bl": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "br": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "fr": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        }
+       },
+       "basis": {
+        "status": "measured",
+        "source": [
+         "huashan"
+        ],
+        "note": "专8879 has a double triangle, base 36 and height 17.5, which is a folded square of 25; 22 here for the narrower leg"
+       }
+      },
+      {
+       "id": "B2_waistband",
+       "name": "裤腰 waistband",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "ramie_white",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         88,
+         0
+        ],
+        [
+         88,
+         8
+        ],
+        [
+         0,
+         8
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "huashan"
+        ],
+        "note": "waist 30-37 flat, that is 60-74 round"
+       }
+      },
+      {
+       "id": "B2_tie",
+       "name": "裤带 tie",
+       "cut": 2,
+       "copies": [
+        "r",
+        "l"
+       ],
+       "fabric": "ramie_white",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         52,
+         0
+        ],
+        [
+         52,
+         2.5
+        ],
+        [
+         0,
+         2.5
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "measured",
+        "source": [
+         "huashan"
+        ],
+        "note": "ties 40-64 long, 1-5 wide"
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "B2-s1",
+       "type": "plain",
+       "a": [
+        "B2_leg:L:centre_front"
+       ],
+       "b": [
+        "B2_leg:R:centre_front"
+       ]
+      },
+      {
+       "id": "B2-s2",
+       "type": "plain",
+       "a": [
+        "B2_leg:L:centre_back"
+       ],
+       "b": [
+        "B2_leg:R:centre_back"
+       ]
+      },
+      {
+       "id": "B2-s3",
+       "type": "plain",
+       "a": [
+        "B2_leg:L:gusset_front"
+       ],
+       "b": [
+        "B2_gusset:1:fl"
+       ]
+      },
+      {
+       "id": "B2-s4",
+       "type": "plain",
+       "a": [
+        "B2_leg:L:gusset_back"
+       ],
+       "b": [
+        "B2_gusset:1:bl"
+       ]
+      },
+      {
+       "id": "B2-s5",
+       "type": "plain",
+       "a": [
+        "B2_leg:R:gusset_back"
+       ],
+       "b": [
+        "B2_gusset:1:br"
+       ]
+      },
+      {
+       "id": "B2-s6",
+       "type": "plain",
+       "a": [
+        "B2_leg:R:gusset_front"
+       ],
+       "b": [
+        "B2_gusset:1:fr"
+       ]
+      },
+      {
+       "id": "B2-s7L",
+       "type": "plain",
+       "a": [
+        "B2_leg:L:inseam_front"
+       ],
+       "b": [
+        "B2_leg:L:inseam_back"
+       ]
+      },
+      {
+       "id": "B2-s7R",
+       "type": "plain",
+       "a": [
+        "B2_leg:R:inseam_front"
+       ],
+       "b": [
+        "B2_leg:R:inseam_back"
+       ]
+      },
+      {
+       "id": "B2-s8",
+       "type": "pleat",
+       "a": [
+        "B2_leg:R:top_front",
+        "B2_leg:L:top_front",
+        "B2_leg:L:top_back",
+        "B2_leg:R:top_back"
+       ],
+       "b": [
+        "B2_waistband:1:bottom"
+       ],
+       "take_up": 48,
+       "note": "four folds of 12; the band starts and ends at the right side slit"
+      },
+      {
+       "id": "B2-s9",
+       "type": "attach",
+       "a": [
+        "B2_tie:r:left"
+       ],
+       "b": [
+        "B2_waistband:1:right@2.75-5.25"
+       ]
+      },
+      {
+       "id": "B2-s10",
+       "type": "attach",
+       "a": [
+        "B2_tie:l:left"
+       ],
+       "b": [
+        "B2_waistband:1:left@2.75-5.25"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B6",
+     "name": "行缠 leg wraps",
+     "layer": 3,
+     "colour": {
+      "hex": "#41586B",
+      "name": "青 indigo",
+      "why": "青行缠 is named twice for the Northern Song: escorts in 东京梦华录 7, and Su Shi's travelling dress"
+     },
+     "worn": "Not made: attested for walkers, not for rowers. Over the trouser leg from ankle to below the knee, spiral, each turn covers half of the last (5 cm step, about 7 turns), cord tied under the knee. Build it as a spiral ribbon, not a tube.",
+     "pieces": [
+      {
+       "id": "B6_wrap",
+       "name": "行缠 strip",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "hemp_blue",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         250,
+         0
+        ],
+        [
+         250,
+         10
+        ],
+        [
+         0,
+         10
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 0,
+         "finish": "selvedge"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "selvedge"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        }
+       },
+       "basis": {
+        "status": "assumed",
+        "source": [
+         "meng",
+         "sushi"
+        ],
+        "note": "the item is attested, its size is not; not attested for rowers"
+       }
+      },
+      {
+       "id": "B6_cord",
+       "name": "cord",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "hemp_blue",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         60,
+         0
+        ],
+        [
+         60,
+         1.2
+        ],
+        [
+         0,
+         1.2
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 0.5,
+         "finish": "closed"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 0.5,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 0.5,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "assumed",
+        "source": []
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "B6-s1L",
+       "type": "attach",
+       "a": [
+        "B6_cord:L:left"
+       ],
+       "b": [
+        "B6_wrap:L:right@4.4-5.6"
+       ]
+      },
+      {
+       "id": "B6-s1R",
+       "type": "attach",
+       "a": [
+        "B6_cord:R:left"
+       ],
+       "b": [
+        "B6_wrap:R:right@4.4-5.6"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B3",
+     "name": "青短衫 short crossed-collar jacket, narrow sleeves",
+     "layer": 4,
+     "colour": {
+      "hex": "#35516B",
+      "name": "青 indigo",
+      "why": "the tiger-head boat crews at this very event wore 青短衣 (东京梦华录 7). Second team: 绯 #A8322A, the soldiers of the small dragon boats."
+     },
+     "worn": "Left front over right (右衽). Hem at the upper thigh, a little higher once belted; trousers show below.",
+     "pieces": [
+      {
+       "id": "B3_body",
+       "name": "短衫 body half with sleeve root (fold at y=0)",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "ramie_blue",
+       "outline": [
+        [
+         0.0,
+         2.11
+        ],
+        [
+         3.41,
+         2.01
+        ],
+        [
+         6.93,
+         1.27
+        ],
+        [
+         9.6,
+         0.0
+        ],
+        [
+         0.0,
+         -14.62
+        ],
+        [
+         0.0,
+         -78.0
+        ],
+        [
+         28.5,
+         -78.0
+        ],
+        [
+         27.6,
+         -54.0
+        ],
+        [
+         27.0,
+         -38.0
+        ],
+        [
+         31.38,
+         -33.78
+        ],
+        [
+         35.0,
+         -30.61
+        ],
+        [
+         40.0,
+         -28.29
+        ],
+        [
+         50.0,
+         -25.33
+        ],
+        [
+         50.0,
+         25.33
+        ],
+        [
+         40.0,
+         28.29
+        ],
+        [
+         35.0,
+         30.61
+        ],
+        [
+         31.38,
+         33.78
+        ],
+        [
+         27.0,
+         38.0
+        ],
+        [
+         27.6,
+         54.0
+        ],
+        [
+         28.5,
+         78.0
+        ],
+        [
+         0.0,
+         78.0
+        ]
+       ],
+       "edges": {
+        "neck_back": {
+         "from": 0,
+         "to": 3,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "neck_front": {
+         "from": 3,
+         "to": 4,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "centre_front": {
+         "from": 4,
+         "to": 5,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "hem_front": {
+         "from": 5,
+         "to": 6,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "slit_front": {
+         "from": 6,
+         "to": 7,
+         "seam_allowance": 1.5,
+         "finish": "turned hem 1.0"
+        },
+        "side_front": {
+         "from": 7,
+         "to": 8,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "underarm_front": {
+         "from": 8,
+         "to": 12,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "sleeve_join": {
+         "from": 12,
+         "to": 13,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "underarm_back": {
+         "from": 13,
+         "to": 17,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "side_back": {
+         "from": 17,
+         "to": 18,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "slit_back": {
+         "from": 18,
+         "to": 19,
+         "seam_allowance": 1.5,
+         "finish": "turned hem 1.0"
+        },
+        "hem_back": {
+         "from": 19,
+         "to": 20,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "centre_back": {
+         "from": 20,
+         "to": 0,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "fold_lines": [
+        [
+         [
+          9,
+          0
+         ],
+         [
+          46,
+          0
+         ]
+        ]
+       ],
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "tieguai",
+         "huashan"
+        ],
+        "note": "Tieguai M1:174 (Northern Song): long 64.5, sleeve 37 deep at the root narrowing to 12.2. Here long 70, root 36, cuff 13. Slit 20 (Huashan 20-38)."
+       },
+       "grain": "warp along y, no shoulder seam"
+      },
+      {
+       "id": "B3_sleeve",
+       "name": "接袖 tapered sleeve",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "ramie_blue",
+       "outline": [
+        [
+         0,
+         25.33
+        ],
+        [
+         0,
+         -25.33
+        ],
+        [
+         25.0,
+         -14.0
+        ],
+        [
+         25.0,
+         14.0
+        ]
+       ],
+       "edges": {
+        "join": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "underarm_front": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "cuff": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 3.0,
+         "finish": "turned hem 2.5"
+        },
+        "underarm_back": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "fold_lines": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          29,
+          0
+         ]
+        ]
+       ],
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "tieguai"
+        ],
+        "note": "cuff 12.2 folded (Tieguai), 13-15 (Huashan)"
+       }
+      },
+      {
+       "id": "B3_overlap",
+       "name": "衽 front overlap panel",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "ramie_blue",
+       "outline": [
+        [
+         0,
+         -14.62
+        ],
+        [
+         -20,
+         -44
+        ],
+        [
+         -21,
+         -78.0
+        ],
+        [
+         0,
+         -78.0
+        ]
+       ],
+       "edges": {
+        "neckline": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "front_edge": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.5,
+         "finish": "turned hem 1.0"
+        },
+        "hem": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "cf": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "basis": {
+        "status": "assumed",
+        "source": [],
+        "note": "crossed short jackets are drawn in Song paintings, but I found no excavated Northern Song example with measurements; the panel is the usual way to make the crossing"
+       }
+      },
+      {
+       "id": "B3_collar",
+       "name": "交领 collar band",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "ramie_blue_dark",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         125.99,
+         0
+        ],
+        [
+         125.99,
+         6
+        ],
+        [
+         0,
+         6
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        }
+       },
+       "folded_double": true,
+       "interlining": "one layer of ramie_white",
+       "basis": {
+        "status": "scaled",
+        "source": [
+         "huashan"
+        ],
+        "note": "bands 6.5-7.8 on women's silk jackets; 5 for a work jacket is an assumption"
+       }
+      },
+      {
+       "id": "B3_tie",
+       "name": "衣带 tie",
+       "cut": 4,
+       "copies": [
+        "outer_a",
+        "outer_b",
+        "inner_a",
+        "inner_b"
+       ],
+       "fabric": "ramie_blue_dark",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         28,
+         0
+        ],
+        [
+         28,
+         2.5
+        ],
+        [
+         0,
+         2.5
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "assumed",
+        "source": []
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "B3-s1",
+       "type": "plain",
+       "a": [
+        "B3_body:L:centre_back"
+       ],
+       "b": [
+        "B3_body:R:centre_back"
+       ]
+      },
+      {
+       "id": "B3-s2L",
+       "type": "plain",
+       "a": [
+        "B3_body:L:centre_front"
+       ],
+       "b": [
+        "B3_overlap:L:cf"
+       ]
+      },
+      {
+       "id": "B3-s2R",
+       "type": "plain",
+       "a": [
+        "B3_body:R:centre_front"
+       ],
+       "b": [
+        "B3_overlap:R:cf"
+       ]
+      },
+      {
+       "id": "B3-s3L",
+       "type": "plain",
+       "a": [
+        "B3_body:L:side_front"
+       ],
+       "b": [
+        "B3_body:L:side_back"
+       ]
+      },
+      {
+       "id": "B3-s4L",
+       "type": "plain",
+       "a": [
+        "B3_body:L:underarm_front"
+       ],
+       "b": [
+        "B3_body:L:underarm_back"
+       ]
+      },
+      {
+       "id": "B3-s3R",
+       "type": "plain",
+       "a": [
+        "B3_body:R:side_front"
+       ],
+       "b": [
+        "B3_body:R:side_back"
+       ]
+      },
+      {
+       "id": "B3-s4R",
+       "type": "plain",
+       "a": [
+        "B3_body:R:underarm_front"
+       ],
+       "b": [
+        "B3_body:R:underarm_back"
+       ]
+      },
+      {
+       "id": "B3-s5L",
+       "type": "plain",
+       "a": [
+        "B3_body:L:sleeve_join"
+       ],
+       "b": [
+        "B3_sleeve:L:join"
+       ]
+      },
+      {
+       "id": "B3-s5R",
+       "type": "plain",
+       "a": [
+        "B3_body:R:sleeve_join"
+       ],
+       "b": [
+        "B3_sleeve:R:join"
+       ]
+      },
+      {
+       "id": "B3-s6L",
+       "type": "plain",
+       "a": [
+        "B3_sleeve:L:underarm_front"
+       ],
+       "b": [
+        "B3_sleeve:L:underarm_back"
+       ]
+      },
+      {
+       "id": "B3-s6R",
+       "type": "plain",
+       "a": [
+        "B3_sleeve:R:underarm_front"
+       ],
+       "b": [
+        "B3_sleeve:R:underarm_back"
+       ]
+      },
+      {
+       "id": "B3-s7",
+       "type": "plain",
+       "a": [
+        "B3_overlap:R:neckline",
+        "B3_body:R:neck_front",
+        "B3_body:R:neck_back",
+        "B3_body:L:neck_back",
+        "B3_body:L:neck_front",
+        "B3_overlap:L:neckline"
+       ],
+       "b": [
+        "B3_collar:1:bottom"
+       ]
+      },
+      {
+       "id": "B3-s8",
+       "type": "attach",
+       "a": [
+        "B3_tie:outer_a:left"
+       ],
+       "b": [
+        "B3_overlap:L:front_edge@0-2.5"
+       ],
+       "note": "upper corner of the left overlap"
+      },
+      {
+       "id": "B3-s9",
+       "type": "attach",
+       "a": [
+        "B3_tie:outer_b:left"
+       ],
+       "b": [
+        "B3_body:R:side_front@11.5-14"
+       ],
+       "note": "right side seam, outside"
+      },
+      {
+       "id": "B3-s10",
+       "type": "attach",
+       "a": [
+        "B3_tie:inner_a:left"
+       ],
+       "b": [
+        "B3_overlap:R:front_edge@0-2.5"
+       ]
+      },
+      {
+       "id": "B3-s11",
+       "type": "attach",
+       "a": [
+        "B3_tie:inner_b:left"
+       ],
+       "b": [
+        "B3_body:L:side_front@11.5-14"
+       ],
+       "note": "left side seam, inside"
+      }
+     ]
+    },
+    {
+     "id": "B4",
+     "name": "腰带 waist sash",
+     "layer": 5,
+     "colour": {
+      "hex": "#A8322A",
+      "name": "绯 madder red",
+      "why": "assumption: team colour taken from the 绯衣 crews; undyed hemp is the cautious choice"
+     },
+     "worn": "Over the jacket at the natural waist, folded to 8 cm, twice round, knotted at the left front, ends hang about 30 cm.",
+     "pieces": [
+      {
+       "id": "B4_sash",
+       "name": "腰带 sash",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "ramie_red",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         220,
+         0
+        ],
+        [
+         220,
+         16
+        ],
+        [
+         0,
+         16
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "narrow hem 0.8"
+        }
+       },
+       "fold_lines": [
+        [
+         [
+          0,
+          8
+         ],
+         [
+          220,
+          8
+         ]
+        ]
+       ],
+       "basis": {
+        "status": "assumed",
+        "source": [
+         "paintings"
+        ],
+        "note": "belted short jackets are described for the scroll boatmen; size is mine"
+       }
+      }
+     ],
+     "seams": []
+    },
+    {
+     "id": "B5",
+     "name": "长顶头巾 long-crowned headcloth",
+     "layer": 6,
+     "colour": {
+      "hex": "#25231F",
+      "name": "皂 soot black",
+      "why": "皂 is the commoner colour named in 宋史 153"
+     },
+     "worn": "Band low on the forehead, the crown stands over a topknot (his own hair is short, so the topknot is only a shape under the cloth), two tails hang behind.",
+     "pieces": [
+      {
+       "id": "B5_crown",
+       "name": "长顶头巾 crown half",
+       "cut": 2,
+       "copies": [
+        "front",
+        "back"
+       ],
+       "fabric": "ramie_black",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         32.8,
+         0
+        ],
+        [
+         32.0,
+         2.0
+        ],
+        [
+         31.08,
+         4.0
+        ],
+        [
+         29.9,
+         6.0
+        ],
+        [
+         28.6,
+         8.0
+        ],
+        [
+         27.3,
+         10.0
+        ],
+        [
+         26.09,
+         12.0
+        ],
+        [
+         25.05,
+         14.0
+        ],
+        [
+         24.08,
+         16.0
+        ],
+        [
+         22.97,
+         18.0
+        ],
+        [
+         21.75,
+         20.2
+        ],
+        [
+         20.67,
+         21.2
+        ],
+        [
+         19.67,
+         22.0
+        ],
+        [
+         18.58,
+         22.6
+        ],
+        [
+         16.4,
+         23.0
+        ],
+        [
+         14.22,
+         22.6
+        ],
+        [
+         13.13,
+         22.0
+        ],
+        [
+         12.13,
+         21.2
+        ],
+        [
+         11.05,
+         20.2
+        ],
+        [
+         9.83,
+         18.0
+        ],
+        [
+         8.72,
+         16.0
+        ],
+        [
+         7.75,
+         14.0
+        ],
+        [
+         6.71,
+         12.0
+        ],
+        [
+         5.5,
+         10.0
+        ],
+        [
+         4.2,
+         8.0
+        ],
+        [
+         2.9,
+         6.0
+        ],
+        [
+         1.72,
+         4.0
+        ],
+        [
+         0.8,
+         2.0
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "curve": {
+         "from": 1,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "basis": {
+        "status": "assumed",
+        "source": [
+         "meng"
+        ],
+        "note": "the text gives only the name, long-crowned headcloth; shape and 22 cm height are mine"
+       }
+      },
+      {
+       "id": "B5_band",
+       "name": "头巾边 band",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "ramie_black",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         65.6,
+         0
+        ],
+        [
+         65.6,
+         5
+        ],
+        [
+         0,
+         5
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0,
+         "finish": "fold"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 1.0,
+         "finish": "sewn"
+        }
+       },
+       "folded_double": true,
+       "basis": {
+        "status": "assumed",
+        "source": []
+       }
+      },
+      {
+       "id": "B5_tie",
+       "name": "巾带 tail",
+       "cut": 2,
+       "copies": [
+        "a",
+        "b"
+       ],
+       "fabric": "ramie_black",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         55,
+         0
+        ],
+        [
+         55,
+         4
+        ],
+        [
+         0,
+         4
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 0.6,
+         "finish": "closed"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 0.6,
+         "finish": "closed"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0.6,
+         "finish": "turned 0.5"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 0.6,
+         "finish": "sewn"
+        }
+       },
+       "basis": {
+        "status": "assumed",
+        "source": []
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "B5-s1",
+       "type": "plain",
+       "a": [
+        "B5_crown:front:curve"
+       ],
+       "b": [
+        "B5_crown:back:curve"
+       ]
+      },
+      {
+       "id": "B5-s2",
+       "type": "plain",
+       "a": [
+        "B5_crown:front:bottom",
+        "B5_crown:back:bottom"
+       ],
+       "b": [
+        "B5_band:1:bottom"
+       ]
+      },
+      {
+       "id": "B5-s3",
+       "type": "plain",
+       "a": [
+        "B5_band:1:left"
+       ],
+       "b": [
+        "B5_band:1:right"
+       ]
+      },
+      {
+       "id": "B5-s4",
+       "type": "attach",
+       "a": [
+        "B5_tie:a:left"
+       ],
+       "b": [
+        "B5_band:1:left@0.5-4.5"
+       ]
+      },
+      {
+       "id": "B5-s5",
+       "type": "attach",
+       "a": [
+        "B5_tie:b:left"
+       ],
+       "b": [
+        "B5_band:1:right@0.5-4.5"
+       ]
+      }
+     ]
+    }
+   ],
+   "person": {
+    "who": "Epic's Kelvin as he comes (metahuman/out/Kelvin_*)",
+    "height": 179.7,
+    "chest": 95.7,
+    "waist": 80.2,
+    "hip": 103.6,
+    "note": "recut 27 Dec from the first, female cut: the crews at Jinming Pool were men"
+   }
+  },
+  {
+   "id": "C",
+   "name": "Rower: red dragon robe (the owner's sheet, 27 Dec)",
+   "layers_inside_out": [
+    "B3",
+    "C1",
+    "C2"
+   ],
+   "decoration": [
+    {
+     "on": "C2_body",
+     "what": "gold dragon medallions on chest, back and shoulders, dragon border above the hem and at the cuffs",
+     "how": "clothes/embroidery.py cuts them out of the sheet; clothes/regalia.py lays them on the cloth",
+     "source": []
+    }
+   ],
+   "garments": [
+    {
+     "id": "C1",
+     "name": "衬裙 white under-robe, the skirt part",
+     "layer": 2,
+     "colour": {
+      "hex": "#E9E3D4",
+      "name": "白 white",
+      "why": "owner's sheet"
+     },
+     "worn": "Shows 4 cm below the red hem and in the side slits. Collar and cuffs of the under-robe come from the crossed jacket B3, in white.",
+     "pieces": [
+      {
+       "id": "C1_front",
+       "name": "front panel",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "under_white",
+       "outline": [
+        [
+         -40,
+         -86
+        ],
+        [
+         40,
+         -86
+        ],
+        [
+         31.5,
+         -28
+        ],
+        [
+         27.5,
+         -10
+        ],
+        [
+         22.8,
+         0
+        ],
+        [
+         -22.8,
+         0
+        ],
+        [
+         -27.5,
+         -10
+        ],
+        [
+         -31.5,
+         -28
+        ]
+       ],
+       "edges": {
+        "hem": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 2,
+         "finish": "turned hem 1.5"
+        },
+        "left": {
+         "from": 1,
+         "to": 4,
+         "seam_allowance": 1,
+         "finish": "sewn"
+        },
+        "top": {
+         "from": 4,
+         "to": 5,
+         "seam_allowance": 1,
+         "finish": "turned hem 0.8"
+        },
+        "right": {
+         "from": 5,
+         "to": 0,
+         "seam_allowance": 1,
+         "finish": "sewn"
+        }
+       },
+       "grain": "warp along y",
+       "basis": {
+        "status": "scaled",
+        "source": [],
+        "note": "measured from the owner's four-view sheet (references/clothes/rower_robe.jpg), 0.15 cm per pixel on a man of 180 cm"
+       },
+       "pieced": 2
+      },
+      {
+       "id": "C1_back",
+       "name": "back panel",
+       "cut": 1,
+       "copies": [
+        "1"
+       ],
+       "fabric": "under_white",
+       "outline": [
+        [
+         -40,
+         -86
+        ],
+        [
+         40,
+         -86
+        ],
+        [
+         31.5,
+         -28
+        ],
+        [
+         27.5,
+         -10
+        ],
+        [
+         22.8,
+         0
+        ],
+        [
+         -22.8,
+         0
+        ],
+        [
+         -27.5,
+         -10
+        ],
+        [
+         -31.5,
+         -28
+        ]
+       ],
+       "edges": {
+        "hem": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 2,
+         "finish": "turned hem 1.5"
+        },
+        "left": {
+         "from": 1,
+         "to": 4,
+         "seam_allowance": 1,
+         "finish": "sewn"
+        },
+        "top": {
+         "from": 4,
+         "to": 5,
+         "seam_allowance": 1,
+         "finish": "turned hem 0.8"
+        },
+        "right": {
+         "from": 5,
+         "to": 0,
+         "seam_allowance": 1,
+         "finish": "sewn"
+        }
+       },
+       "grain": "warp along y",
+       "basis": {
+        "status": "scaled",
+        "source": [],
+        "note": "measured from the owner's four-view sheet (references/clothes/rower_robe.jpg), 0.15 cm per pixel on a man of 180 cm"
+       },
+       "pieced": 2
+      }
+     ],
+     "seams": [
+      {
+       "id": "C1-s1",
+       "type": "plain",
+       "a": [
+        "C1_front:1:left"
+       ],
+       "b": [
+        "C1_back:1:left"
+       ]
+      },
+      {
+       "id": "C1-s2",
+       "type": "plain",
+       "a": [
+        "C1_front:1:right"
+       ],
+       "b": [
+        "C1_back:1:right"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "C2",
+     "name": "圆领袍 red round-collar robe with gold dragons",
+     "layer": 3,
+     "colour": {
+      "hex": "#A83A28",
+      "name": "红 red",
+      "why": "owner's sheet"
+     },
+     "worn": "Closed at his right shoulder and under the right arm; belt over it; hem 20 cm above the floor.",
+     "pieces": [
+      {
+       "id": "C2_body",
+       "name": "robe body half with sleeve root (fold at y=0)",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "robe_red",
+       "outline": [
+        [
+         0,
+         2.0
+        ],
+        [
+         1.5,
+         1.98
+        ],
+        [
+         4.2,
+         1.7
+        ],
+        [
+         7.0,
+         1.0
+        ],
+        [
+         9.0,
+         0
+        ],
+        [
+         8.8,
+         -2.6
+        ],
+        [
+         7.8,
+         -5.2
+        ],
+        [
+         5.8,
+         -7.7
+        ],
+        [
+         3.0,
+         -9.3
+        ],
+        [
+         1.2,
+         -9.58
+        ],
+        [
+         0,
+         -9.6
+        ],
+        [
+         0,
+         -135.0
+        ],
+        [
+         42.0,
+         -135.0
+        ],
+        [
+         35.8,
+         -80
+        ],
+        [
+         33.0,
+         -60
+        ],
+        [
+         29.5,
+         -36
+        ],
+        [
+         31.3,
+         -31
+        ],
+        [
+         34.4,
+         -28.4
+        ],
+        [
+         42,
+         -27.5
+        ],
+        [
+         42,
+         27.5
+        ],
+        [
+         34.4,
+         28.4
+        ],
+        [
+         31.3,
+         31
+        ],
+        [
+         29.5,
+         36
+        ],
+        [
+         33.0,
+         60
+        ],
+        [
+         35.8,
+         80
+        ],
+        [
+         42.0,
+         132.0
+        ],
+        [
+         0,
+         132.0
+        ]
+       ],
+       "edges": {
+        "neck_back": {
+         "from": 0,
+         "to": 4,
+         "seam_allowance": 0.8,
+         "finish": "turned hem 0.6"
+        },
+        "neck_front": {
+         "from": 4,
+         "to": 10,
+         "seam_allowance": 0.8,
+         "finish": "turned hem 0.6"
+        },
+        "centre_front": {
+         "from": 10,
+         "to": 11,
+         "seam_allowance": 1,
+         "finish": "sewn"
+        },
+        "hem_front": {
+         "from": 11,
+         "to": 12,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "slit_front": {
+         "from": 12,
+         "to": 13,
+         "seam_allowance": 2,
+         "finish": "turned hem 1.5"
+        },
+        "side_front": {
+         "from": 13,
+         "to": 15,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "underarm_front": {
+         "from": 15,
+         "to": 18,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "sleeve_join": {
+         "from": 18,
+         "to": 19,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "underarm_back": {
+         "from": 19,
+         "to": 22,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "side_back": {
+         "from": 22,
+         "to": 24,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "slit_back": {
+         "from": 24,
+         "to": 25,
+         "seam_allowance": 2,
+         "finish": "turned hem 1.5"
+        },
+        "hem_back": {
+         "from": 25,
+         "to": 26,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "centre_back": {
+         "from": 26,
+         "to": 0,
+         "seam_allowance": 1,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "fold_lines": [
+        [
+         [
+          9,
+          0
+         ],
+         [
+          42,
+          0
+         ]
+        ]
+       ],
+       "grain": "warp along y, no shoulder seam",
+       "basis": {
+        "status": "scaled",
+        "source": [],
+        "note": "measured from the owner's four-view sheet (references/clothes/rower_robe.jpg), 0.15 cm per pixel on a man of 180 cm"
+       }
+      },
+      {
+       "id": "C2_sleeve",
+       "name": "wide sleeve",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "robe_red",
+       "outline": [
+        [
+         0,
+         27.5
+        ],
+        [
+         0,
+         -27.5
+        ],
+        [
+         23.85,
+         -34.16
+        ],
+        [
+         25.93,
+         -34.46
+        ],
+        [
+         28.01,
+         -34.2
+        ],
+        [
+         29.96,
+         -33.41
+        ],
+        [
+         31.63,
+         -32.14
+        ],
+        [
+         32.92,
+         -30.48
+        ],
+        [
+         33.72,
+         -28.54
+        ],
+        [
+         34.0,
+         -26.46
+        ],
+        [
+         34.0,
+         26.46
+        ],
+        [
+         33.72,
+         28.54
+        ],
+        [
+         32.92,
+         30.48
+        ],
+        [
+         31.63,
+         32.14
+        ],
+        [
+         29.96,
+         33.41
+        ],
+        [
+         28.01,
+         34.2
+        ],
+        [
+         25.93,
+         34.46
+        ],
+        [
+         23.85,
+         34.16
+        ]
+       ],
+       "edges": {
+        "join": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "underarm_front": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        },
+        "cuff": {
+         "from": 2,
+         "to": 17,
+         "seam_allowance": 2.5,
+         "finish": "turned hem 2.0"
+        },
+        "underarm_back": {
+         "from": 17,
+         "to": 0,
+         "seam_allowance": 1.2,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "fold_lines": [
+        [
+         [
+          0,
+          0
+         ],
+         [
+          34,
+          0
+         ]
+        ]
+       ],
+       "basis": {
+        "status": "scaled",
+        "source": [],
+        "note": "measured from the owner's four-view sheet (references/clothes/rower_robe.jpg), 0.15 cm per pixel on a man of 180 cm"
+       }
+      },
+      {
+       "id": "C2_collar",
+       "name": "圆领 round collar facing, one half",
+       "cut": 2,
+       "copies": [
+        "L",
+        "R"
+       ],
+       "fabric": "robe_red",
+       "outline": [
+        [
+         0,
+         0
+        ],
+        [
+         24.178,
+         0
+        ],
+        [
+         24.178,
+         3.4
+        ],
+        [
+         0,
+         3.4
+        ]
+       ],
+       "edges": {
+        "bottom": {
+         "from": 0,
+         "to": 1,
+         "seam_allowance": 0.6,
+         "finish": "sewn"
+        },
+        "right": {
+         "from": 1,
+         "to": 2,
+         "seam_allowance": 0.6,
+         "finish": "sewn"
+        },
+        "top": {
+         "from": 2,
+         "to": 3,
+         "seam_allowance": 0.6,
+         "finish": "turned 0.6"
+        },
+        "left": {
+         "from": 3,
+         "to": 0,
+         "seam_allowance": 0.6,
+         "finish": "sewn"
+        }
+       },
+       "mirror": [
+        "R"
+       ],
+       "basis": {
+        "status": "scaled",
+        "source": [],
+        "note": "measured from the owner's four-view sheet (references/clothes/rower_robe.jpg), 0.15 cm per pixel on a man of 180 cm"
+       }
+      }
+     ],
+     "seams": [
+      {
+       "id": "C2-s1",
+       "type": "plain",
+       "a": [
+        "C2_body:L:centre_back"
+       ],
+       "b": [
+        "C2_body:R:centre_back"
+       ]
+      },
+      {
+       "id": "C2-s2",
+       "type": "plain",
+       "a": [
+        "C2_body:L:centre_front"
+       ],
+       "b": [
+        "C2_body:R:centre_front"
+       ]
+      },
+      {
+       "id": "C2-s3L",
+       "type": "plain",
+       "a": [
+        "C2_body:L:side_front"
+       ],
+       "b": [
+        "C2_body:L:side_back"
+       ]
+      },
+      {
+       "id": "C2-s4L",
+       "type": "plain",
+       "a": [
+        "C2_body:L:underarm_front"
+       ],
+       "b": [
+        "C2_body:L:underarm_back"
+       ]
+      },
+      {
+       "id": "C2-s5L",
+       "type": "plain",
+       "a": [
+        "C2_body:L:sleeve_join"
+       ],
+       "b": [
+        "C2_sleeve:L:join"
+       ]
+      },
+      {
+       "id": "C2-s6L",
+       "type": "plain",
+       "a": [
+        "C2_sleeve:L:underarm_front"
+       ],
+       "b": [
+        "C2_sleeve:L:underarm_back"
+       ]
+      },
+      {
+       "id": "C2-s7L",
+       "type": "attach",
+       "a": [
+        "C2_collar:L:bottom"
+       ],
+       "b": [
+        "C2_body:L:neck_back",
+        "C2_body:L:neck_front"
+       ]
+      },
+      {
+       "id": "C2-s3R",
+       "type": "plain",
+       "a": [
+        "C2_body:R:side_front"
+       ],
+       "b": [
+        "C2_body:R:side_back"
+       ]
+      },
+      {
+       "id": "C2-s4R",
+       "type": "plain",
+       "a": [
+        "C2_body:R:underarm_front"
+       ],
+       "b": [
+        "C2_body:R:underarm_back"
+       ]
+      },
+      {
+       "id": "C2-s5R",
+       "type": "plain",
+       "a": [
+        "C2_body:R:sleeve_join"
+       ],
+       "b": [
+        "C2_sleeve:R:join"
+       ]
+      },
+      {
+       "id": "C2-s6R",
+       "type": "plain",
+       "a": [
+        "C2_sleeve:R:underarm_front"
+       ],
+       "b": [
+        "C2_sleeve:R:underarm_back"
+       ]
+      },
+      {
+       "id": "C2-s7R",
+       "type": "attach",
+       "a": [
+        "C2_collar:R:bottom"
+       ],
+       "b": [
+        "C2_body:R:neck_back",
+        "C2_body:R:neck_front"
+       ]
+      },
+      {
+       "id": "C2-s8",
+       "type": "plain",
+       "a": [
+        "C2_collar:L:left"
+       ],
+       "b": [
+        "C2_collar:R:left"
+       ]
+      },
+      {
+       "id": "C2-s9",
+       "type": "plain",
+       "a": [
+        "C2_collar:L:right"
+       ],
+       "b": [
+        "C2_collar:R:right"
+       ]
+      }
+     ]
+    }
+   ],
+   "person": {
+    "who": "Epic's Kelvin as he comes (metahuman/out/Kelvin_*)",
+    "height": 179.7,
+    "chest": 95.7,
+    "waist": 80.2,
+    "hip": 103.6,
+    "note": "recut 27 Dec from the first, female cut: the crews at Jinming Pool were men"
+   }
+  }
+ ]
+}

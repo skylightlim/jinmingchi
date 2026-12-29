@@ -1,0 +1,6 @@
+# shade.py: a small test, on this laptop: where does the shade on the bare ground of the lake come from? grey ground, day light, four ways
+exec(compile(open(os.path.join(HERE, 'jobs', 'lake.py')).read().split('\ndef work():')[0], 'lake.py', 'exec'), globals())
+def work():
+    on('/Game/LakeTest', LK); G = meshes('land'); g = unreal.load_asset('/Engine/BasicShapes/BasicShapeMaterial'); [x.set_material(0, g) for x in G]; b = G[0].get_bounding_box(); say('land', [round(v) for v in b.min.to_tuple()], [round(v) for v in b.max.to_tuple()], memory()); day(); yield 5
+    a = A.spawn_actor_from_object(G[0], V(0, 0, 0)); w = A.spawn_actor_from_object(unreal.load_asset('/Engine/BasicShapes/Plane'), V(10000, 0, 0)); w.set_actor_scale3d(V(420, 200, 1)); w.static_mesh_component.set_material(0, g); cmd = lambda q: unreal.SystemLibrary.execute_console_command(None, q); c = camera(V(6200, -1400, 220), V(7000, -3600, 120), 60)
+    for n, f in (('asis', lambda: None), ('nowater', lambda: w.static_mesh_component.set_cast_shadow(False)), ('virtual', lambda: cmd('r.Shadow.Virtual.Enable 1')), ('noshadow', lambda: a.static_mesh_component.set_cast_shadow(False))): f(); yield 40; yield from shoot(c, 800, 500, os.path.join(OUT, f'shade_{n}.png')); say('picture', n)

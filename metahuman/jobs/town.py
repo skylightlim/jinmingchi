@@ -1,0 +1,42 @@
+# town.py: exec'd by lake.py after kit.py. Materials for what people built: /Game/Lake/M_Town (one master: scanned picture, tint, wear on edges, dirt in gaps, tone of each piece) and one instance for each slot of the old game's stalls and shops (colours measured there, ../jinmingchi/unreal/Tools/materials.py) and of lake/parts.py.
+# Point colours of the old models: R edge (.5 flat, 1 sharp), G gap (.5 open, 1 closed in), B tone of the piece, A gilding, stored as linear light. Point colours of parts.py: R tone, G worn, B dirt (Kind 1).
+WOOD, WALL, CLOTH = ('rough_wood', (.1539, .1284, .0997)), ('rough_concrete', (.4964, .4776, .347)), ('rough_linen', (.2925, .4177, .6236))
+def T(pic_, look, deep, size=1., rough=1., metal=0., flat=.6, edge=None, spread=.4, nstr=1., glow=0., kind=0., cloth=0.): return locals()
+TOWN = dict(M_Wood=T(WOOD, (.100, .062, .036), (.012, .008, .005), .9, flat=.35, edge=(.19, .13, .08)), M_Board=T(WOOD, (.022, .010, .008), (.004, .002, .002), .8, .55, flat=.7), M_Bamboo=T(WOOD, (.250, .180, .075), (.05, .034, .014), .5, .75, flat=.85, edge=(.33, .26, .13)), M_Rope=T(CLOTH, (.30, .22, .11), (.06, .035, .015), .10, flat=1.),
+    M_Red=T(WOOD, (.170, .020, .010), (.018, .004, .002), 1.4, .6, flat=.85, edge=(.10, .035, .02)), M_Ochre=T(WOOD, (.150, .036, .014), (.02, .006, .003), 1.4, .75, flat=.85), M_Green=T(WOOD, (.028, .105, .072), (.006, .018, .012), 1.4, .7, flat=.85), M_Gilt=T(WALL, (.70, .42, .12), (.10, .04, .01), .5, .45, metal=1., flat=.9),
+    M_Tile=T(WALL, (.085, .092, .100), (.012, .012, .010), 1.0, .95, flat=.7), M_White=T(WALL, (.40, .37, .31), (.06, .05, .035), .8, flat=.8), M_Plaster=T(WALL, (.36, .31, .22), (.06, .045, .03), 1.8, flat=.45), M_Stone=T(WALL, (.20, .185, .155), (.03, .026, .02), 1.2, flat=.5, edge=(.30, .27, .22)), M_Brick=T(WALL, (.115, .108, .098), (.02, .018, .016), .8, flat=.6),
+    M_Paper=T(CLOTH, (.52, .42, .27), (.10, .07, .04), .5, flat=1., glow=1.), M_Glow=T(CLOTH, (.75, .34, .12), (.2, .06, .02), .5, flat=1., glow=2.), M_Iron=T(WALL, (.045, .042, .042), (.01, .008, .006), .4, .65, metal=.8, flat=.7), M_Clay=T(WALL, (.200, .085, .035), (.03, .012, .008), .5, .7, flat=.75), M_Glaze=T(WALL, (.180, .085, .025), (.03, .015, .005), .5, .25, flat=.9),
+    M_SilkRed=T(CLOTH, (.42, .022, .014), (.07, .003, .004), .30, .75, flat=1., cloth=1.), M_SilkYellow=T(CLOTH, (.50, .25, .035), (.10, .035, .008), .30, .75, flat=1., cloth=1.), M_SilkGreen=T(CLOTH, (.030, .155, .090), (.006, .03, .018), .30, .75, flat=1., cloth=1.), M_ClothBlue=T(CLOTH, (.040, .075, .200), (.008, .014, .04), .30, flat=1., cloth=1.), M_ClothWhite=T(CLOTH, (.46, .41, .31), (.10, .08, .05), .30, flat=1., cloth=1.), M_Stripe=T(CLOTH, (.40, .32, .20), (.08, .05, .025), .30, flat=1., cloth=1.),
+    tile=T(WALL, (.165, .048, .030), (.022, .014, .010), .9, .95, flat=.75, edge=(.21, .10, .07), kind=1.), wood=T(WOOD, (.105, .052, .029), (.012, .007, .004), .9, .95, flat=.45, edge=(.16, .105, .07), kind=1.), stone=T(WALL, (.27, .25, .21), (.05, .045, .035), 1.3, flat=.45, edge=(.17, .18, .11), kind=1.), plank=T(WOOD, (.195, .170, .135), (.03, .024, .018), .8, flat=.25, edge=(.13, .125, .08), kind=1.),
+    red=T(WOOD, (.230, .020, .011), (.025, .005, .003), 1.1, .7, flat=.8, edge=(.15, .05, .03), kind=1.), gilt=T(WALL, (.72, .44, .13), (.12, .05, .012), .5, .45, metal=1., flat=.9, kind=1.), white=T(WALL, (.50, .49, .44), (.08, .07, .05), .5, .6, flat=.85, kind=1.))
+def town_master():
+    m = fresh('M_Town', two_sided=True); MEL.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_NANITE); MEL.set_material_usage(m, unreal.MaterialUsage.MATUSAGE_INSTANCED_STATIC_MESHES); S_ = lambda n, v, y: node(m, 'ScalarParameter', -1900, y, parameter_name=n, default_value=v); C_ = lambda n, v, y: node(m, 'VectorParameter', -1900, y, parameter_name=n, default_value=unreal.LinearColor(*v, 1))
+    q = custom(m, 'return U / Size;', dict(U=node(m, 'TextureCoordinate', -2300, 0), Size=S_('Size', 1., -200)), 'CMOT_FLOAT2', -1700, 0); f = lambda n: os.path.join(TEX, WOOD[0], n); P = {}
+    for i, (n, file, kind, o) in enumerate((('Diff', 'Diffuse.jpg', 'COLOR', dict(colour=True)), ('Nor', 'nor_dx.jpg', 'NORMAL', dict(normal=True)), ('Rgh', 'Rough.jpg', 'MASKS', {}))): P[n] = node(m, 'TextureSampleParameter2D', -1400, 300 * i, parameter_name=n, texture=texture(f(file), **o), sampler_type=getattr(unreal.MaterialSamplerType, 'SAMPLERTYPE_' + kind), sampler_source=unreal.SamplerSourceMode.SSM_WRAP_WORLD_GROUP_SETTINGS); MEL.connect_material_expressions(q, '', P[n], 'UVs')
+    vc = node(m, 'VertexColor', -1400, 1000); own = node(m, 'PerInstanceRandom', -1400, 1100); K = {n: S_(n, v, 1300 + 90 * i) for i, (n, v) in enumerate(dict(Kind=0., Flat=.5, Spread=.4, RoughK=1., MetalK=0., GlowK=0., Night=0., NorK=1.).items())}; tint, deep, edge, mean = C_('Tint', (.1, .06, .04), 2100), C_('Deep', (.01, .01, .01), 2250), C_('Edge', (.2, .13, .08), 2400), C_('Mean', WOOD[1], 2550)
+    HEAD = 'float3 v = Kind < .5 ? pow(max(C, 1e-4), 1 / 2.2) : C; float tone = Kind < .5 ? v.b : v.r, rub = Kind < .5 ? smoothstep(.58, .82, v.r) : smoothstep(.35, .95, v.g), cave = Kind < .5 ? smoothstep(.55, .86, v.g) : smoothstep(.25, .9, v.b) * .8; float g = dot(D, .3333) / dot(M, .3333); '; base = dict(C=vc, D=(P['Diff'], 'RGB'), M=mean, Kind=K['Kind'])
+    c = custom(m, HEAD + 'float3 t = lerp(D / M, g.xxx, Flat); float3 o = Tint * t * lerp(1 - Spread, 1 + Spread, saturate(tone)); o = lerp(o, Edge * lerp(.7, 1.2, saturate(g)), rub * .55 * saturate(1.5 - g * .7)); return lerp(o, Deep * lerp(.7, 1.3, g), cave * .85);', {**base, 'Tint': tint, 'Deep': deep, 'Edge': edge, 'Flat': K['Flat'], 'Spread': K['Spread']}, x=-600, y=0)
+    r = custom(m, HEAD + 'return clamp(lerp(R, .75, .3) * RoughK + cave * .2, .08, 1);', {**base, 'R': (P['Rgh'], 'R'), 'RoughK': K['RoughK']}, 'CMOT_FLOAT1', -600, 400); mt = custom(m, HEAD + 'return MetalK * (1 - cave * .8);', {**base, 'MetalK': K['MetalK']}, 'CMOT_FLOAT1', -600, 600); n = custom(m, 'return normalize(float3(N.xy * NorK, N.z));', dict(N=(P['Nor'], 'RGB'), NorK=K['NorK']), x=-600, y=800)
+    e = custom(m, 'return B * GlowK * Night;', dict(B=c, GlowK=K['GlowK'], Night=K['Night']), x=-300, y=1000); o = custom(m, HEAD + 'return 1 - cave * .6;', base, 'CMOT_FLOAT1', -600, 1200); return out(m, BASE_COLOR=c, ROUGHNESS=r, METALLIC=mt, NORMAL=n, EMISSIVE_COLOR=e, AMBIENT_OCCLUSION=o)
+def town(night=0.):
+    M = town_master(); f = lambda t, n: os.path.join(TEX, t, n)
+    for name, t in TOWN.items():
+        p = f'{AT}/MI_{name}'; LIB.does_asset_exist(p) and LIB.delete_asset(p); i = TOOLS.create_asset('MI_' + name, AT, unreal.MaterialInstanceConstant, unreal.MaterialInstanceConstantFactoryNew()); MEL.set_material_instance_parent(i, M); k = t['pic_'][0]
+        for a, x in dict(Diff=texture(f(k, 'Diffuse.jpg'), colour=True), Nor=texture(f(k, 'nor_dx.jpg'), normal=True), Rgh=texture(f(k, 'Rough.jpg'))).items(): MEL.set_material_instance_texture_parameter_value(i, a, x)
+        for a, x in dict(Tint=t['look'], Deep=t['deep'], Edge=t['edge'] or tuple(min(1., v * 1.6) for v in t['look']), Mean=t['pic_'][1]).items(): MEL.set_material_instance_vector_parameter_value(i, a, unreal.LinearColor(*x, 1))
+        for a, x in dict(Size=t['size'], Kind=t['kind'], Flat=t['flat'], Spread=t['spread'], RoughK=t['rough'], MetalK=t['metal'], GlowK=t['glow'], NorK=t['nstr'], Night=night).items(): MEL.set_material_instance_scalar_parameter_value(i, a, x)
+        MEL.update_material_instance(i); LIB.save_loaded_asset(i)
+    say('town', len(TOWN), 'materials')
+def built(names):          # the meshes of these fbx files by name, with their materials
+    B = {}
+    for n in names:
+        for x in meshes(n):
+            for i, q in enumerate(x.get_editor_property('static_materials')): s = str(q.get_editor_property('material_slot_name')).split('.')[0]; h = unreal.load_asset(f'{AT}/MI_{s}') if s in TOWN else None; x.set_material(i, h) if h else say('no material for', x.get_name(), s)
+            LIB.save_loaded_asset(x); B[x.get_name()] = x
+    return B
+def place(B):
+    miss = set()
+    for p in json.load(open(os.path.join(LK, 'out/places.json'))):
+        if p['name'] not in B: miss.add(p['name']); continue
+        x, z, y = p['at']; a = A.spawn_actor_from_object(B[p['name']], V(x * 100, z * 100, y * 100)); a.set_actor_rotation(Rt(0, 0, p['turn']), False)
+    say('placed; missing', sorted(miss), 'have', sorted(B))

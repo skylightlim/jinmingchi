@@ -1,0 +1,110 @@
+/* The phone is the paddle: night lake behind everything (src/lake.js), lantern amber is the only colour that asks for a finger. Corners: 0, 14 px or round. */
+:root{--vh:1vh;--side:22vw;--night:#0a1722;--deep:#060e16;--amber:#f0b35c;--skin:#ecd9b8;--ink:#24140c;--red:#a3271a;--r:14px;
+--cal:"QY Title","STKaiti","Kaiti SC","Noto Serif SC",serif;--song:"QY Song","Songti SC","STSong","Noto Serif SC",serif;
+--top:max(28px,env(safe-area-inset-top));--bottom:max(24px,env(safe-area-inset-bottom));--drum:min(88vw,calc(var(--vh)*52));--out:cubic-bezier(.2,.9,.25,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+body{background:var(--night);color:var(--skin);font:700 1.125rem/1.6 var(--song)}
+img{-webkit-user-drag:none;pointer-events:none}
+.cal{font-family:var(--cal);font-weight:400}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+
+#lake{position:fixed;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s}
+#lake.on{opacity:1}
+.flat #lake{display:none}
+.flat body{background:var(--night) url(phone/art/night.webp) center 38%/cover}
+.flat[data-dim] body{background-color:#0008;background-blend-mode:multiply}
+
+section{position:fixed;inset:0;display:flex;flex-direction:column;padding:var(--top) 26px var(--bottom);visibility:hidden;opacity:0;transition:opacity .16s,visibility 0s .16s}
+body[data-s=conn] #conn,body[data-s=pick] #pick,body[data-s=seat] #seat,body[data-s=race] #race,body[data-s=res] #res,body[data-s=full] #full,body[data-s=bye] #bye{visibility:visible;opacity:1;transition:opacity .32s .06s}
+h1{font-size:4rem;line-height:1.1;letter-spacing:.01em}
+.foot{margin-top:auto;display:grid;gap:12px;justify-items:center;text-align:center}
+/* words stand on the lake: a soft dark ground under them instead of a box */
+section::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#060e1659,#060e1600 34%,#060e1600 58%,#060e16cc)}
+
+.big{width:min(100%,340px);min-height:64px;border-radius:var(--r);font-size:1.4rem;background:var(--amber);color:var(--ink);transition:transform .1s ease-out,background-color .2s,color .2s}
+.big:active{transform:scale(.97);background:#ffc978}
+.big.on{background:#060e1699;color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
+.links{display:flex;gap:20px}
+.links button{min-height:44px;padding:0 16px;font-size:1.0625rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;transition:opacity .1s}
+.links button:active{opacity:.55}
+
+/* connecting: the title written downwards, as on a painting */
+#conn h1{writing-mode:vertical-rl;font-size:min(5.6rem,calc(var(--vh)*11.4));line-height:1;letter-spacing:.02em;margin:calc(var(--vh)*3) 0 0 -4px}
+#connMsg{margin:auto auto calc(var(--vh)*5);text-align:center}
+body.boarding #conn h1{opacity:0}
+
+/* choosing: the flags themselves are the buttons (lake.js draws the cloth above these words) */
+#pick h1{font-size:2.6rem;margin-left:calc(var(--side) - 26px)}
+.team{position:absolute;left:0;right:0;height:var(--h);top:var(--y);display:flex;align-items:flex-end;justify-content:center;gap:12px;font-size:1.0625rem;line-height:1.5}
+.team b{font-size:1.9rem;line-height:1;font-weight:400}
+.team[hidden]{display:none}
+.team:disabled{opacity:.5}
+.fine{margin:auto 0 0 calc(var(--side) - 26px);max-width:19em;font-size:.875rem;line-height:1.5;opacity:.82}
+#pick{--h:calc(var(--vh)*30)}#pick .team[data-team="0"]{--y:calc(var(--vh)*14)}#pick .team[data-team="1"]{--y:calc(var(--vh)*45.5)}
+.three #pick{--h:calc(var(--vh)*23)}.three #pick .team[data-team="0"]{--y:calc(var(--vh)*12.5)}.three #pick .team[data-team="1"]{--y:calc(var(--vh)*36.5)}.three #pick .team[data-team="2"]{--y:calc(var(--vh)*60.5)}
+.flat .team{background:url(phone/art/red.webp) center 0/auto calc(100% - 44px) no-repeat}.flat .team[data-team="1"]{background-image:url(phone/art/green.webp)}.flat .team[data-team="2"]{background-image:url(phone/art/gold.webp)}
+
+/* in the boat: words on the left, the paddle in the water on the right */
+#seat{padding-right:38vw}
+#seat h1{font-size:2.5rem;margin-top:calc(var(--vh)*12.5);white-space:nowrap}
+.how{margin-top:14px;font-size:1.1875rem;line-height:1.7;white-space:nowrap}
+#tryMsg{margin-top:16px;color:var(--amber);line-height:1.5}
+#tryMsg b{font-size:1.5rem}
+#seat .foot{position:absolute;left:26px;right:26px;bottom:var(--bottom)}
+.flat #seat{background:url(phone/art/paddle.webp) 84% calc(var(--vh)*5)/auto calc(var(--vh)*74) no-repeat}
+
+#race::before{background:linear-gradient(#060e1600 62%,#060e16cc)}
+/* racing: the drum from above. The ring closes on the brass studs exactly on the beat */
+#drum{position:absolute;left:50%;top:48%;width:var(--drum);height:var(--drum);margin:calc(var(--drum)/-2) 0 0 calc(var(--drum)/-2);transform:translateY(calc(var(--vh)*26));transition:transform .7s var(--out)}
+body[data-s=race] #drum{transform:none}
+#drum img{width:100%;height:100%;display:block}
+#drum.hit img{animation:hit .34s var(--out)}
+@keyframes hit{0%{transform:scale(.965);filter:brightness(1.14)}}
+#pulse,#approach{position:absolute;inset:3%;border-radius:50%;pointer-events:none}
+#pulse{background:radial-gradient(#fff2d4 0,#fff2d400 68%);opacity:0}
+#pulse.on{animation:pulse .45s ease-out}
+@keyframes pulse{0%{opacity:.75}100%{opacity:0}}
+#approach{border:5px solid var(--amber);opacity:0}
+#grade,#countText{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink);line-height:1;mix-blend-mode:multiply}
+#grade{font-size:calc(var(--drum)*.5)}
+#countText{font-size:calc(var(--drum)*.56)}
+#grade[data-g=perfect]{color:var(--red)}
+#grade[data-g=off]{font-size:calc(var(--drum)*.24);opacity:.8}
+#grade.pop{animation:brush .3s var(--out)}
+@keyframes brush{0%{transform:scale(1.22);opacity:0}}
+.raceInfo{margin:auto auto 0;position:relative;font-size:1.25rem}
+.raceInfo b{font-size:2.2rem;line-height:1;margin-right:4px}
+.raceInfo{display:grid;justify-items:center;gap:2px}
+.tapHint,.mine,.rowing .listen{display:none}
+.rowing .mine{display:block}
+.tapmode .tapHint{display:block}.tapmode .listen{display:none}
+/* both boats on their way: lake.js flies the small flags, these are the lanes and the bell at the finish */
+#course i{position:absolute;left:6vw;right:14vw;height:2px;background:linear-gradient(90deg,#ecd9b833,#ecd9b8aa);top:calc(var(--lane0) + var(--n)*var(--lane))}
+#course::after{content:"";position:absolute;right:3vw;top:calc(calc(var(--vh)*6) - 5vw);width:9vw;height:28.4vw;background:url(phone/art/bell.webp) center/contain no-repeat}
+#course{--lane0:calc(calc(var(--vh)*6) + 9.4vw);--lane:12.5vw}#course i:nth-child(1){--n:0}#course i:nth-child(2){--n:1}#course i:nth-child(3){--n:2;display:none}.three #course i:nth-child(3){display:block}
+
+/* the end: the winner's phone gets the finish chime, touch it and it rings */
+#chime{position:absolute;left:0;right:0;top:0;height:62%;touch-action:none;transform:translateY(-105%);transition:transform .9s var(--out);display:none}
+.won #chime{display:block}
+.won[data-s=res] #chime{transform:none}
+#chime img{position:absolute;will-change:transform}
+#resTitle{font-size:5.2rem;line-height:1}
+.won #resTitle{color:var(--amber)}
+#resMine{line-height:1.7;margin-bottom:8px}
+#resMine b{font-size:1.5rem;color:#fff4dc}
+
+#tap{display:none;position:fixed;font:400 4rem/1 var(--cal);border-radius:50%}
+body.tapmode[data-s=seat] #tap{display:block;right:4vw;top:calc(var(--vh)*45);width:32vw;height:32vw;background:#060e1680;box-shadow:inset 0 0 0 2px var(--amber);color:var(--amber)}
+body.tapmode[data-s=seat] #tap:active{background:var(--amber);color:var(--ink)}
+body.tapmode[data-s=race] #tap{display:block;left:50%;top:48%;width:var(--drum);height:var(--drum);margin:calc(var(--drum)/-2) 0 0 calc(var(--drum)/-2);color:transparent}
+
+#scope,#sens{display:none}
+body.debug #scope{display:block;position:fixed;left:8px;right:8px;top:8px;height:120px;width:calc(100% - 16px);background:#0008;border-radius:0;pointer-events:none}
+body.debug #sens{display:block;position:fixed;left:0;right:0;top:132px;text-align:center;font-size:.875rem}
+body.offline::before{content:"网络断了，重连中…";position:fixed;left:0;right:0;top:0;z-index:5;background:var(--red);color:#fff;text-align:center;font-size:.9375rem;padding:calc(env(safe-area-inset-top) + 6px) 6px 6px}
+@media (max-height:700px){#seat h1{margin-top:calc(var(--vh)*3);font-size:2.2rem}.how{font-size:1.0625rem;margin-top:6px}#tryMsg{margin-top:8px;font-size:1rem}#resTitle{font-size:4rem}.big{min-height:56px}}
+@media (orientation:landscape){#seat h1{margin-top:0}#conn h1{font-size:3rem;writing-mode:initial}#res .foot,#full .foot,#bye .foot{margin-left:46%}#course{display:none}:root{--drum:calc(var(--vh)*74)}}
+@media (prefers-reduced-motion:reduce){#drum,#chime{transition:none}#grade.pop,#drum.hit img{animation:none}}
+@media (prefers-contrast:more){section::before{background:#060e16cc}.fine{opacity:1}}

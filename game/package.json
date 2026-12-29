@@ -1,0 +1,19 @@
+{
+  "name": "jinmingchi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "fonts": "node tools/fonts.mjs",
+    "test": "node tools/test.mjs",
+    "models": "blender -b -noaudio --factory-startup --python-exit-code 1 -P blender/build.py",
+    "models:preview": "blender -b -noaudio --factory-startup --python-exit-code 1 -P blender/build.py -- --preview",
+    "models:check": "node tools/check-people.mjs --blender",
+    "textures": "python3 blender/fetch_tex.py",
+    "drums": "python3 tools/drum_samples.py",
+    "screen": "tools/screen.sh",
+    "usb": "node tools/usb.mjs",
+    "party": "tools/party.sh",
+    "booth": "node tools/booth.mjs"
+  }
+}
