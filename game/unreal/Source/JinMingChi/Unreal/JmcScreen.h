@@ -128,7 +128,7 @@ private:
 	TUniquePtr<jmc::Spray> Fx;
 	UE::Tasks::FTask WaterJob;                                     // the water is computed on another thread and fetched at the start of the next frame
 	TSharedPtr<SJmcHud> Hud;
-	double Load = 0, Opened = 0; uint32 Queue = 0;                 // opening board: how far, since when, how many pipelines in all
+	double Load = 0, Opened = 0; uint32 Queue = 0, Settled = 0;    // opening board: how far, since when, how many pipelines in all; frames since it went away
 	double BeatAt = 0; float BeatWorst = 0; int32 BeatFrames = 0;  // one line a minute in the log (Pulse)
 	bool bDebug = false;
 	std::vector<std::string> Note;                                 // a line in the corner for two seconds

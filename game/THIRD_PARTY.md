@@ -12,6 +12,8 @@
 | Ma Shan Zheng (马善政楷书) | `fonts/title.woff2` (subset to the characters used) | SIL OFL 1.1, see `fonts/OFL-MaShanZheng.txt` |
 | Noto Serif CJK SC Bold (思源宋体) | `fonts/song.woff2` (subset to the characters used) | SIL OFL 1.1 |
 | [Sierra Water](https://patch.gg/rehan/sierra-water) v1.2.1 (263fa89), Rehan and Sierra Water contributors | Wind spectrum and adapted lake optics in `src/sierra-water.js` | MIT, see `vendor/sierra-water/LICENSE` |
+| Unreal Engine 5.9 and MetaHuman (Epic Games) | The game in `unreal/`. Not included here | Epic's own licence |
+| NVIDIA DLSS (NVIDIA Corporation) | Sharper picture on NVIDIA cards in `unreal/`, optional. Not included here | NVIDIA RTX SDKs License |
 
 ## Models
 

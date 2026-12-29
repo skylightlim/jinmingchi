@@ -59,6 +59,7 @@ static TAutoConsoleVariable<float> CVarBounce(TEXT("jmc.Bounce"), 1.f, TEXT("Lig
 static TAutoConsoleVariable<FString> CVarRobes(TEXT("jmc.Robes"), TEXT("8E1218/1E5054/D9B44A"), TEXT("Colours of the crews' robes: red, green and gold team, as on a screen in white light."));
 static TAutoConsoleVariable<float> CVarWait(TEXT("jmc.Wait"), 1.6f, TEXT("The lantern flames while people join, times: the boats lie there to be looked at."));
 static TAutoConsoleVariable<float> CVarWaitEv(TEXT("jmc.WaitEv"), 0.4f, TEXT("The whole picture brighter while people join, in stops."));
+static TAutoConsoleVariable<int32> CVarDlss(TEXT("jmc.Dlss"), 0, TEXT("1: NVIDIA's DLSS, where its plugin and card are there. Switched on after the start, see Tick."));
 static TAutoConsoleVariable<int32> CVarBank(TEXT("jmc.Bank"), 1, TEXT("0: no women on the bank (set before the start; to measure what they cost)."));
 
 static constexpr double WINDOW_X = 256 * WaterField::CELL, WINDOW_Z = 128 * WaterField::CELL;      // the fine net (water/grid.py): 56 x 28 m
@@ -149,6 +150,8 @@ void AJmcScreen::Tick(float DeltaSeconds) {
 		Load = FMath::Max(Load, FMath::Min(Load + Dt / 0.6, Left > 0 && Now - Opened < 40 ? 1 - double(Left) / (Queue + 1) : 1.0));
 		if (Load >= 1) { PipelineStateCache::PrecachePSOsBoostToHighestPriority(false); UE_LOG(LogTemp, Display, TEXT("[jmc] ready after %.1f s, %u of %u pipelines still to do"), Now - Opened, Left, Queue); }
 	}
+	// DLSS only when the start is over: in its first frames the engine names 100 % as the upper limit of the sharpness, the plugin picks the mode without enlarging, and its complaint about the wrong size froze the finished program (30 Dec)
+	if (Load >= 1 && ++Settled == 60 && CVarDlss.GetValueOnGameThread() != 0) if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("r.NGX.DLSS.Enable"), false)) { V->Set(1, ECVF_SetByCode); UE_LOG(LogTemp, Display, TEXT("[jmc] DLSS on")); }
 	Fx->update(App->stage(), App->events(), nullptr, Water.Get(), Dt);
 	UpdateBoats(Now, Dt); UpdateBank(); UpdateTrack(Now); UpdateSpray(); UpdateLights(Now); UpdateFaces(Dt);
 	if (Load >= 1) Shoot.Tick(*App, Now, DeltaSeconds);
