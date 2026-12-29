@@ -23,6 +23,9 @@
 !/chime/*.py
 /city/*
 !/city/facade.py
+!/city/plan.py
+!/city/build.py
+!/city/look.py
 /clothes/*
 !/clothes/*.py
 !/clothes/*.c

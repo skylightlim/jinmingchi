@@ -142,6 +142,8 @@ private:
 	UPROPERTY() TObjectPtr<UMaterialInterface> OldSky = nullptr;
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> NewSky = nullptr;
 	UPROPERTY() TObjectPtr<UExponentialHeightFogComponent> Mist = nullptr;
+	UPROPERTY() TObjectPtr<UStaticMeshComponent> City = nullptr;
+	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> CityLights = nullptr;
 	UPROPERTY() TArray<TObjectPtr<UPrimitiveComponent>> Poles;      // every lantern post, on the track and on the bank: lit by their materials
 	UPROPERTY() TArray<TObjectPtr<UMaterialInstanceDynamic>> WaterMids;
 	UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> PoleWood = nullptr;
@@ -149,7 +151,7 @@ private:
 	TArray<float> Mirror;      // the grid of lanterns the water mirrors: first x, gap, how many, first y, gap, how many, arm, height (cm), candela
 	UPROPERTY() TArray<TObjectPtr<UPrimitiveComponent>> Silks;      // every lantern's body and fringe: they glow by themselves
 	UPROPERTY() TArray<TObjectPtr<UPointLightComponent>> Bounce;    // the lanterns' light once more, thrown back up by the water
-	FRotator OldMoon = FRotator::ZeroRotator; float OldMoonPower = 0, IsMoon = 0, IsMist = 0, IsSilk = 1, IsBounce = 0, IsHeart = -1, IsStreaks = -1, IsPoles = 0, IsNight = 0; FLinearColor OldMoonColour;
+	FRotator OldMoon = FRotator::ZeroRotator; float OldMoonPower = 0, IsMoon = 0, IsCity = -1, IsMist = 0, IsSilk = 1, IsBounce = 0, IsHeart = -1, IsStreaks = -1, IsPoles = 0, IsNight = 0; FLinearColor OldMoonColour;
 	TArray<FJmcFlame> Flames;                                      // lights of the map with the tag Flame
 
 	UPROPERTY() TObjectPtr<UJmcSound> Sound;

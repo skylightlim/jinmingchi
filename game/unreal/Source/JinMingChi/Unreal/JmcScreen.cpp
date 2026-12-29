@@ -48,6 +48,7 @@ static TAutoConsoleVariable<int32> CVarFaces(TEXT("jmc.Faces"), 8, TEXT("So many
 static TAutoConsoleVariable<float> CVarGleam(TEXT("jmc.Gleam"), 0.3f, TEXT("How strongly the moon gleams on smooth things. Makes the path on the water, but at 0.8 the red benches looked as if snow lay on them."));
 static TAutoConsoleVariable<float> CVarSoft(TEXT("jmc.Soft"), 0.5f, TEXT("Size of the lanterns' shadow pictures. Smaller is softer and cheaper; 1 drew a hard bar along the nose."));
 static TAutoConsoleVariable<float> CVarTouch(TEXT("jmc.Touch"), 0.f, TEXT("Length of the fine shadows where things touch, as a part of the picture. Off: even 0.004 draws dots like stubble on a woman's cheek."));
+static TAutoConsoleVariable<float> CVarCity(TEXT("jmc.City"), 1.7f, TEXT("The towers of Kuala Lumpur round the lake, where the map has them (city/build.py, metahuman/jobs/city.py): their lights, times. 0: none."));
 static TAutoConsoleVariable<float> CVarMoon(TEXT("jmc.Moon"), 1.f, TEXT("The moon that shines: its light, times; with it the sky M_MoonSky (metahuman/jobs/moon.py). 0: the sky and the faint light of 28 Dec. Its shadows: r.Shadow.CSM.MaxCascades 1 or 2."));
 static TAutoConsoleVariable<float> CVarMist(TEXT("jmc.Mist"), 1.f, TEXT("Thin mist over the lake that glows round the lanterns, times. 0: none."));
 static TAutoConsoleVariable<float> CVarSilk(TEXT("jmc.Silk"), 2.2f, TEXT("The lanterns glow only from inside, this many times as strong. 1: lit by the flame outside too."));
@@ -568,6 +569,16 @@ void AJmcScreen::UpdateNight() {
 	}
 	if (MoonLight && !MoonLight->LightingChannels.bChannel2) { MoonLight->SetLightingChannels(true, false, true); for (UPointLightComponent* G : Glares) G->SetLightingChannels(true, false, true); }
 	if (MoonLight) MoonLight->SetSpecularScale(IsMoon > 0 ? CVarGleam.GetValueOnGameThread() : 1.f);
+	if (const float K = CVarCity.GetValueOnGameThread(); K != IsCity) {
+		IsCity = K;
+		if (!City) if (UStaticMesh* M = Load_<UStaticMesh>("/Game/City/City.City")) {
+			City = NewObject<UStaticMeshComponent>(this); City->SetStaticMesh(M); City->SetupAttachment(RootComponent); City->SetCollisionEnabled(ECollisionEnabled::NoCollision); City->SetCastShadow(false); City->bAffectDynamicIndirectLighting = false; City->RegisterComponent(); City->SetWorldTransform(FTransform::Identity);
+			CityLights = City->CreateDynamicMaterialInstance(0);
+		}
+		if (City) City->SetVisibility(K > 0);
+		if (NewSky) NewSky->SetScalarParameterValue(TEXT("City"), K);
+		if (CityLights) CityLights->SetScalarParameterValue(TEXT("Lights"), K);
+	}
 	if (const float K = CVarMist.GetValueOnGameThread(); K != IsMist) {
 		IsMist = K;
 		if (!Mist) {

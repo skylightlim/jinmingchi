@@ -45,6 +45,6 @@ The test `sight` is skipped when the finished models are not there.
 ## Credits
 
 - Unreal Engine and MetaHuman: Epic Games. DLSS: NVIDIA. Both are used by the game and not included here.
-- The lake's outline and the paths (`lake/osm.json`): © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
+- The towers of Kuala Lumpur round the lake (`city/build.py`: outlines, places and heights) and the lake's outline and paths (`lake/osm.json`): © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, ODbL.
 - Textures, trees and fabrics: [Poly Haven](https://polyhaven.com), CC0; the fabrics are listed in `clothes/fabric/SOURCES.txt`.
 - Fonts, sounds and libraries: [`game/THIRD_PARTY.md`](game/THIRD_PARTY.md).

@@ -14,7 +14,7 @@ run() { ulimit -c 0; for _ in $(seq 1 40); do systemctl --user is-active -q jmc-
 what=${1:-help}; shift || true
 case $what in
   fetch) setup; read -r _ user _ at < "$HOME/.config/jmc/pc"; o=(-F none -i "$HOME/.ssh/jmc5060" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 -o ServerAliveInterval=15 -o UserKnownHostsFile="$HOME/.config/jmc/known_hosts"); far=C:/jmc/metahuman/MHTest/Content; t=$(mktemp -d); trap 'rm -rf "$t"' EXIT
-    dirs="Bank Boat Built Chime Clothes Crew Game Lake Motion Moving Track Water Data/cast.json Data/chime.json"
+    dirs="Bank Boat Built Chime City Clothes Crew Game Lake Motion Moving Track Water Data/cast.json Data/chime.json"
     list="\$ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; Set-Location $far; foreach (\$d in '$dirs'.Split(' ')) { if (Test-Path \$d) { Get-ChildItem \$d -Recurse -File | % { '{0} {1}' -f \$_.Length, (Resolve-Path -Relative \$_.FullName).Substring(2).Replace('\\','/') } } }"      # encoded: the shell over there is PowerShell too and would fill in the variables
     ssh "${o[@]}" "$user@$at" "powershell -NoProfile -NonInteractive -OutputFormat Text -EncodedCommand $(printf '%s' "$list" | iconv -t UTF-16LE | base64 -w0)" | tr -d '\r' | grep -E '^[0-9]+ [A-Z]' | sort > "$t/there" || true
     [ -s "$t/there" ] || { echo "the 5060 does not answer"; exit 1; }
