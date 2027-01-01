@@ -1,0 +1,39 @@
+金明池争标  |  Dragon Boat
+
+Read the terms below before playing. Open JinMingChi.exe on 64-bit Windows.
+Keep Engine and JinMingChi beside the EXE. Unreal Editor is not required.
+
+Try a race on your own
+Press Tab, choose Race, then start a demo. Use Camera to watch from the crowd
+or market. Use Graphics to lower detail on slower PCs.
+
+Play with phones
+Connect the PC and phones to the internet. Scan the QR code on the game
+screen, choose a seat and get ready. Allow motion access on your phone.
+Hold the phone securely in both hands and pull down in time with the drum.
+Use the game drum. Real drum scoring needs a newer phone page.
+The phone connection goes through a public relay. Avoid sharing private
+information. Only enable microphone input if you intend to use a real drum.
+
+Tab opens and closes Race control. L shows the fastest teams.
+R resets the boats. Hold Esc for two seconds to quit.
+
+Terms for players
+By using this game you agree to use the included Unreal Engine technology
+and licensed content only as incorporated into the game. No separate rights
+to those components are granted. To the extent permitted by applicable law,
+all representations, warranties, conditions and liabilities relating to that
+technology and licensed content are disclaimed. Third-party software covered
+by separate licences remains subject to those licences.
+
+Credits
+JinMingChi uses Unreal® Engine. Unreal® is a trademark or registered trademark
+of Epic Games, Inc. in the United States of America and elsewhere.
+Unreal® Engine, Copyright 1998 – 2027, Epic Games, Inc. All rights reserved.
+MetaHuman by Epic Games.
+Lake and Kuala Lumpur map data © OpenStreetMap contributors, ODbL.
+https://www.openstreetmap.org/copyright
+Textures and fabrics from Poly Haven. Drum samples by sazanami12, Freesound.
+Additional effects from the Sonniss GDC Game Audio Bundles.
+QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+See Licences for font and installer notices.
