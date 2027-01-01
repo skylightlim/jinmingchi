@@ -23,6 +23,14 @@ RUNTIME = "Engine/Extras/Redist/en-us/vc_redist.x64.exe"
 DATA = "JinMingChi/Content/Data/"
 PAKS = "JinMingChi/Content/Paks/"
 
+# These UE 5.9 loose files have been inspected. The staged INI holds only the UTF-8
+# byte order mark. Recheck any new settings, cursor or notices before distribution.
+STAGED_FILES = {
+    "Engine/Config/StagedBuild_JinMingChi.ini": "f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5",
+    "Engine/Content/Slate/Cursor/invisible.cur": "fef3980fa567e9c45d5d8dcaa432a2c1a3f3bb17fe67d7ab198164f56c142aa1",
+    "NOTICES.txt": "ba49ae5586f817b36a2772269f71f899cb1f54b5f2720fad951319edd5e140b8",  # FreeType
+}
+
 
 def check(condition, message):
     if not condition:
@@ -152,7 +160,9 @@ def runtime_files(root):
             continue
         check(not re.search(r"(?i)dlss|nvngx|streamline|(^|/)(saved|source|intermediate|developers|editor)/",
                             name), f"Private or development file {name}")
-        if name.startswith(DATA):
+        if name in STAGED_FILES:
+            check(digest(path) == STAGED_FILES[name], f"Review changed runtime file {name}")
+        elif name.startswith(DATA):
             rel = name[len(DATA):]
             if rel in generated:
                 contents = path.read_text(encoding="utf-8-sig")
@@ -254,10 +264,25 @@ def verify_assets(release, tag, sha, assets):
     check(remote == local and len(release["assets"]) == len(local), "Draft upload incomplete or damaged")
 
 
-def publish(sha, tag, assets):
-    preflight(sha, tag)
+def tested_revision(root, head):
+    # A packaging fix can land after the Windows build. Keep the release tag on
+    # the tested revision, and never accept different game inputs or build scripts.
+    status = (root / "status.txt").read_text().strip()
+    check(re.fullmatch(r"passed [0-9a-f]{40}", status), "Missing tested Windows commit")
+    sha = status.split()[1]
+    if sha != head:
+        sp.run(["git", "merge-base", "--is-ancestor", sha, head], cwd=GAME, check=True)
+        changed = set(output("git", "diff", "--name-only", sha, head).splitlines())
+        check(changed <= {"game/release/release.py", "game/release/test_release.py", "game/release/README.md"},
+              "Game or build inputs changed after the Windows test")
+    return sha
+
+
+def publish(sha, tag, assets, *, head=None):
+    branch = head or sha
+    preflight(branch, tag)
     check(all(0 < p.stat().st_size < 2**31 for p in assets), "Unsupported release asset size")
-    sp.run(["git", "push", "origin", f"{sha}:refs/heads/unreal"], cwd=GAME, check=True)
+    sp.run(["git", "push", "origin", f"{branch}:refs/heads/unreal"], cwd=GAME, check=True)
     gh = ["gh", "release"]
     notes = f"""## Dragon Boat for Windows x64
 
@@ -288,18 +313,20 @@ def main():
     args = cli.parse_args()
     check(output("git", "branch", "--show-current") == "unreal" and not output("git", "status", "--porcelain"),
           "Run from a clean unreal checkout")
-    sha = output("git", "rev-parse", "HEAD")
+    head = output("git", "rev-parse", "HEAD")
+    sha = tested_revision(args.from_5060, head) if args.from_5060 else head
     tag = "unreal-" + sha[:12]
     folder = GAME / "out/releases" / tag
     folder.mkdir(parents=True, exist_ok=True)
-    bundle = kit(folder, sha)
     if args.action == "kit":
+        check(not args.from_5060, "Use --from-5060 with build or publish")
+        kit(folder, sha)
         return
     if args.action == "publish":
-        preflight(sha, tag)
+        preflight(head, tag)
     root = args.from_5060 or folder / "checked"
     if not args.from_5060 and not root.exists():
-        remote_build(folder, sha, bundle)
+        remote_build(folder, sha, kit(folder, sha))
     verify_check(root, sha)
     with tempfile.TemporaryDirectory(dir=folder) as tmp:
         dest = Path(tmp) / "assets"
@@ -309,9 +336,9 @@ def main():
         assets = [saved / "assets" / p.name for p in assets]
     print("Windows download", assets[0], flush=True)
     if args.action == "publish":
-        check(output("git", "rev-parse", "HEAD") == sha and not output("git", "status", "--porcelain"),
+        check(output("git", "rev-parse", "HEAD") == head and not output("git", "status", "--porcelain"),
               "Checkout changed while building")
-        publish(sha, tag, assets)
+        publish(sha, tag, assets, head=head)
 
 
 if __name__ == "__main__":

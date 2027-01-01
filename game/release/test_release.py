@@ -65,6 +65,42 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             r.verify_check(self.base, self.sha)
 
+    def test_reviewed_ue_files(self):
+        self.fixture()
+        ini = self.game / "Engine/Config/StagedBuild_JinMingChi.ini"
+        ini.parent.mkdir()
+        ini.write_bytes(bytes.fromhex("efbbbf"))
+        notice = self.game / "NOTICES.txt"
+        notice.write_text("Portions of this software are copyright © The FreeType Project "
+                          "(http://www.freetype.org). All rights reserved.", encoding="utf-8")
+        files = r.runtime_files(self.game)
+        self.assertIn(ini, files.values())
+        self.assertIn(notice, files.values())
+        for path in (ini, notice, self.game / "Engine/Content/Slate/Cursor/invisible.cur"):
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"unreviewed content")
+            with self.assertRaisesRegex(RuntimeError, "Review changed runtime file"):
+                r.runtime_files(self.game)
+            path.unlink()
+        for name in ("Engine/Config/Other.ini", "Engine/Content/Slate/Cursor/private.cur", "Personal.txt"):
+            path = self.game / name
+            path.touch()
+            with self.assertRaisesRegex(RuntimeError, "unexpected runtime file"):
+                r.runtime_files(self.game)
+            path.unlink()
+
+    def test_packaging_only_fix_after_5060_build(self):
+        (self.base / "status.txt").write_text("passed " + self.sha)
+        head = "b" * 40
+        with patch.object(r.sp, "run") as git, patch.object(r, "output") as diff:
+            diff.return_value = "game/release/release.py\ngame/release/test_release.py"
+            self.assertEqual(r.tested_revision(self.base, head), self.sha)
+            self.assertIn("--is-ancestor", git.call_args.args[0])
+            for changed in ("game/release/build.ps1", "game/unreal/Source/JinMingChi/Core/JmcBank.cpp"):
+                diff.return_value = changed
+                with self.assertRaisesRegex(RuntimeError, "inputs changed"):
+                    r.tested_revision(self.base, head)
+
     def test_reject_unwanted_files(self):
         self.fixture()
         for name in ("Engine/Binaries/Win64/nvngx_dlss.dll", "JinMingChi/Saved/FastestBoats.json",
@@ -121,11 +157,14 @@ class ReleaseTests(unittest.TestCase):
         with patch.object(r, "preflight"), patch.object(r.sp, "run") as run, \
                 patch.object(r, "output", side_effect=["2", json.dumps(
                     {"draft": True, "target_commitish": self.sha, "tag_name": self.tag, "assets": []})]) as read:
+            head = "b" * 40
             with self.assertRaisesRegex(RuntimeError, "incomplete"):
-                r.publish(self.sha, self.tag, [path])
+                r.publish(self.sha, self.tag, [path], head=head)
             self.assertEqual(read.call_count, 2)
-            self.assertIn(self.sha + ":refs/heads/unreal", run.call_args_list[0].args[0])
-            self.assertIn("--draft", run.call_args_list[1].args[0])
+            self.assertIn(head + ":refs/heads/unreal", run.call_args_list[0].args[0])
+            create = run.call_args_list[1].args[0]
+            self.assertIn("--draft", create)
+            self.assertEqual(create[create.index("--target") + 1], self.sha)
 
 
 if __name__ == "__main__":
