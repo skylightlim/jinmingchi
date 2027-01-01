@@ -4,6 +4,7 @@
 #include "JmcBank.h"
 #include "JmcCrowd.h"
 #include "JmcEar.h"
+#include "JmcDesk.h"
 #include "JmcGame.h"
 #include "JmcHud.h"
 #include "JmcLink.h"
@@ -46,6 +47,18 @@ class App {
   double earLevel() const { return earLevel_; }                  // for a meter: 0..1
   int heard() const { return heard_; }                           // hits since the start, also outside a race
 
+  // Game thread only. Switching to real drum follows a successful device open.
+  bool drumMode(bool real);
+  bool calibrate();                     // collect three strikes in the lobby
+  void cancelCalibration();
+  void setLag(double seconds);
+  double lag() const { return opt_.earLag; }
+  double threshold() const { return threshold_; }
+  int calibration() const { return sample_; } // -1 idle, 0..2 listening, 3 calibrated
+  double lastHit() const { return lastHit_; }
+
+  Desk desk;
+  const Mixer& mixer() const { return *mixer_; }
   Mixer& mixer() { return *mixer_; }
   Stage& stage() { return *stage_; }
   Game& game() { return *game_; }
@@ -69,12 +82,13 @@ class App {
   std::unique_ptr<Mixer> mixer_;
   std::unique_ptr<Stage> stage_;
   std::unique_ptr<Crowd> crowd_;
-  Bank bank_;                            // the women on the real lake's bank
+  Bank bank_;                            // the spectators and stallholders by the lake
   std::unique_ptr<Game> game_;
   std::unique_ptr<Link> link_;
   Hud hud_;
   std::vector<Event> events_;
   double last_ = -1;
+  int sample_ = -1; double weakest_ = 1, threshold_ = 0, lastHit_ = -99;
   Ear ear_; std::mutex earLock_; std::vector<Hit> hits_; long long earN_ = 0; double earBase_ = 0; int earRate_ = 0, heard_ = 0; std::atomic<double> earLevel_{0};
 };
 

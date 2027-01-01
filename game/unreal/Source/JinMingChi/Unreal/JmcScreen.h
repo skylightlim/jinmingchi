@@ -107,11 +107,17 @@ private:
 	void BuildWorld(const jmc::Json& List);
 	USkeletalMeshComponent* Wake(FJmcMan& Q, const std::string& Kind, const std::string& Dressed, USceneComponent* Parent);
 	void BuildBank(const jmc::Json& List);
-	void UpdateBank();
+	void UpdateBank(double Dt);
 	void BuildBoats(const jmc::Json& List);
 	void BuildTrack(const jmc::Json& List);
 	void UpdateTrack(double Now);
 	void Keys();
+	void SetupControls(const TCHAR* Cmd);
+	bool Controls(APlayerController& P);
+	void BeginRename(UGameViewportClient& View);
+	void SaveRecords();
+	void Brightness(int32 Step);
+	void Video(jmc::Desk::Action Action, int Value);
 	void Pulse(double Now, float Delta);
 	void UpdateBoats(double Now, double Dt);
 	void UpdateWater();
@@ -128,6 +134,11 @@ private:
 	TUniquePtr<jmc::Spray> Fx;
 	UE::Tasks::FTask WaterJob;                                     // the water is computed on another thread and fetched at the start of the next frame
 	TSharedPtr<SJmcHud> Hud;
+	TSharedPtr<SWidget> NameBox;
+	TOptional<FString> SubmittedName;
+	bool bPanelOpen = false, bCancelName = false;
+	uint32 SavedRevision = 0;
+	TMap<FString, FString> OriginalDetail;
 	double Load = 0, Opened = 0; uint32 Queue = 0, Settled = 0;    // opening board: how far, since when, how many pipelines in all; frames since it went away
 	double BeatAt = 0; float BeatWorst = 0; int32 BeatFrames = 0;  // one line a minute in the log (Pulse)
 	bool bDebug = false;
@@ -156,7 +167,7 @@ private:
 
 	UPROPERTY() TObjectPtr<UJmcSound> Sound;
 	UPROPERTY() TArray<FJmcBoat> Boats;
-	UPROPERTY() TArray<FJmcMan> Women;                             // on the south bank, one for every App::bank().people()
+	UPROPERTY() TArray<FJmcMan> Spectators;                             // on the south bank, one for every App::bank().people()
 	UPROPERTY() TArray<FJmcChime> Chimes;
 	TArray<TArray<FTransform>> Swing;                              // [picture][part], round the hook
 	TArray<FVector4f> Tassel;                                      // [picture]: bend x, bend y, time, wind

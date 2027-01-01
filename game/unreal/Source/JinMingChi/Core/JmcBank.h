@@ -1,6 +1,7 @@
-// The women on the south bank, by the lantern posts beside the road: where each one stands, whether she watches with folded hands or waves, and where she looks. Only what should be seen; Unreal puts the models there (JmcScreen).
-// Their movement is one recording of 59 pictures (clothes/bank.py): 0..24 watching (a loop, its first moment again at the end), 25..37 the arm goes up, 38..58 waving (a loop). The arm comes down the same way backwards.
-// A longer recording of 87 goes on with 59..69 both hands up, 70..86 clapping (a loop of two claps). Without it (recorded()) everybody waves.
+// The spectators on the south bank. Unreal supplies the models in JmcScreen.
+// Standing men use the steersman's loop and matching fist cheer without an oar.
+// The women use one recording of 59 pictures (clothes/bank.py): 0..24 watching (a loop, its first moment again at the end), 25..37 the arm goes up, 38..58 waving (a loop). The arm comes down the same way backwards.
+// A longer recording of 87 goes on with 59..69 both hands up, 70..86 clapping (a loop of two claps). Without it (recorded()) women wave instead of clapping.
 #pragma once
 #include "JmcMath.h"
 #include <vector>
@@ -10,15 +11,18 @@ namespace jmc {
 class Stage;
 
 struct Onlooker {
-  V3 at; double yaw = 0;                              // her feet; 0 = looks at the lake (+z), positive to her left (+x, where the finish is)
-  int kind = 0, coat = 0;                             // which woman; which colour of coat
+  V3 at; double yaw = 0;                              // feet, facing the lake (+z), positive toward the finish (+x)
+  int kind = 0, coat = 0;                             // which face and outfit in this group
   double size = 1, seed = 0;
-  double watch = 0, other = 0, share = 0, look = 0;   // two places in the recording 0..1 and how much of the second; head turned to her left (radians)
+  double watch = 0, other = 0, share = 0, look = 0;   // two places in the recording 0..1 and how much of the second; head turn in radians
   enum class Do { Watch, Up, Wave, Down } now = Do::Watch;
   double until = 0, breath = 0, x = 0; bool joy = false; int times = 0;
+  int pair = 0;                                      // paired spectators share a clock and take turns nodding
+  double nod = 0;                                    // downward pitch, radians
   bool clap = false;                                  // this time she claps instead
   bool waving() const { return now == Do::Wave && !clap; }
   bool clapping() const { return now == Do::Wave && clap; }
+  bool man = false;                                   // a standing visitor, in the steersman's fitted body and motion
   bool seller = false;                                // stands behind a stall, looks at the people on the road, calls them over now and then
 };
 

@@ -1,4 +1,5 @@
 #include "JmcGame.h"
+#include <algorithm>
 
 namespace jmc {
 namespace flow {
@@ -39,6 +40,8 @@ int Game::freeSeat(int team) const {
 
 void Game::resetRace() {
   for (int i = 0; i < cfg::MAX_BOATS; i++) { dist_[i] = 0; stats_[i] = {}; hits_[i].clear(); }
+  staged_ = false;
+  for (bool& a : assisted_) a = false;
   syncK_ = -1; winner_ = -1; drumK_ = -cfg::COUNT; paceK_ = 0; wait_.clear(); liveStop();
 }
 
@@ -119,8 +122,16 @@ void Game::push(bool force) {
 // ---------- 流程 ----------
 void Game::setPhase(Phase p) { phase_ = p; phaseAt_ = idleAt_ = now_; push(true); }
 
+void Game::holdLobby(bool hold) {
+  // Time spent naming teams or calibrating is not a visitor's idle time.
+  // Keep the heartbeat clock separate so disconnected seats still expire.
+  if (hold_ && !hold && phase_ == Phase::Lobby)
+    for (Player& p : players_) if (!p.ready) p.active = now_;
+  hold_ = hold; readyAt_ = -1; idleAt_ = now_;
+}
+
 void Game::maybeAutoStart() {
-  if (phase_ != Phase::Lobby || stage_.busy()) { readyAt_ = -1; return; }          // 船还在开马达回起点：等它停好
+  if (hold_ || phase_ != Phase::Lobby || stage_.busy()) { readyAt_ = -1; return; }          // 船还在开马达回起点：等它停好
   int n = 0, ready = 0;
   for (const Player& p : players_) if (!p.bot) { n++; ready += p.ready; }
   if (!ready) { readyAt_ = -1; return; }
@@ -133,7 +144,7 @@ void Game::clearIdle() {
   for (int i = 0; i < opt_.boats; i++) full = full && freeSeat(i) < 0;
   for (size_t i = 0; i < players_.size();) {
     const Player& p = players_[i];
-    const bool idle = !p.bot && !p.key && !p.ready && now_ - std::max(p.active, phaseAt_) > (full ? flow::IDLE_FULL : flow::IDLE);
+    const bool idle = !hold_ && !p.bot && !p.key && !p.ready && now_ - std::max(p.active, phaseAt_) > (full ? flow::IDLE_FULL : flow::IDLE);
     if (!idle && !gone(p)) { i++; continue; }
     if (idle) send_(Json::obj().set("t", "full").set("id", p.id).set("team", p.team));
     players_.erase(players_.begin() + static_cast<std::ptrdiff_t>(i)); push(true);
@@ -154,6 +165,11 @@ void Game::startRace() {
 }
 void Game::finish(int winner) {
   winner_ = winner; finishRel_ = now_ - t0_;
+  // A win on distance at the time limit isn't a course time. Exclude photo
+  // shortcuts, demos, and lanes that gained distance from a computer crew.
+  if (!demo_ && !staged_ && winner >= 0 && dist_[winner] >= cfg::LEN &&
+      !assisted_[winner] && !pacer_[winner] && stats_[winner].strokes > 0 && finishRel_ <= cfg::LIMIT)
+    records_.record({teamName(winner), winner, static_cast<int>(std::lround(1000 * finishRel_)), liveOn()});
   if (mixer_) { mixer_->hush(); mixer_->lockClock(false); mixer_->gong(-1, stage_.lake ? 0.35 : 0.6); if (stage_.lake) mixer_->cheer(0.25, 0.3, 4.6); else mixer_->cheer(0.25); }
   setPhase(Phase::Result);
 }
@@ -172,15 +188,40 @@ void Game::maybeDemo() {
   bool humans = false;
   for (const Player& p : players_) humans = humans || !p.bot;
   if (humans || stage_.busy() || !(opt_.demoIdle > 0)) { idleAt_ = now_; return; }
-  if (now_ - idleAt_ > opt_.demoIdle) { addBots(std::vector<int>(static_cast<size_t>(opt_.boats), cfg::SEATS), true); startCount(true); }
+  if (now_ - idleAt_ > opt_.demoIdle) startDemo();
+}
+void Game::startDemo() {
+  if (phase_ != Phase::Lobby || std::any_of(players_.begin(), players_.end(), [](const Player& p) { return !p.bot; })) return;
+  stage_.skipReturn();
+  addBots(std::vector<int>(static_cast<size_t>(opt_.boats), cfg::SEATS), true);
+  startCount(true);
 }
 // 表演赛中途有人扫码上船、比赛中人都走光了：画面闪黑一下，船和镜头直接回起点（不开马达回去），空出座位给真人
 void Game::cutHome() { cutAt_ = now_; backToLobby(); stage_.home(); }
 
 void Game::nearFinish(int team) {
   if (phase_ != Phase::Race) return;
+  staged_ = true;
   if (team < 0) { finish(-1); return; }
   for (int i = 0; i < opt_.boats; i++) dist_[i] = i == team ? cfg::LEN : 84 - 3 * i;
+}
+bool Game::rename(int lane, const std::string& name) {
+  if (phase_ != Phase::Lobby || lane < 0 || lane >= boats()) return false;
+  const std::string label = Records::clean(name);
+  const std::string display = label.empty() ? teamInfo(lane).name : label;
+  for (int i = 0; i < boats(); ++i) if (lane != i && teamName(i) == display) return false;
+  names_[lane] = label;
+  return true;
+}
+
+void Game::keyReset(double now) {
+  clock(now);
+  for (Player& p : players_) { p.again = false; p.strokes = p.perfect = 0; p.struck = false; }
+  std::erase_if(players_, [](const Player& p) { return p.key || p.bot; });
+  readyAt_ = -1; finishRel_ = 0;
+  for (bool& p : pacer_) p = false;
+  stage_.home(); // before the lobby packet, even if already returning by motor
+  backToLobby();
 }
 void Game::keyStart(double now, int each) {
   clock(now);
@@ -223,6 +264,7 @@ void Game::settleLive() {
 }
 void Game::score(Player& p, const NearBeat& nb, double power, bool tap) {
   if (!nb.ok || nb.k <= p.lastK) return;
+  if (p.bot) assisted_[p.team] = true;
   p.lastK = nb.k;
   const Judged j = judge(nb.err, power);
   const int team = p.team;
@@ -241,7 +283,7 @@ void Game::settleBeats(double rel) {
   while (beatAt(syncK_ + 1) + 0.7 < rel) {
     const int k = ++syncK_;
     for (int team = 0; team < opt_.boats; team++) {
-      if (pacer_[team]) { if (rnd_.next() < 0.92) dist_[team] += cfg::BASE * cfg::PACER * (0.8 + rnd_.next() * 0.4); continue; }   // 官船陪跑
+      if (pacer_[team]) { if (rnd_.next() < 0.92) { assisted_[team] = true; dist_[team] += cfg::BASE * cfg::PACER * (0.8 + rnd_.next() * 0.4); } continue; }   // 官船陪跑
       const auto hit = hits_[team].find(k);
       int n = 0; bool all = hit != hits_[team].end();
       for (const Player& p : players_) {
@@ -331,7 +373,9 @@ void Game::frame(double now) {
   } else if (phase_ == Phase::Count) runBots(rel);
   if (phase_ == Phase::Result && now_ - phaseAt_ > cfg::RESULT) backToLobby();
   if (phase_ == Phase::Lobby) {
-    clearIdle(); push(false); maybeAutoStart(); maybeDemo();
+    if (hold_) idleAt_ = now_;
+    clearIdle(); push(false);
+    if (!hold_) { maybeAutoStart(); maybeDemo(); }
   }
 
   RaceView v; v.phase = phase_; v.rel = now_ - t0_; v.boats = opt_.boats; v.winner = winner_;

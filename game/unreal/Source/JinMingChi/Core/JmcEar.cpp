@@ -21,7 +21,7 @@ void Ear::Biquad::set(bool high, double hz, double rate) {
   b1 = (high ? -(1 + c) : 1 - c) / a0; b0 = b2 = std::fabs(b1) / 2; a1 = -2 * c / a0; a2 = (1 - al) / a0; z1 = z2 = 0;
 }
 
-void Ear::reset() { *this = Ear(); }
+void Ear::reset() { const double v = minimum_; *this = Ear(); minimum_ = v; }
 
 const std::vector<Hit>& Ear::feed(const float* x, int n, int rate, double from) {
   out_.clear();
@@ -52,7 +52,8 @@ void Ear::step(double t) {
     if (++hold_ < ear::PEAK) return;
     // back to where it left the ground: a fifth of the way up
     const double line = before_ + 0.2 * (peak_ - before_); int q = hold_; while (q < 70 && past(q) > line) q++;
-    hold_ = -1; last_ = t - q * 0.001 - ear::EARLIER; loud_ = std::max(peak_, loud_ * 0.7 + peak_ * 0.3);
+    hold_ = -1; if (peak_ * 2 < minimum_) return;
+    last_ = t - q * 0.001 - ear::EARLIER; loud_ = std::max(peak_, loud_ * 0.7 + peak_ * 0.3);
     out_.push_back({last_, std::min(1.0, peak_ * 2)});
   }
 }

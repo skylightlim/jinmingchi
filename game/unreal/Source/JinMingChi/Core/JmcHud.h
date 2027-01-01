@@ -3,6 +3,7 @@
 // Unreal 用 Slate 照着画；Tests/hud_shot.cpp 画成 SVG，没有引擎也能看、也能和网页逐项对。
 #pragma once
 #include "JmcGame.h"
+#include "JmcDesk.h"
 #include "JmcQr.h"
 #include <functional>
 #include <string>
@@ -39,6 +40,7 @@ class Hud {
   static Sizes sizes(double pxW, double pxH) { const double r = rem(pxW, pxH); return {pxW / r, pxH / r}; }
   static double rem(double pxW, double pxH) { return std::min(pxW / 100, pxH / 56.25); }
 
+  Desk* desk = nullptr;
   void setPhone(const std::string& url, const std::string& room, const std::string& wifiQr, const std::string& wifiLabel);
   // 量字宽（单位 em）：Unreal 里给真字体的；不给就按「汉字 1、数字 0.56」估
   std::function<double(const std::string&, Font)> measure;
@@ -58,6 +60,7 @@ class Hud {
   HudCmd& box(double x, double y, double w, double h, double r, Rgba fill);
   HudCmd& text(const std::string& s, double x, double y, double size, Font f, Rgba c, double align = 0);
   HudCmd& image(const char* name, double x, double y, double w, double h, double a, double light = 1);
+  void panel(const Game& g, const Stage& s, double w, double h);
   void hanging(const QrCode& qr, double x, double y, double s, double t, double a);
   void lobby(double a, double H, double W);
   void top(const Game& g, double a, double W, double dt);
@@ -67,7 +70,7 @@ class Hud {
 
   std::vector<HudCmd> out_;
   QrCode qr_, wifi_;
-  std::string room_, wifiLabel_, word_, sub_;
+  std::string room_, wifiLabel_, word_, sub_, winnerName_;
   const char* silk_ = ""; double wonAt_ = -99, wordAt_ = -9, last_ = -1, bar_[cfg::MAX_BOATS] = {};
   std::vector<Col> cols_;
   std::vector<Pop> pops_;

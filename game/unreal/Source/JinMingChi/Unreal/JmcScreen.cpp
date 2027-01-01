@@ -61,7 +61,9 @@ static TAutoConsoleVariable<FString> CVarRobes(TEXT("jmc.Robes"), TEXT("8E1218/1
 static TAutoConsoleVariable<float> CVarWait(TEXT("jmc.Wait"), 1.6f, TEXT("The lantern flames while people join, times: the boats lie there to be looked at."));
 static TAutoConsoleVariable<float> CVarWaitEv(TEXT("jmc.WaitEv"), 0.4f, TEXT("The whole picture brighter while people join, in stops."));
 static TAutoConsoleVariable<int32> CVarDlss(TEXT("jmc.Dlss"), 0, TEXT("1: NVIDIA's DLSS, where its plugin and card are there. Switched on after the start, see Tick."));
-static TAutoConsoleVariable<int32> CVarBank(TEXT("jmc.Bank"), 1, TEXT("0: no women on the bank (set before the start; to measure what they cost)."));
+static TAutoConsoleVariable<int32> CVarBank(TEXT("jmc.Bank"), 1, TEXT("0: no spectators on the bank (set before the start; to measure what they cost)."));
+
+static TAutoConsoleVariable<int32> CVarBankMen(TEXT("jmc.BankMen"), 1, TEXT("Standing men by the lanterns. Set to 0 before launch to hide them."));
 
 static constexpr double WINDOW_X = 256 * WaterField::CELL, WINDOW_Z = 128 * WaterField::CELL;      // the fine net (water/grid.py): 56 x 28 m
 static FString DataDir() { return FPaths::ProjectContentDir() / TEXT("Data"); }
@@ -98,9 +100,13 @@ void AJmcScreen::BeginPlay() {
 	bDebug = FParse::Param(Cmd, TEXT("jmcdebug"));
 
 	App = MakeUnique<jmc::App>(O, Venue{}, [](const std::string& Url) { return std::make_unique<FJmcWire>(Str(Url)); }, [] { return FPlatformTime::Seconds(); });
-	if (O.realDrum) { S.Reset(); FParse::Value(Cmd, TEXT("-mic="), S); Mic = MakeUnique<FJmcMic>(); Mic->Open(*App, S); }
+	SetupControls(Cmd);
 	Water = MakeUnique<WaterField>(); Fx = MakeUnique<Spray>(O.seed);
-	if (FParse::Value(Cmd, TEXT("-shot="), S)) { I = 0; FParse::Value(Cmd, TEXT("-shotteam="), I); App->stage().drone().force(Std(S), I); }
+	if (FParse::Value(Cmd, TEXT("-shot="), S)) {
+		I = 0; FParse::Value(Cmd, TEXT("-shotteam="), I);
+		App->desk.lane = FMath::Clamp(I, 0, O.boats - 1);
+		App->stage().drone().force(Std(S), App->desk.lane);
+	}
 
 	// recordings: 48 kHz, stereo, 16 bit, loose files
 	static const TCHAR* Files[] = {TEXT("dagu-center-loud"), TEXT("dagu-center-soft"), TEXT("dagu-edge-loud"), TEXT("dagu-edge-soft"), TEXT("gong"), TEXT("crowd-roar"), TEXT("crowd-cheer"), TEXT("firecracker"), TEXT("fireworks"), TEXT("lake"), TEXT("chime")};
@@ -119,7 +125,7 @@ void AJmcScreen::BeginPlay() {
 	BuildWorld(List); BuildTrack(List); BuildBoats(List); BuildBank(List);
 
 	if (UGameViewportClient* View = GetWorld()->GetGameViewport()) {
-		SAssignNew(Hud, SJmcHud);
+		SAssignNew(Hud, SJmcHud); Hud->Panel = &App->desk;
 		App->hud().measure = [H = Hud.Get()](const std::string& T, jmc::Font Fo) { return H->MeasureEm(T, Fo); };
 		Hud->Source = [this](FVector2D Px) -> const std::vector<HudCmd>& { static const std::vector<std::string> None; return App->hud().draw(App->game(), App->stage(), int(App->net()), bDebug ? App->debugLines() : FPlatformTime::Seconds() < NoteUntil ? Note : None, Load, Px.X, Px.Y); };
 		View->AddViewportWidgetContent(Hud.ToSharedRef(), 10);
@@ -133,7 +139,8 @@ void AJmcScreen::EndPlay(const EEndPlayReason::Type Reason) {
 	WaterJob.Wait(); Mic.Reset();
 	if (Sound) { Sound->Stop(); Sound->SetMixer(nullptr); }
 	if (AJmcCamera* C = Cast<AJmcCamera>(UGameplayStatics::GetPlayerCameraManager(this, 0))) C->View = nullptr;
-	if (Hud) { Hud->Source = nullptr; if (UGameViewportClient* View = GetWorld()->GetGameViewport()) View->RemoveViewportWidgetContent(Hud.ToSharedRef()); }
+	if (NameBox) if (UGameViewportClient* View = GetWorld()->GetGameViewport()) View->RemoveViewportWidgetContent(NameBox.ToSharedRef());
+	if (Hud) { Hud->Panel = nullptr; Hud->Source = nullptr; if (UGameViewportClient* View = GetWorld()->GetGameViewport()) View->RemoveViewportWidgetContent(Hud.ToSharedRef()); }
 	Super::EndPlay(Reason);
 }
 
@@ -144,7 +151,8 @@ void AJmcScreen::Tick(float DeltaSeconds) {
 	WaterJob.Wait(); UpdateWater();                                   // the water of the frame before
 	const jmc::Phase Before = App->game().phase();
 	Keys(); Pulse(Now, GetWorld()->DeltaRealTimeSeconds);
-	App->frame(Now);
+	App->frame(Now); SaveRecords();
+	if (Before != App->game().phase() && App->desk.page == Desk::Board && App->game().phase() == Phase::Count) App->desk.show(Desk::Closed, *App);
 	if (bDebug && Before != App->game().phase()) UE_LOG(LogTemp, Display, TEXT("[jmc] %s -> %s, winner=%d, lead=%.1f m"), *Str(phaseName(Before)), *Str(phaseName(App->game().phase())), App->game().winner(), App->stage().leadX());
 	if (Load < 1) {                                                   // the first start on a machine builds thousands of pipelines: the board covers it, at most forty seconds
 		const uint32 Left = PipelineStateCache::NumActivePrecacheRequests(); Queue = FMath::Max(Queue, Left); if (Opened == 0) Opened = Now;
@@ -152,9 +160,9 @@ void AJmcScreen::Tick(float DeltaSeconds) {
 		if (Load >= 1) { PipelineStateCache::PrecachePSOsBoostToHighestPriority(false); UE_LOG(LogTemp, Display, TEXT("[jmc] ready after %.1f s, %u of %u pipelines still to do"), Now - Opened, Left, Queue); }
 	}
 	// DLSS only when the start is over: in its first frames the engine names 100 % as the upper limit of the sharpness, the plugin picks the mode without enlarging, and its complaint about the wrong size froze the finished program (30 Dec)
-	if (Load >= 1 && ++Settled == 60 && CVarDlss.GetValueOnGameThread() != 0) if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(TEXT("r.NGX.DLSS.Enable"), false)) { V->Set(1, ECVF_SetByCode); UE_LOG(LogTemp, Display, TEXT("[jmc] DLSS on")); }
+	if (Load >= 1 && ++Settled == 60 && CVarDlss.GetValueOnGameThread() != 0) Video(Desk::Dlss, 1);
 	Fx->update(App->stage(), App->events(), nullptr, Water.Get(), Dt);
-	UpdateBoats(Now, Dt); UpdateBank(); UpdateTrack(Now); UpdateSpray(); UpdateLights(Now); UpdateFaces(Dt);
+	UpdateBoats(Now, Dt); UpdateBank(Dt); UpdateTrack(Now); UpdateSpray(); UpdateLights(Now); UpdateFaces(Dt);
 	if (Load >= 1) Shoot.Tick(*App, Now, DeltaSeconds);
 	if (Shoot.Active() && Hud) Hud->SetVisibility(Shoot.Ui() ? EVisibility::HitTestInvisible : EVisibility::Collapsed);
 	WaterJob = UE::Tasks::Launch(UE_SOURCE_LOCATION, [this, Dt] { Water->update(App->stage(), Dt); });   // nobody changes Stage until the next frame waits for it
@@ -171,6 +179,7 @@ void AJmcScreen::Pulse(double Now, float Delta) {
 void AJmcScreen::Keys() {
 	APlayerController* P = GetWorld()->GetFirstPlayerController(); if (!P) return;
 	const double Now = FPlatformTime::Seconds(); Game& G = App->game();
+	if (Controls(*P)) return;
 	if (P->WasInputKeyJustPressed(EKeys::SpaceBar)) G.keyStart(Now);
 	if (P->WasInputKeyJustPressed(EKeys::R)) G.keyReset(Now);
 	if (P->WasInputKeyJustPressed(EKeys::Escape)) { Note = {"按住 Esc 两秒退出"}; NoteUntil = Now + 2; }      // held, so that nobody ends the race by accident
@@ -179,8 +188,7 @@ void AJmcScreen::Keys() {
 	if (P->WasInputKeyJustPressed(EKeys::D)) bDebug = !bDebug;
 	const int32 Step = int32(P->WasInputKeyJustPressed(EKeys::Equals) || P->WasInputKeyJustPressed(EKeys::Add)) - int32(P->WasInputKeyJustPressed(EKeys::Hyphen) || P->WasInputKeyJustPressed(EKeys::Subtract));
 	if (Step) {                                                       // brightness for a grey projector or a bright hall, kept on this machine
-		Bright = FMath::Clamp(Bright + 0.25f * Step, -2.f, 3.f); Note = {"亮度 " + Std(FString::Printf(TEXT("%+.2f"), Bright)) + (Bright == 0 ? "（原样）" : "")}; NoteUntil = Now + 2;
-		GConfig->SetFloat(TEXT("JinMingChi"), TEXT("Bright"), Bright, GGameUserSettingsIni); GConfig->Flush(false, GGameUserSettingsIni);
+		Brightness(Step); Note = {"亮度 " + Std(FString::Printf(TEXT("%+.2f"), Bright)) + (Bright == 0 ? "（原样）" : "")}; NoteUntil = Now + 2;
 	}
 	if (P->WasInputKeyJustPressed(EKeys::F)) if (UGameUserSettings* U = GEngine->GetGameUserSettings()) { U->SetFullscreenMode(U->GetFullscreenMode() == EWindowMode::Windowed ? EWindowMode::WindowedFullscreen : EWindowMode::Windowed); U->ApplyResolutionSettings(false); }
 	const FKey N[] = {EKeys::One, EKeys::Two, EKeys::Three};
@@ -326,30 +334,90 @@ USkeletalMeshComponent* AJmcScreen::Wake(FJmcMan& Q, const std::string& Kind, co
 	return Q.Body;
 }
 
-// The women on the bank: Core/JmcBank says who stands where, cast.json which models, clip and coats there are
+// A material instance per garment leaves the crew and the shared mesh untouched.
+static int32 DyeRobe(UStaticMeshComponent* R, const FString& Colour, bool bPlain) {
+	int32 Slots = 0;
+	for (int32 m = 0; R && m < R->GetNumMaterials(); m++) {
+		UMaterialInterface* X = R->GetMaterial(m); UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(X); const FString Name = (D && D->Parent ? D->Parent.Get() : X) ? (D && D->Parent ? D->Parent->GetName() : X->GetName()) : FString();
+		const bool bThread = Name.Contains(TEXT("thread_red")); if (!bThread && !Name.Contains(TEXT("robe_red"))) continue;
+		UMaterialInterface* Old = D ? D->Parent.Get() : X; FLinearColor Tint, Gain; if (!Old->GetVectorParameterValue(FHashedMaterialParameterInfo(TEXT("Tint")), Tint) || !Old->GetVectorParameterValue(FHashedMaterialParameterInfo(TEXT("Gain")), Gain) || Tint.R < 1e-4f) continue;
+		if (!D) D = R->CreateDynamicMaterialInstance(m, X); if (!D) continue;
+		const FLinearColor New = FLinearColor(FColor::FromHex(Colour)) * (bThread ? 0.75f : 1.f), Lit = New * (Gain.R / Tint.R);
+		D->SetVectorParameterValue(TEXT("Tint"), FLinearColor(New.R, New.G, New.B)); D->SetVectorParameterValue(TEXT("Gain"), FLinearColor(Lit.R, Lit.G, Lit.B)); if (bPlain) D->SetScalarParameterValue(TEXT("Gold"), 0);
+		Slots++;
+	}
+	return Slots;
+}
+
+// A standing spectator uses the complete standing motion and matching cloth,
+// without the oar. Both loops meet at the same pose, including the boots.
+static void StandingClothes(FJmcMan& Q, const Onlooker& O) {
+	static constexpr const TCHAR* Dyes[] = {TEXT("495F86"), TEXT("985334"), TEXT("637950"), TEXT("6C4A69"), TEXT("397373"), TEXT("B28348")};
+	for (UStaticMeshComponent* R : {Q.Robe.Get(), Q.JoyRobe.Get()}) if (R) {
+		R->bAffectDistanceFieldLighting = false;
+		DyeRobe(R, Dyes[O.coat % UE_ARRAY_COUNT(Dyes)], true);
+	}
+}
+
+// The crowd on the bank: Core/JmcBank says who stands where, cast.json which models, clip and coats there are
 void AJmcScreen::BuildBank(const Json& List) {
 	const Json& W = List["women"]; const std::vector<Json>& Kinds = W["kinds"].items(); const std::vector<Json>& Bodies = W["bodies"].items(); if (Kinds.empty() || Bodies.size() != Kinds.size() || !CVarBank.GetValueOnGameThread()) return;
 	App->bank().recorded(W["frames"].num(jmc::Bank::LAST));
+	const auto& Seats = List["men"].items();
+	const bool bMen = CVarBankMen.GetValueOnGameThread() && Seats.size() >= size_t(cfg::SEATS + 2);
+	int32 Men = 0, Ladies = 0;
 	for (const Onlooker& O : App->bank().people()) {
-		FJmcMan& Q = Women.AddDefaulted_GetRef(); Q.Place = FTransform(Yaw(O.yaw), Pos(O.at), FVector(O.size));
-		Q.Robe = Put(Str(W["robe"].str()), RootComponent, Q.Place); Q.Clip = Load_<UAnimSequence>(W["clip"].str());
+		FJmcMan& Q = Spectators.AddDefaulted_GetRef(); Q.Place = FTransform(Yaw(O.yaw), Pos(O.at), FVector(O.size));
+		if (O.man) {
+			if (!bMen) continue;
+			const Json& S = Seats[cfg::SEATS + 1];
+			const auto& Face = Seats[size_t(O.kind)]["person"].str();
+			// Both baked clips have their lowest sole 2.91 cm below the root.
+			Q.Place.AddToTranslation(FVector(0, 0, 2.91 * O.size));
+			if (USkeletalMeshComponent* Body = Wake(Q, List["people"][Face.c_str()].str(), S["body"].str(), RootComponent)) {
+				Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;
+				Q.Hat = Put(Str(S["hat"].str()), RootComponent, Q.Place);
+				if (Q.Hat) { Q.Hat->AttachToComponent(Body, FAttachmentTransformRules::KeepRelativeTransform, TEXT("head")); Q.Hat->SetRelativeTransform(At(S["hatoff"])); }
+			}
+			Q.Robe = Put(Str(S["robe"].str()), RootComponent, Q.Place);
+			Q.Clip = Load_<UAnimSequence>(S["clip"].str());
+			const Json& J = S["joy"];
+			if (J["loop"].num() > 0 && J["fps"].num() > 0) {
+				Q.JoyRobe = Put(Str(J["robe"].str()), RootComponent, Q.Place);
+				if (Q.JoyRobe) { Q.JoyRobe->SetVisibility(false); Q.JoyClip = Load_<UAnimSequence>(J["clip"].str()); }
+				Q.JoyUp = J["up"].num(); Q.JoyLoop = J["loop"].num(); Q.JoyDown = J["down"].num(); Q.JoyFps = J["fps"].num();
+				Q.Catch = J["catch"].num(); Q.bSoft = true; Q.Tempo = 0.85 + 0.3 * O.seed; Q.Late = 0.35 * O.seed;
+			}
+			StandingClothes(Q, O); Men++; continue;
+		}
+		Ladies++; Q.Robe = Put(Str(W["robe"].str()), RootComponent, Q.Place); Q.Clip = Load_<UAnimSequence>(W["clip"].str());
 		if (Q.Robe) {
 			Q.Robe->bAffectDistanceFieldLighting = false;
 			if (const std::vector<Json>& Coats = W["coats"].items(); !Coats.empty()) for (const Json& C : Coats[size_t(O.coat) % Coats.size()].items()) if (UMaterialInterface* M = Load_<UMaterialInterface>(C["material"].str())) Q.Robe->SetMaterialByName(FName(*Str(C["slot"].str())), M);
 		}
 		if (USkeletalMeshComponent* Body = Wake(Q, Kinds[size_t(O.kind) % Kinds.size()].str(), Bodies[size_t(O.kind) % Bodies.size()].str(), RootComponent)) Body->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones;          // moved only when seen, some groups never woke: arms and eyes in the rest pose
 	}
-	UE_LOG(LogTemp, Display, TEXT("[jmc] %d women on the bank"), Women.Num());
+	UE_LOG(LogTemp, Display, TEXT("[jmc] %d men and %d women on the bank"), Men, Ladies);
 }
-void AJmcScreen::UpdateBank() {
+void AJmcScreen::UpdateBank(double Dt) {
 	const std::vector<Onlooker>& P = App->bank().people();
-	for (int32 i = 0; i < Women.Num() && size_t(i) < P.size(); i++) {
-		const Onlooker& O = P[size_t(i)]; FJmcMan& Q = Women[i];
+	for (int32 i = 0; i < Spectators.Num() && size_t(i) < P.size(); i++) {
+		const Onlooker& O = P[size_t(i)]; FJmcMan& Q = Spectators[i];
 		if (Q.Anim) {                                                  // the head turns, a little of it in the neck: the coat's collar does not follow
 			Q.Anim->Twists.Reset();
-			for (const auto& [Bone, Part] : {std::pair{TEXT("neck_01"), 0.12}, std::pair{TEXT("neck_02"), 0.23}, std::pair{TEXT("head"), 0.65}}) { FJmcTwist T; T.Bone = T.Pivot = FName(Bone); T.Turn = Yaw(O.look * Part); Q.Anim->Twists.Add(T); }
+			for (const auto& [Bone, Part] : {std::pair{TEXT("neck_01"), 0.12}, std::pair{TEXT("neck_02"), 0.23}, std::pair{TEXT("head"), 0.65}}) {
+				FJmcTwist T; T.Bone = T.Pivot = FName(Bone); T.Turn = Yaw(O.look * Part);
+				if (O.nod > 0.0001) T.Turn = FQuat(Yaw(O.look).RotateVector(FVector::ForwardVector), -O.nod * Part) * T.Turn;
+				Q.Anim->Twists.Add(T);
+			}
 		}
-		Q.Pose({float(O.watch), float(O.other), float(O.share)});
+		if (O.man) {
+			if (!Q.Body) continue;
+			const FJmcBeat Idle{float(O.breath), 0, 0};
+			FJmcBeat Now = Idle;
+			Q.Cheer(O.joy, Idle, Dt, Now);
+			Q.Pose(Now);
+		} else Q.Pose({float(O.watch), float(O.other), float(O.share)});
 	}
 }
 
@@ -538,7 +606,7 @@ void AJmcScreen::UpdateSpray() {
 	Fill(Drops, Wet, nullptr); Fill(Sparks, Hot, &Tone);
 }
 
-// Whose face lives: the nearest ones in front of the camera. What they feel: rowers strain in the pull, the winners smile, the women smile a little and more when they wave
+// Whose face lives: the nearest ones in front of the camera. What they feel: rowers strain in the pull, the winners smile, spectators smile and call to passing crews
 void AJmcScreen::UpdateFaces(double Dt) {
 	const Stage& S = App->stage(); const CameraView& V = S.drone().view(); const FVector Eye = Pos(V.pos), Ahead = Dir(V.forward()); TArray<TPair<double, FJmcMan*>> Order;
 	const auto One = [&](FJmcMan& M, double Effort, double Smile, double Shout = 0) {
@@ -552,7 +620,12 @@ void AJmcScreen::UpdateFaces(double Dt) {
 		else if (S.phase() == Phase::Race) E = k == cfg::SEATS ? 0.40 : 0.18;
 		One(M, E, bWon ? 1 : 0, bWon && M.Joy >= 0 ? 1 : 0);
 	}
-	const std::vector<Onlooker>& P = App->bank().people(); for (int32 i = 0; i < Women.Num() && size_t(i) < P.size(); i++) One(Women[i], 0, P[size_t(i)].joy ? 0.9 : 0.25);
+	const std::vector<Onlooker>& P = App->bank().people();
+	for (int32 i = 0; i < Spectators.Num() && size_t(i) < P.size(); i++) {
+		const Onlooker& O = P[size_t(i)];
+		const bool bCalling = O.joy && (O.seller || (S.phase() != Phase::Lobby && O.seed > 0.52));
+		One(Spectators[i], 0, O.joy ? 0.9 : 0.25 + 1.5 * O.nod, bCalling ? 0.65 : 0);
+	}
 	Order.Sort([](const TPair<double, FJmcMan*>& A, const TPair<double, FJmcMan*>& B) { return A.Key < B.Key; });
 	const int32 Most = CVarFaces.GetValueOnGameThread(); for (int32 i = 0; i < Order.Num(); i++) { FJmcMan& M = *Order[i].Value; M.Live(i < Most); if (M.Face) M.Face->Mood = M.Life.now(); }
 }
@@ -628,14 +701,8 @@ void AJmcScreen::UpdateNight() {
 void AJmcScreen::Dye() {
 	const FString Now = CVarRobes.GetValueOnGameThread(); if (Now == Dyed) return;
 	Dyed = Now; TArray<FString> C; Now.ParseIntoArray(C, TEXT("/")); int32 Slots = 0;
-	for (int32 i = 0; i < Boats.Num() && i < C.Num(); i++) for (FJmcMan& M : Boats[i].Men) for (UStaticMeshComponent* R : {M.Robe.Get(), M.JoyRobe.Get()}) for (int32 m = 0; R && m < R->GetNumMaterials(); m++) {
-		UMaterialInterface* X = R->GetMaterial(m); UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(X); const FString Name = (D && D->Parent ? D->Parent.Get() : X) ? (D && D->Parent ? D->Parent->GetName() : X->GetName()) : FString();
-		const bool bThread = Name.Contains(TEXT("thread_red")); if (!bThread && !Name.Contains(TEXT("robe_red"))) continue;
-		UMaterialInterface* Old = D ? D->Parent.Get() : X; FLinearColor Tint, Gain; if (!Old->GetVectorParameterValue(FHashedMaterialParameterInfo(TEXT("Tint")), Tint) || !Old->GetVectorParameterValue(FHashedMaterialParameterInfo(TEXT("Gain")), Gain) || Tint.R < 1e-4f) continue;
-		if (!D) D = R->CreateDynamicMaterialInstance(m, X); if (!D) continue;
-		const FLinearColor New = FLinearColor(FColor::FromHex(C[i])) * (bThread ? 0.75f : 1.f), Lit = New * (Gain.R / Tint.R);
-		D->SetVectorParameterValue(TEXT("Tint"), FLinearColor(New.R, New.G, New.B)); D->SetVectorParameterValue(TEXT("Gain"), FLinearColor(Lit.R, Lit.G, Lit.B)); Slots++;
-	}
+	for (int32 i = 0; i < Boats.Num() && i < C.Num(); i++) for (FJmcMan& M : Boats[i].Men)
+		for (UStaticMeshComponent* R : {M.Robe.Get(), M.JoyRobe.Get()}) Slots += DyeRobe(R, C[i], false);
 	UE_LOG(LogTemp, Display, TEXT("[jmc] robes dyed %s: %d pieces"), *Now, Slots);
 }
 
@@ -654,7 +721,7 @@ void AJmcScreen::UpdateLights(double Now) {
 	if (Most > 0) {
 		const auto Close = [&](FJmcMan& M) { if (M.Body) M.Shade(FVector::DistSquared(M.Body->Bounds.Origin, At_) < FMath::Square(M.bShade ? 1050.0 : 900.0)); };
 		for (FJmcBoat& B : Boats) for (FJmcMan& M : B.Men) Close(M);
-		for (FJmcMan& M : Women) Close(M);
+		for (FJmcMan& M : Spectators) Close(M);
 	}
 	// the same lanterns once more, mirrored in the water or in the road: they light hulls, faces and robes a little from below, and tremble with the waves
 	const float Back = CVarBounce.GetValueOnGameThread(); int32 Used = 0;

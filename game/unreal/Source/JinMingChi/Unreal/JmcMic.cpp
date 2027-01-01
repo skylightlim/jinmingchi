@@ -16,7 +16,9 @@ bool FJmcMic::Open(jmc::App& App, const FString& Name) {
 		for (int32 i = 0; i < Frames; i++) { float Sum = 0; for (int32 c = 0; c < Channels; c++) Sum += X[i * Channels + c]; Mono[size_t(i)] = Sum / Channels; }
 		App.hear(Mono.data(), Frames, Rate);
 	};
-	bOpen = Capture.OpenAudioCaptureStream(P, MoveTemp(Take), 256) && Capture.StartStream(); Device = Info.DeviceName;
+	bOpen = Capture.OpenAudioCaptureStream(P, MoveTemp(Take), 256) && Capture.StartStream();
+	if (!bOpen && Capture.IsStreamOpen()) Capture.CloseStream();
+	Device = Info.DeviceName;
 	if (bOpen) UE_LOG(LogTemp, Display, TEXT("[jmc] listening to: %s"), *Device) else UE_LOG(LogTemp, Error, TEXT("[jmc] the microphone does not open: %s"), *Device);
 	return bOpen;
 }

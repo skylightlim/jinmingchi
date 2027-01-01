@@ -19,7 +19,17 @@ public:
 	virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(1920, 1080); }
 	virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& Geo, const FSlateRect& Cull, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bEnabled) const override;
 
+	// Queue one gesture for the next game tick, after the water worker has
+	// stopped reading the stage. A closed HUD never takes keyboard focus.
+	jmc::Desk* Panel = nullptr;
+	TOptional<jmc::Desk::Button> Pending;
+	virtual bool SupportsKeyboardFocus() const override { return Panel && Panel->controls(); }
+	virtual FReply OnKeyDown(const FGeometry&, const FKeyEvent& Event) override;
+	virtual FReply OnMouseMove(const FGeometry& Geo, const FPointerEvent& Event) override;
+	virtual FReply OnMouseButtonDown(const FGeometry& Geo, const FPointerEvent& Event) override;
 private:
+	void Pick(int Index);
+	int ButtonAt(const FGeometry& Geo, const FPointerEvent& Event) const;
 	FSlateFontInfo FontOf(jmc::Font Font, double Px, double Spacing) const;
 	const FSlateBrush* QrBrush(const jmc::QrCode* Qr) const;
 	void LoadArt(double Rem) const;                          // Content/Data/art/*.png，缩到这块屏幕上要的大小：图是照 44 像素一个 rem 画的

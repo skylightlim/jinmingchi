@@ -4,6 +4,7 @@
 #include "JmcJson.h"
 #include "JmcMixer.h"
 #include "JmcRules.h"
+#include "JmcRecords.h"
 #include "JmcStage.h"
 #include <functional>
 #include <map>
@@ -48,7 +49,16 @@ class Game {
   // 键盘
   void nearFinish(int team);              // 只给拍照用：这条船马上到终点（−1 = 几条一样远、时间到），后面的一切照常
   void keyStart(double now, int each = 3);              // 空格：开赛（没人就两边各三个机器人）
-  void keyReset(double now) { clock(now); backToLobby(); }
+  void startDemo();
+  void keyReset(double now);
+  bool rename(int lane, const std::string& name);
+  const std::string& customName(int lane) const { return names_[lane]; }
+  std::string teamName(int lane) const { return names_[lane].empty() ? teamInfo(lane).name : names_[lane]; }
+  Records& records() { return records_; }
+  const Records& records() const { return records_; }
+  bool realDrum() const { return opt_.realDrum; }
+  void setRealDrum(bool real) { if (phase_ == Phase::Lobby) opt_.realDrum = real; }
+  void holdLobby(bool hold);
   void keyRow(int team, double now);      // 1 赤龙、2 青龙、3 金龙：键盘当桨（调试）
   void addBots(const std::vector<int>& counts, bool demo);
 
@@ -99,6 +109,9 @@ class Game {
   void scheduleDrums();
   double beatTime(int k) const { return t0_ + (k < 0 ? k : beatAt(k)); }
 
+  Records records_;
+  std::string names_[cfg::MAX_BOATS];
+  bool assisted_[cfg::MAX_BOATS] = {}, hold_ = false, staged_ = false;
   GameOptions opt_;
   Stage& stage_;
   Mixer* mixer_;

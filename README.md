@@ -34,6 +34,23 @@ It holds the code, the tests, the sounds and the scripts that make the models. T
 | `boat`, `chime`, `clothes`, `lake`, `track`, `water`, `motion` | How each model and movement is made (Python for Blender, some C++) |
 | `metahuman/jobs` | Scripts that run inside Unreal: import, materials, light, the map |
 
+## Booth controls
+
+On the game computer, press **Tab** to open or close Race control. Click a button or use the arrow keys and Enter. The lobby waits while the controls are open. An ongoing race keeps running.
+
+| Tab | What to do |
+|---|---|
+| Race | In the lobby, choose **Rename**, type up to 16 characters and press Enter. Esc cancels. A blank name restores the boat's name. Start the race, run a demo with no players, or mute the sound. |
+| Camera | Choose a view, then a boat for a close-up. **Skyline** looks towards Menara TM. **Auto** resumes the normal camera sequence. |
+| Drum | In the lobby, choose **Real drum + mic**, select **Calibrate** and play three steady strikes about a second apart. Adjust the mic delay in 5 ms steps. A larger delay puts detected hits earlier. **Game drum** closes the mic. |
+| Graphics | Select Low, Medium, High or Default to restore the device profile. Brightness is saved locally. The DLSS switch requires the Windows NVIDIA plugin and becomes available after startup. |
+
+**R** or **Reset now** returns the boats immediately, even during the motor trip. Players keep their phone seats and team names. They must ready up again.
+
+**L** shows or hides **Fastest boats**. The game saves the eight fastest teams in the host project's `Saved/FastestBoats.json`, counting each team's best unassisted 100 m win. Both drum modes share the board. Demos, assisted wins, staged finishes and timeouts are excluded. Use **Clear times** and **Confirm clear** to start a new board.
+
+Team names stay on the host. The mic processes sound in memory and sends only beat timing to phones. Real-drum scoring needs the phone page from this branch.
+
 ## Tests
 
 ```sh

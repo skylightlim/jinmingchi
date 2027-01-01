@@ -40,6 +40,8 @@ int main(int argc, char** argv) {
     OK(std::string(name) + ": who rows on the drum is told so", G.stats(0).perfect > G.stats(0).strokes * 95 / 100 && G.stats(0).strokes >= 2 * (all - 2));
     OK(std::string(name) + ": who rows loosely is not", G.stats(1).perfect < G.stats(1).strokes * 90 / 100 && G.stats(1).strokes > all);
     OK(std::string(name) + ": the better crew wins, nobody goes backwards", G.winner() == 0 && G.finishRel() < 59 && back <= 0);
+    const auto& best = G.records().best();
+    OK(std::string(name) + ": the winning time is marked as a real drum race", best.size() == 1 && best[0].real && best[0].lane == 0);
     A.game().keyReset(clock); OK(std::string(name) + ": afterwards the timetable is back", !liveOn() && beatAt(1) == 60 / cfg::BPM0);
   };
   race("steady", 0, 0); race("rough, with a pause", .05, 3.5);

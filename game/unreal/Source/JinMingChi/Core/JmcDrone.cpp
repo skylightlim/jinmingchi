@@ -20,7 +20,7 @@ struct Look { const char* name; double w, fstop; };
 static constexpr double CHEER = 4.4;                       // so long after the finish the camera goes over to the winning crew
 static constexpr Look LOOKS[] = {{"start", 1.5, 4}, {"finish", 1.1, 5.6}, {"win", 1.1, 2.8}, {"cheer", 1.1, 2.4}, {"retPrep", 1.4, 2.8}, {"retFollow", 1.8, 4}, {"wide", 1.3, 8}, {"drum", 1.3, 2}, {"crew", 1.3, 2.4}, {"head", 1.5, 2.4},
     {"chase", 1.3, 5.6}, {"top", 1.0, 8}, {"orbit", 1.3, 4}, {"flyover", 1.3, 8}, {"crowd", 1.2, 2.4}, {"press", 1.1, 2.8}, {"harbor", 0.9, 8}, {"pass", 1.0, 5.6}, {"reveal", 0.9, 8}, {"shore", 0.75, 5.6},
-    {"market", 0.6, 2.8}, {"stalls", 0.7, 2.8}, {"poles", 0.8, 5.6}, {"palace", 0.75, 8}, {"city", 0.7, 11}, {"lanes", 0.75, 5.6}};
+    {"market", 0.6, 2.8}, {"stalls", 0.7, 2.8}, {"poles", 0.8, 5.6}, {"palace", 0.75, 8}, {"skyline", 1, 5.6}, {"city", 0.7, 11}, {"lanes", 0.75, 5.6}};
 static const Look& lookOf(const std::string& n) { for (const Look& l : LOOKS) if (n == l.name) return l; return LOOKS[0]; }
 static constexpr double FINISH_CAM = course::X1 - 27;   // 领先的船身过了这里，镜头去标竿旁等夺标
 
@@ -123,11 +123,19 @@ void Drone::shot(const Stage& s, const RaceView& st, const Plan& P, double u, do
   } else if (is("flyover")) {                              // 从观众这侧升起，越过两条船，飞向远岸的看客
     const double e = easeIO(k);
     S.pos = {c - 1 + u * 0.6, 8, lerpd(15, -9, e)}; S.look = {c + 3 + u * 0.6, 0.5, lerpd(1, -22, e)};
-  } else if (s.lake && (is("crowd") || is("market"))) {      // the women by the lanterns: from the slope in front of them, slowly past their faces, the stalls behind. In a race the group the boats reach next, in the lobby the fullest one
-    const V3 p = Bank::post(is("market") ? 2 : Bank::nearest(x0_ + 12)); const double w = is("market") ? 0.22 : 0.35;
-    S.pos = {p.x + 2.1 - u * w, p.y + 1.62 + 0.03 * std::sin(u * 0.6), p.z + 3.7}; S.look = {p.x - 0.35, p.y + 1.22, p.z - 1.8}; S.fov = 38; focus({p.x - 0.3, p.y + 1.45, p.z - 1.6}); if (is("market")) lobby();
+  } else if (s.lake && (is("crowd") || is("market"))) {
+    // Look across the group from slightly to one side of the lantern.
+    // In the lobby the nearby pavilion blocks the first part of the bank.
+    const bool market = is("market");
+    const double station = market ? 96 : x0_ < 25 ? 69 : x0_ + 12;
+    const V3 p = Bank::post(Bank::nearest(station));
+    const double slide = market ? 0.20 : 0.32;
+    S.pos = {p.x + 2.45 - u * slide, p.y + 1.69 + 0.03 * std::sin(u * 0.6), p.z + 4.05};
+    S.look = {p.x - 0.12, p.y + 1.18, p.z - 1.6}; S.fov = 40;
+    focus({p.x - 0.3, p.y + 1.45, p.z - 1.6});
+    if (market) lobby();
   } else if (s.lake && is("press")) {                       // over their shoulders to the finish line
-    const V3 p = Bank::post(5);
+    const V3 p = Bank::post(Bank::nearest(X1));
     S.pos = {p.x - 2.9 + u * 0.12, p.y + 1.85, p.z - 5.2}; S.look = {POLE_X - 5.5, 1.2, -5}; S.fov = 36; focus({X1 - 4, 1.5, -5}); S.fstop = 5.6;
   } else if (is("crowd")) {                                // 远岸看客：贴着岸边水面，停在船前头一点慢慢移，船从身后划过去，前排正叫好。网页版跟着船飞，离人才六米，脸全糊成一条
     const double x = x0_ + 10 + u * 1.3, z = shoreFar(x);
@@ -182,6 +190,8 @@ void Drone::shot(const Stage& s, const RaceView& st, const Plan& P, double u, do
     S.pos = {POLE_X - R * std::cos(f), 4.2 + u * 0.25, R * std::sin(f)}; S.look = {POLE_X, 5, 0}; S.fov = 40; lobby();
   } else if (is("palace")) {                               // the rainbow bridge at the west end
     S.pos = {196 + u * 1.1, 3.2 + u * 0.12, 13 + u * 0.35}; S.look = BRIDGE; S.fov = 40; lobby();
+  } else if (is("skyline")) {                             // across the finish towards Menara TM
+    S.pos = {150.4, 3.1, 14.6}; S.look = {133.8, 9, -9}; S.fov = 40;
   } else if (is("city")) {                                 // high over the wide east end: the whole lake, road and stalls
     S.pos = {-38 + u * 1.4, 26 + u * 0.4, 34}; S.look = {90, 0, -14}; S.fov = 44; lobby();
   } else {                                                 // lanes：贴着两条泳道中间飞回起点，两条船越来越近
@@ -232,7 +242,8 @@ void Drone::update(const Stage& s, const RaceView& st, double t, double dt) {
   name_ = P.name; team_ = P.team;
   if (s.lake && rows_.empty()) for (const V3& b : course::buoys(s.boats())) if (rows_.empty() || rows_.back() != b.z) rows_.push_back(b.z);
   Target S;
-  shot(s, st, P, t - at_, t, S);
+  // A held dolly shot must stop at its end mark, even through a long lobby.
+  shot(s, st, P, force_.empty() ? t - at_ : std::min(t - at_, P.dur), t, S);
   if (fixed_) {
     S = Target{}; S.pos = fixPos_; S.look = fixLook_; S.fov = fixFov_; S.fstop = 5.6; cut_ = true;
     if (fixFollow_ && s.boats() > 1) { S.pos.x += s.boat(1).x; S.look.x += s.boat(1).x; }

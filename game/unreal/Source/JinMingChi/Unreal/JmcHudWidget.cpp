@@ -136,3 +136,35 @@ int32 SJmcHud::OnPaint(const FPaintArgs&, const FGeometry& Geo, const FSlateRect
 	}
 	return Layer;
 }
+
+int SJmcHud::ButtonAt(const FGeometry& Geo, const FPointerEvent& Event) const {
+	if (!Panel || !Panel->controls() || Panel->edit >= 0) return -1;
+	const FVector2D P = Geo.AbsoluteToLocal(Event.GetScreenSpacePosition());
+	const FVector2D Size = Geo.GetLocalSize();
+	const double R = Hud::rem(Size.X, Size.Y);
+	return R > 0 ? Panel->at(P.X / R, P.Y / R) : -1;
+}
+void SJmcHud::Pick(int Index) {
+	if (Panel && Index >= 0 && size_t(Index) < Panel->buttons.size()) Pending = Panel->buttons[size_t(Index)];
+}
+FReply SJmcHud::OnMouseMove(const FGeometry& Geo, const FPointerEvent& Event) {
+	if (Panel && !Event.GetCursorDelta().IsNearlyZero()) Panel->focus = ButtonAt(Geo, Event);
+	return FReply::Handled();
+}
+FReply SJmcHud::OnMouseButtonDown(const FGeometry& Geo, const FPointerEvent& Event) {
+	if (Event.GetEffectingButton() == EKeys::LeftMouseButton) Pick(ButtonAt(Geo, Event));
+	return FReply::Handled().SetUserFocus(SharedThis(this));
+}
+FReply SJmcHud::OnKeyDown(const FGeometry&, const FKeyEvent& Event) {
+	if (!Panel || !Panel->controls() || Panel->edit >= 0) return FReply::Unhandled();
+	const FKey K = Event.GetKey();
+	if (K == EKeys::Up || K == EKeys::Left) Panel->step(-1);
+	else if (K == EKeys::Down || K == EKeys::Right) Panel->step(1);
+	else if (!Event.IsRepeat()) {
+		if (K == EKeys::Escape || K == EKeys::Tab || K == EKeys::L)
+			Pending = Desk::Button{Desk::Go, K == EKeys::L ? Desk::Board : Desk::Closed, 0, 0, 0, 0};
+		else if (K == EKeys::R) Pending = Desk::Button{Desk::Reset, 0, 0, 0, 0, 0};
+		else if (K == EKeys::Enter || K == EKeys::SpaceBar) Pick(Panel->focus);
+	}
+	return FReply::Handled();
+}

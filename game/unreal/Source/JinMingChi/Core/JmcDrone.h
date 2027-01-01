@@ -31,6 +31,18 @@ class Drone {
   const std::string& shotName() const { return name_; }
   int shotTeam() const { return team_; }                   // 这个机位拍哪条船
   // 调试：一直停在某个机位（名字见 JmcDrone.cpp 的 SEQ）/ 固定位置
+  struct Angle { const char* name; const char* label; bool follows; };
+  static constexpr Angle ANGLES[] = {
+      {"", "Auto", false}, {"wide", "Wide", false}, {"crew", "Crew", true},
+      {"drum", "Drummer", true}, {"head", "Dragon", true}, {"chase", "Chase", false},
+      {"top", "Overhead", false}, {"orbit", "Orbit", true}, {"crowd", "Crowd", false},
+      {"market", "Market", false}, {"harbor", "Harbour", false}, {"finish", "Finish", false},
+      {"skyline", "Skyline", false}, {"palace", "Bridge", false}, {"shore", "Shore", false}};
+  bool following() const {
+    for (const Angle& a : ANGLES) if (force_ == a.name) return a.follows;
+    return false;
+  }
+  const std::string& held() const { return force_; }
   void force(const std::string& name, int team) { force_ = name; forceTeam_ = team; }
   void fixed(const V3& pos, const V3& look, bool followBoat, double fov = 38) { fixed_ = true; fixPos_ = pos; fixLook_ = look; fixFollow_ = followBoat; fixFov_ = fov; }
   void release() { fixed_ = false; force_.clear(); }

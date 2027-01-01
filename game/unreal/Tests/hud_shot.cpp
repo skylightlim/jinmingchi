@@ -18,7 +18,11 @@ static std::string html(const std::vector<HudCmd>& cmds) {
       case HudCmd::Kind::Ring: std::snprintf(b, sizeof b, "<i style=\"left:%.3frem;top:%.3frem;width:%.3frem;height:%.3frem;border-radius:50%%;border:%.3frem solid %s;box-shadow:0 0 %.2frem %s\"></i>\n", c.x - c.w, c.y - c.w, 2 * c.w, 2 * c.w, c.borderW, f.c_str(), c.shadowBlur, sh.c_str()); break;
       case HudCmd::Kind::Text:
         std::snprintf(b, sizeof b, "<b class=f%d style=\"left:%.3frem;top:%.3frem;font-size:%.3frem;color:%s;letter-spacing:%.3fem;text-indent:%.3fem;transform:translate(%.1f%%,-50%%) scale(%.4f);text-shadow:0 %.2frem %.2frem %s\">", static_cast<int>(c.font), c.x, c.y, c.size, f.c_str(), c.spacing, c.align > 0 ? c.spacing : 0, -100 * c.align, c.scale, c.shadowY, c.shadowBlur, sh.c_str());
-        o += b; o += c.text + "</b>\n"; continue;
+        o += b;
+        for (char ch : c.text) {
+          if (ch == '<') o += "&lt;"; else if (ch == '&') o += "&amp;"; else o += ch;
+        }
+        o += "</b>\n"; continue;
       case HudCmd::Kind::Image: {                            // the part v0..v1 of the picture, stretched over the box
         const double all = c.h / std::max(1e-6, c.v1 - c.v0), wide = c.w / std::max(1e-6, c.u1 - c.u0);
         std::snprintf(b, sizeof b, "<i style=\"left:%.3frem;top:%.3frem;width:%.3frem;height:%.3frem;opacity:%.4f;filter:brightness(%.3f);background:url(/art/%s.png) %.4frem %.4frem/%.3frem %.3frem no-repeat\"></i>\n", c.x, c.y, c.w, c.h, c.fill.a, c.fill.r, c.text.c_str(), -c.u0 * wide, -c.v0 * all, wide, all); break;
@@ -66,5 +70,41 @@ int main(int argc, char** argv) {
       if (i % 60 == 0) for (int q = 0; q < 6; q++) g.onMessage(Json::obj().set("t", "hb").set("id", "p" + std::to_string(q)), t); app.frame(t); const std::vector<HudCmd>& c = app.hud().draw(g, app.stage(), 1, {}, 1, 1600, 900); if (i == 60 * 9 - 1) save("soon", app.hud(), c, g); }
   }
   play(2, "", {{"demo", [](const Game& g) { return g.phase() == Phase::Race && g.rel() > 12; }}}, true);
+  { // Host HUD, rendered with the same commands as Slate. Data is a fixture only.
+    AppOptions o; o.room = "KM7Q4"; o.boats = 3; o.lake = true; o.demoIdle = 0;
+    App app(o, Venue{}, nullptr, [] { return 0.; });
+    Game& g = app.game();
+    g.rename(0, "Red Lanterns"); g.rename(1, "Lake Dragons"); g.rename(2, "Golden Oars");
+    for (int i = 0; i < 5; ++i) g.onMessage(Json::obj().set("t", "join").set("id", std::to_string(i)).set("team", i % 3), 100);
+    auto snap = [&](const std::string& name) {
+      save(name, app.hud(), app.hud().draw(g, app.stage(), 1, {}, 1, 1920, 1080), g);
+    };
+    for (int k = 0; k < 100; ++k) { app.frame(100 + k * 0.02); app.hud().draw(g, app.stage(), 1, {}, 1, 1920, 1080); }
+    Desk& d = app.desk;
+    d.show(Desk::Board, app); snap("empty");
+    for (int i : {0, 2, 1}) g.records().record({g.teamName(i), i, 35410 + i * 2483, i == 1});
+    d.show(Desk::Board, app); snap("times");
+    const auto original = g.records().save();
+    int place = 3;
+    for (const char* name : {"Midnight Paddles", "Kelab Tasik", "South Bank", "Willows", "Night Owls"}) {
+      g.records().record({name, place % 3, 40100 + place * 1511, place % 2 == 0}); ++place;
+    }
+    snap("full"); g.records().load(original);
+    d.show(Desk::Race, app); snap("controls"); d.step(1); snap("focus");
+    d.activate(Desk::Name, 0, app); d.commit("Golden Oars", app); snap("duplicate");
+    d.activate(Desk::Name, 0, app); d.commit("Red Lanterns", app); snap("corrected");
+    d.show(Desk::Camera, app); snap("camera");
+    d.show(Desk::Graphics, app); snap("graphics");
+    d.show(Desk::Drum, app); snap("game-drum"); d.micFailed = true; snap("mic-error");
+    d.micFailed = false; app.drumMode(true); app.calibrate(); app.frame(102);
+    snap("calibrate"); app.drumMode(false);
+    d.show(Desk::Closed, app); snap("ready");
+    g.keyStart(102);
+    for (int k = 0; k < 400; ++k) {
+      app.frame(102 + k * .02); app.hud().draw(g, app.stage(), 1, {}, 1, 1920, 1080);
+      if (k == 240) { snap("named"); g.nearFinish(0); }
+    }
+    snap("named-win");
+  }
   return 0;
 }

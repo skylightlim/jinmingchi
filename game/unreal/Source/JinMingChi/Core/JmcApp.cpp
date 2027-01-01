@@ -15,6 +15,7 @@ App::App(const AppOptions& opt, const Venue& venue, WireFactory wires, std::func
   stage_ = std::make_unique<Stage>(opt.boats, mixer_.get(), opt.seed);
   stage_->lake = opt.lake;
   crowd_ = std::make_unique<Crowd>(venue, opt.everyone, opt.people);
+  hud_.desk = &desk;
   hud_.setPhone(phoneUrl_, opt_.room, wifiQr(), wifiLabel());
   game_ = std::make_unique<Game>(GameOptions{opt_.room, opt.boats, opt.demoIdle, opt.seed, opt.realDrum}, *stage_, mixer_.get(), [this](const Json& m) { return link_ && link_->send(m); });
   if (!url.empty() && wires) {
@@ -30,18 +31,57 @@ void App::frame(double now) {
   last_ = now;
   if (link_) { link_->tick(now); game_->line(link_->state() == LinkState::Online, link_->heardAt(), now); }
   std::vector<Hit> hits; { const std::lock_guard<std::mutex> g(earLock_); hits.swap(hits_); }
-  for (const Hit& h : hits) { heard_++; game_->onDrum(h.at, now); }
+  if (game_->phase() != Phase::Lobby && sample_ >= 0 && sample_ < 3) cancelCalibration();
+  for (const Hit& h : hits) {
+    ++heard_; lastHit_ = now;
+    if (sample_ >= 0 && sample_ < 3) {
+      weakest_ = std::min(weakest_, h.loud);
+      if (++sample_ == 3) {
+        threshold_ = weakest_ * 0.35;
+        const std::lock_guard<std::mutex> lock(earLock_);
+        ear_.minimum(threshold_);
+      }
+    } else game_->onDrum(h.at, now);
+  }
   game_->frame(now);
   crowd_->update(stage_->phase(), stage_->leadX(), now, dt);
   if (opt_.lake) bank_.update(*stage_, now, dt);
   events_ = stage_->takeEvents();
   hud_.onEvents(events_, *game_);
+  desk.refresh(*this, dt);
+}
+
+bool App::drumMode(bool real) {
+  if (game_->phase() != Phase::Lobby) return false;
+  game_->setRealDrum(real);
+  const std::lock_guard<std::mutex> guard(earLock_);
+  opt_.realDrum = real; ear_.reset(); ear_.minimum(threshold_); hits_.clear();
+  sample_ = -1; earRate_ = heard_ = 0; lastHit_ = -99; earLevel_ = 0;
+  return true;
+}
+
+bool App::calibrate() {
+  if (!opt_.realDrum || game_->phase() != Phase::Lobby) return false;
+  const std::lock_guard<std::mutex> guard(earLock_);
+  hits_.clear(); ear_.reset(); ear_.minimum(0); sample_ = 0; weakest_ = 1;
+  return true;
+}
+void App::cancelCalibration() {
+  const std::lock_guard<std::mutex> guard(earLock_);
+  sample_ = -1; ear_.minimum(threshold_); hits_.clear();
+}
+void App::setLag(double seconds) {
+  if (game_->phase() != Phase::Lobby || !std::isfinite(seconds)) return;
+  const std::lock_guard<std::mutex> guard(earLock_);
+  opt_.earLag = std::clamp(seconds, -0.1, 0.25); earRate_ = 0; hits_.clear();
 }
 
 // Pieces of sound arrive unevenly, but the samples in them are even: the earliest arrival so far tells when sample 0 was. It may creep later, slowly, because two clocks never agree
 void App::hear(const float* mono, int n, int rate) {
   if (n <= 0 || rate < 8000) return;
-  const double t = clock_() - opt_.earLag; const std::lock_guard<std::mutex> g(earLock_);
+  const std::lock_guard<std::mutex> g(earLock_);
+  if (!opt_.realDrum) return;
+  const double t = clock_() - opt_.earLag;
   const double len = static_cast<double>(n) / rate; earN_ += n;
   const double base = t - static_cast<double>(earN_) / rate;
   if (rate != earRate_ || std::fabs(base - earBase_) > 0.4) { earRate_ = rate; earN_ = n; earBase_ = t - len; ear_.reset(); }      // the microphone was away

@@ -74,6 +74,7 @@ void Hud::onEvents(const std::vector<Event>& ev, const Game& g) {
     const int w = g.winner();
     char b[64];
     static constexpr const char* SILK[] = {"win_red", "win_green", "win_gold"};
+    winnerName_ = w < 0 || g.demo() ? "" : g.customName(w);
     silk_ = w < 0 ? "win_draw" : SILK[w]; wonAt_ = g.now();
     if (w >= 0 && g.dist(w) >= cfg::LEN) { std::snprintf(b, sizeof b, "用时 %.1f 秒", g.finishRel()); sub_ = b; } else sub_ = "时间到";
     cols_.clear();
@@ -115,7 +116,7 @@ void Hud::lobby(double a, double H, double W) {
       text(l.s, x + w / 2, at + tall(l) / 2, l.size * fit, l.f, rgb(l.col, a), 0.5).spacing = l.gap; at += tall(l);
     }
   };
-  const bool two = wifi_.size > 0;
+  const bool two = wifi_.size > 0 && (!desk || desk->page == Desk::Closed);
   if (two) { const size_t k = wifiLabel_.find('\n'); card(39.6, wifi_, {{wifiLabel_.substr(0, k), 1.7, Font::Song, 0.04, RICE2}, {k == std::string::npos ? "" : wifiLabel_.substr(k + 1), 1.7, Font::Song, 0.04, RICE2}}); }
   card(5, qr_, {{two ? "② Scan to row" : "Scan to row", 3, Font::Song, 0.02, GOLD}, {room_, 2.5, Font::Mono, 0.32, RICE2}});
   if (const double b = a * soon_.at(last_); b > 0.002) {   // 有人准备好了：还等几秒就开。手机上看不到这个，只有大屏说得出来
@@ -139,10 +140,16 @@ void Hud::top(const Game& g, double a, double W, double dt) {
   text(b, W - 3, cy, 3.4, Font::Song, remain < 10 ? rgb(RED, a) : rgb(RICE2, a), 1);
   // 每条船一根金绳，走过的一段是它颜色的绸带，前头一块绣着字的圆牌；尽头是终点的铃
   static constexpr const char* RIBBON[] = {"win_ribbon_red", "win_ribbon_green", "win_ribbon_gold"}; static constexpr const char* BADGE[] = {"win_badge_red", "win_badge_green", "win_badge_gold"};
-  const double bx = 3 + badge / 2, x1 = std::min(62.0, tx - tw - 3), bw = x1 - 3.4 - bx, tall = n == 3 ? 7.6 : 6.6;
+  bool named = false;
+  for (int i = 0; i < n; ++i) named |= !g.customName(i).empty();
+  const double bx = (named ? 16 : 3) + badge / 2, x1 = std::min(62.0, tx - tw - 3), bw = x1 - 3.4 - bx, tall = n == 3 ? 7.6 : 6.6;
   image("win_bell", x1 - 1.6, cy - tall / 2, tall * 139 / 440, tall, a);
   for (int i = 0; i < n; i++) {
     const double y = cy + (i - (n - 1) / 2.0) * row, want = clampd(g.dist(i) / cfg::LEN, 0, 1);
+    if (named) {
+      const std::string name = g.teamName(i);
+      text(name, 2, y, std::min(1.75, 13 / std::max(1.0, em(name, Font::Song))), Font::Song, rgb(RICE2, a));
+    }
     bar_[i] += (want - bar_[i]) * (want < bar_[i] ? 1 : 1 - std::exp(-dt * 11));      // 每桨往前跳一小段：跟过去，不生硬
     const double on = bw * bar_[i];
     HudCmd& rail = image("win_cord", bx, y - 0.2, bw, 0.4, 0.75 * a, 0.85); rail.u1 = bw / 60;
@@ -190,7 +197,8 @@ void Hud::result(const Game& g, double a, double, double) {
     const double see = a * clampd((down - y - 0.8) / 1.1, 0, 1); if (see > 0.002) text(s, px(x, y), py(y), size * S, Font::Song, dim(c, see), align);
   };
   const size_t n = cols_.size(); const double first = n > 2 ? 42.6 : 43.1, step = n > 2 ? 1.72 : 2.35, size = n > 2 ? 1.7 : 2.0;
-  put(sub_, SW / 2, 38.35, std::min(2.9, 14.6 / std::max(1.0, em(sub_, Font::Song))), ink);
+  if (!winnerName_.empty()) put(winnerName_, SW / 2, 37.48, std::min(1.75, 14.6 / std::max(1.0, em(winnerName_, Font::Song))), ink);
+  put(sub_, SW / 2, winnerName_.empty() ? 38.35 : 39.25, std::min(winnerName_.empty() ? 2.9 : 1.65, 14.6 / std::max(1.0, em(sub_, Font::Song))), ink);
   const bool some = std::any_of(cols_.begin(), cols_.end(), [](const Col& c) { return !c.pacer; });
   constexpr double C1 = 6.5, C2 = 11.0, C3 = 15.3;
   if (some) { put("桨", C1, 41.0, 1.4, dim(ink, 0.85)); put("踩准", C2, 41.0, 1.4, dim(ink, 0.85)); put("齐桨", C3, 41.0, 1.4, dim(ink, 0.85)); }
@@ -238,13 +246,15 @@ const std::vector<HudCmd>& Hud::draw(const Game& g, const Stage& s, int net, con
   } else if (count_.at(t) <= 0) word_.clear();
   if (ph == Phase::Count) for (double& b : bar_) b = 0;
 
-  if (!demo) pops(g, s, W, H, pxW / pxH); else pops_.clear();
+  const bool raceHud = !demo && (!desk || desk->page == Desk::Closed);
+  if (raceHud) pops(g, s, W, H, pxW / pxH); else pops_.clear();
   double a;
-  if (!demo && (a = top_.at(t)) > 0.002) top(g, a, W, dt);
-  if ((a = lobby_.at(t)) > 0.002) lobby(a, H, W);
-  if (!demo && (a = count_.at(t)) > 0.002) count(g, a, W, H);
-  if (!demo && (a = result_.at(t)) > 0.002 && !cols_.empty()) result(g, a, W, H);
-  if ((a = mini_.at(t)) > 0.002) {
+  if (raceHud && (a = top_.at(t)) > 0.002) top(g, a, W, dt);
+  const bool preview = desk && (desk->page == Desk::Camera || desk->page == Desk::Graphics);
+  if (!preview && (a = lobby_.at(t)) > 0.002) lobby(a, H, W);
+  if (raceHud && (a = count_.at(t)) > 0.002) count(g, a, W, H);
+  if (raceHud && (a = result_.at(t)) > 0.002 && !cols_.empty()) result(g, a, W, H);
+  if (!preview && (a = mini_.at(t)) > 0.002) {
     const double w = 14.4, k = w / 30, h = 38.2 * k, x = W - 3 - w, y = H - 4.2 - h;
     hanging(qr_, x, y, k, t, a);
     text("Scan to row", x + w / 2, y + 15.05, 1.7, Font::Song, rgb(GOLD, a), 0.5).spacing = 0.02;
@@ -265,6 +275,13 @@ const std::vector<HudCmd>& Hud::draw(const Game& g, const Stage& s, int net, con
     box(0, 0, W, H, 0, rgb(0x0b1324, a));
     text("画舫入池", W / 2, H / 2 - 1.05, 5, Font::Title, rgb(GOLD, a), 0.5);
     box(W / 2 - 12, H / 2 + 4.3, 24, 0.5, 0.25, {1, 1, 1, 0.12 * a}); box(W / 2 - 12, H / 2 + 4.3, std::max(0.5, 24 * clampd(load, 0, 1)), 0.5, 0.25, rgb(GOLD, a));
+  }
+  if (desk && load >= 1) {
+    if (desk->page != Desk::Closed) panel(g, s, W, H);
+    else if (ph == Phase::Lobby && !demo && debug.empty()) {
+      box(1.2, H - 3.1, 18, 2.3, 0.35, rgb(DEEP, 0.86));
+      text("Tab   Controls     L   Times", 2, H - 1.95, 1.15, Font::Song, rgb(RICE2));
+    }
   }
   return out_;
 }
